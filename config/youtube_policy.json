@@ -1,21 +1,23 @@
 {
-  "policy_standard": "YouTube Partner Program (Feb 2027 Ruleset)",
-  "effective_date": "February 2027",
+  "policy_standard": "YouTube Partner Program (Official Feb 1, 2027 Rule Update)",
+  "effective_date": "2027-02-01",
+  "urgency_notice": "Channels accepted into YPP BEFORE Feb 1, 2027 are grandfathered in at the 4,000-hour threshold.",
   "ypp_monetization_requirements": {
-    "subscribers_required": 500,
-    "public_watch_hours_required": 800,
-    "shorts_views_90d_alternative": 3000000,
+    "subscribers_required": 1000,
+    "public_watch_hours_required": 8000,
+    "previous_watch_hours_cutoff": 4000,
+    "shorts_views_90d_alternative": 20000000,
+    "previous_shorts_views_cutoff": 10000000,
     "monetization_features": [
-      "AdSense Ad Revenue Sharing",
-      "Shorts Feed Revenue",
-      "Fan Funding & Super Thanks",
-      "Channel Memberships"
+      "AdSense Long-form Ad Revenue Sharing",
+      "Shorts Feed Ad Revenue",
+      "Channel Memberships & Super Thanks"
     ]
   },
   "retention_cadence_rules": {
     "target_narration_wpm": 145,
     "max_seconds_without_cut_cue": 6.8,
-    "min_30s_retention_benchmark": 62.0
+    "min_30s_retention_benchmark": 65.0
   },
   "dual_funnel_generation": {
     "enabled": true,

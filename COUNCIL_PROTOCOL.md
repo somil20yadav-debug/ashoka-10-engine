@@ -58,18 +58,19 @@ Every contested decision follows an intense 3-round council structure with a sim
 
 ---
 
-## 4. YouTube Partner Program Standards (Feb 2027 Ruleset)
+## 4. YouTube Partner Program Standards (Feb 1, 2027 Doubling Rule)
 
-The A10 Engine is calibrated directly against the incoming YouTube monetization standard:
+The A10 Engine is calibrated against YouTube's official policy update taking effect **February 1, 2027**:
 
-* **Subscribers Required:** 500
-* **Public Watch Hours Required:** 800 hours (or 3M Shorts views in 90 days)
-* **Unlocked Revenue:** AdSense ad revenue sharing, Shorts feed revenue, and Fan Funding.
+* **Subscribers Required:** 1,000 subscribers
+* **Public Watch Hours Required:** **8,000 hours** *(Doubled from 4,000 hours on Feb 1, 2027)*
+* **Shorts Alternative:** **20,000,000 views** in 90 days *(Doubled from 10,000,000)*
+* **CRITICAL GRANDFATHERING RULE:** Any channel accepted into YPP **before February 1, 2027** is permanently grandfathered in at the lower **4,000-hour** threshold.
 
 ### The Dual Funnel Strategy:
 Every approved documentary automatically produces:
-1. **1 Long-Form Documentary (8–14 mins):** Directly stacks the 800 watch hours.
-2. **2 High-Octane YouTube Shorts (< 45s):** Fast subscriber acquisition funnels designed for viral feed reach.
+1. **1 Long-Form Documentary (8–14 mins):** Directly stacks watch hours to hit monetization before the 8,000h cutoff.
+2. **2 High-Octane YouTube Shorts (< 45s):** Fast subscriber acquisition funnels targeting viral feed reach.
 
 ---
 
