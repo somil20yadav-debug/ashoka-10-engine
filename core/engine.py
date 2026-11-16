@@ -201,6 +201,18 @@ class Ashoka10Engine:
                 f"[CUE: Quick Zoom to Burning Archive @ 0:06]\n"
                 f"What they never taught you is that the betrayal began from inside the inner circle."
             ),
+            "YouTube Short #1 (Fast Sub Funnel < 45s)": (
+                f"[VISUAL: Ultra-fast BOMA zoom @ 0:00]\n"
+                f"TEXT ON SCREEN: The biggest lie about {proposal}.\n"
+                f"VOICE: You were taught that {proposal} ended because of an invasion. That's a complete myth.\n"
+                f"[SFX: Record Scratch @ 0:08]\n"
+                f"Here is what declassified records actually say..."
+            ),
+            "YouTube Short #2 (Cliffhanger Loop < 45s)": (
+                f"[VISUAL: High contrast document burning @ 0:00]\n"
+                f"TEXT ON SCREEN: The 3 seconds that changed {proposal} forever.\n"
+                f"VOICE: One man signed an order at 3:00 AM that doomed everyone... and nobody noticed until morning."
+            ),
             "Community Tab Poll (T-48h)": (
                 f"Before our next documentary drops: Who was truly responsible for the fall of {proposal}?\n"
                 f"A) The External Army\nB) The Chief Advisor\nC) The Emperor Himself"

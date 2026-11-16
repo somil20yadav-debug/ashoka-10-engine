@@ -58,7 +58,21 @@ Every contested decision follows an intense 3-round council structure with a sim
 
 ---
 
-## 4. The Human-in-the-Loop Confirmation Gate (Mandatory)
+## 4. Progressive Monetization Milestones & Dual Funnel
+
+The A10 Engine tracks growth against realistic, progressive milestones rather than an all-or-nothing 4,000-hour cliff:
+
+* **Milestone 1 (Discovery & Tier 1):** 500 Subscribers + 800–1,000 Watch Hours (Enables Fan Funding, Super Thanks, Memberships).
+* **Milestone 2 (Full YPP Monetization):** 1,000 Subscribers + 3,000–4,000 Watch Hours (Enables full YouTube Ad Revenue sharing).
+
+### The Dual Funnel Strategy:
+Every approved documentary automatically produces:
+1. **1 Long-Form Documentary (8–14 mins):** Stacks deep watch hours (targeting the 800h $\rightarrow$ 4,000h goals).
+2. **2 High-Octane YouTube Shorts (< 45s):** Fast subscriber acquisition funnels designed for viral feed reach.
+
+---
+
+## 5. The Human-in-the-Loop Confirmation Gate (Mandatory)
 
 > [!IMPORTANT]
 > **The Engine does NOT automatically generate final images or external assets.**
