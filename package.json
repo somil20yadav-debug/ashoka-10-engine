@@ -1,0 +1,35 @@
+{
+  "name": "ashoka-10-engine",
+  "version": "1.0.0",
+  "description": "Adversarial Multi-Agent Governance Protocol for Algorithmic YouTube Growth",
+  "main": "dist/index.js",
+  "bin": {
+    "a10": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "multi-agent",
+    "youtube-monetization",
+    "ashoka-10"
+  ],
+  "author": "Echoes Unsealed Team",
+  "private": true,
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.1",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.15.0",
+    "typescript": "^5.4.5"
+  }
+}

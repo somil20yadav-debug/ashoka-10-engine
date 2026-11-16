@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  ashoka-10-engine:
+    build: .
+    container_name: ashoka-10-council
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY}
+      - DEFAULT_FRONTIER_MODEL=${DEFAULT_FRONTIER_MODEL:-gemini/gemini-2.0-pro-exp}
+    volumes:
+      - ./records:/app/records
+      - ./.env:/app/.env
+    restart: unless-stopped
