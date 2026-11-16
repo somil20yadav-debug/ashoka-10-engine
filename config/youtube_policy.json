@@ -1,0 +1,28 @@
+{
+  "policy_version": "2027-Adaptive",
+  "last_updated": "2026-11-16",
+  "monetization_thresholds": {
+    "milestone_1_fan_funding": {
+      "subscribers": 500,
+      "watch_hours": 800,
+      "shorts_views_90d": 3000000,
+      "unlocked_features": ["Super Thanks", "Channel Memberships", "YouTube Shopping"]
+    },
+    "milestone_2_full_ad_revenue": {
+      "subscribers": 1000,
+      "watch_hours": 3000,
+      "shorts_views_90d": 10000000,
+      "unlocked_features": ["Long-form AdSense RevShare", "Shorts Ad Revenue"]
+    }
+  },
+  "retention_cadence_rules": {
+    "target_narration_wpm": 145,
+    "max_seconds_without_cut_cue": 6.8,
+    "min_30s_retention_benchmark": 62.0
+  },
+  "dual_funnel_generation": {
+    "enabled": true,
+    "shorts_per_documentary": 2,
+    "max_short_duration_sec": 45
+  }
+}

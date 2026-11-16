@@ -87,6 +87,14 @@ class Ashoka10Engine:
         self.cadence_analyzer = RetentionCadenceAnalyzer()
         self.youtube_recon = YouTubeCompetitorRecon()
 
+        # Load dynamic YouTube policy configuration
+        policy_path = Path("config") / "youtube_policy.json"
+        if policy_path.exists():
+            with open(policy_path, "r", encoding="utf-8") as f:
+                self.policy_config = json.load(f)
+        else:
+            self.policy_config = {"monetization_thresholds": {"milestone_1_fan_funding": {"watch_hours": 800}}}
+
         # Instantiate all 11 Ministry Agents
         self.roster_meta = [
             ("01", "Historical Research", "Accuracy, sources, historical credibility"),
