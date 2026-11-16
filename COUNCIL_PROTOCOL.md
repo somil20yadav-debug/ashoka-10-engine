@@ -58,16 +58,17 @@ Every contested decision follows an intense 3-round council structure with a sim
 
 ---
 
-## 4. Progressive Monetization Milestones & Dual Funnel
+## 4. YouTube Partner Program Standards (Feb 2027 Ruleset)
 
-The A10 Engine tracks growth against realistic, progressive milestones rather than an all-or-nothing 4,000-hour cliff:
+The A10 Engine is calibrated directly against the incoming YouTube monetization standard:
 
-* **Milestone 1 (Discovery & Tier 1):** 500 Subscribers + 800–1,000 Watch Hours (Enables Fan Funding, Super Thanks, Memberships).
-* **Milestone 2 (Full YPP Monetization):** 1,000 Subscribers + 3,000–4,000 Watch Hours (Enables full YouTube Ad Revenue sharing).
+* **Subscribers Required:** 500
+* **Public Watch Hours Required:** 800 hours (or 3M Shorts views in 90 days)
+* **Unlocked Revenue:** AdSense ad revenue sharing, Shorts feed revenue, and Fan Funding.
 
 ### The Dual Funnel Strategy:
 Every approved documentary automatically produces:
-1. **1 Long-Form Documentary (8–14 mins):** Stacks deep watch hours (targeting the 800h $\rightarrow$ 4,000h goals).
+1. **1 Long-Form Documentary (8–14 mins):** Directly stacks the 800 watch hours.
 2. **2 High-Octane YouTube Shorts (< 45s):** Fast subscriber acquisition funnels designed for viral feed reach.
 
 ---

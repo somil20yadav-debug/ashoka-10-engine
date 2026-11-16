@@ -1,19 +1,16 @@
 {
-  "policy_version": "2027-Adaptive",
-  "last_updated": "2026-11-16",
-  "monetization_thresholds": {
-    "milestone_1_fan_funding": {
-      "subscribers": 500,
-      "watch_hours": 800,
-      "shorts_views_90d": 3000000,
-      "unlocked_features": ["Super Thanks", "Channel Memberships", "YouTube Shopping"]
-    },
-    "milestone_2_full_ad_revenue": {
-      "subscribers": 1000,
-      "watch_hours": 3000,
-      "shorts_views_90d": 10000000,
-      "unlocked_features": ["Long-form AdSense RevShare", "Shorts Ad Revenue"]
-    }
+  "policy_standard": "YouTube Partner Program (Feb 2027 Ruleset)",
+  "effective_date": "February 2027",
+  "ypp_monetization_requirements": {
+    "subscribers_required": 500,
+    "public_watch_hours_required": 800,
+    "shorts_views_90d_alternative": 3000000,
+    "monetization_features": [
+      "AdSense Ad Revenue Sharing",
+      "Shorts Feed Revenue",
+      "Fan Funding & Super Thanks",
+      "Channel Memberships"
+    ]
   },
   "retention_cadence_rules": {
     "target_narration_wpm": 145,
