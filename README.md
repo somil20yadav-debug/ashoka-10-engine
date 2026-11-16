@@ -1,32 +1,51 @@
-# Echoes Unsealed — The 10-Ministry Council Engine
+# Echoes Unsealed — The Council Engine
 
-An institutional decision-making framework and multi-agent simulation system designed to scale and monetize a YouTube media channel via rigorous internal opposition.
+An institutional decision-making framework and adversarial multi-agent simulation system designed to scale and monetize a YouTube media channel through ruthless internal opposition, real-world data grounding, and human-in-the-loop authorization.
 
 ---
 
 ## 1. Executive Summary
-Most content channels fail to monetize due to creator bias, poor packaging validation, and zero-retention narratives. The **Echoes Unsealed Council Engine** replaces subjective guesswork with an internal 10-department governance system that pressure-tests every high-stakes decision across three timed adversarial rounds before production begins.
+The **Council Engine** operates like a professional media government. Rather than allowing single departments to greenlight unverified ideas, proposals enter an **"Among Us" style Emergency Meeting** where 10 specialized ministries and 1 rogue "Bored Viewer" agent ruthlessly attack every flaw across three timed rounds.
 
-### Key Objectives
-* **Fast-Track Monetization:** Reach YouTube Partner Program (YPP) thresholds (1,000 subscribers, 4,000 watch hours) through algorithmically optimized CTR and watch time.
-* **Legitimate Growth:** 100% policy-compliant; strictly zero artificial engagement, misleading packaging, or copyright risks.
-* **Adversarial Rigor:** No single idea is greenlit without defending against 3–4 designated opposing ministries.
+### Core Mission: Fast Monetization & Algorithmic Rigor
+* **Zero Guesswork:** Topics, hooks, and packaging must defend against hostile opposition before a single asset is rendered.
+* **100% Policy & CPM Compliant:** Integrated "Yellow Dollar" scanner guarantees full monetization from day one.
+* **Human-in-the-Loop Sovereign Gate:** The engine prepares all shot lists and packaging specs, but **never** initiates asset generation without explicit creator confirmation.
 
 ---
 
-## 2. Repository Architecture
+## 2. The 11 Agent Personas
+* **01. Historical Research:** Primary source verification & chronological accuracy.
+* **02. Script & Narration:** 3-act tension arcs, emotional depth, and hooks.
+* **03. Marketing & Psychology:** Viewer curiosity gaps & search intent.
+* **04. Titles & Thumbnails:** Visual contrast, high-CTR framing, and packaging.
+* **05. Retention & Editing:** WPM narration cadence, cut cues, and drop-off cuts.
+* **06. Production & Technology:** Pipeline efficiency and asset management.
+* **07. Analytics & Growth:** Algorithmic conversion metrics (CTR, AVD, returning viewers).
+* **08. Monetization & Finance:** YPP eligibility, CPM optimization, and demonetization scanning.
+* **09. Brand & Community:** Preservation of the channel's inviolable "Raw Voice" and BOMA style.
+* **10. Competition & Innovation:** Rival channel benchmarking and the "Angle Inverter."
+* **11. The Impostor (Bored Viewer):** The brutal red-team agent who flags when an idea feels like homework.
+
+---
+
+## 3. Advanced Engine Features
+1. **Adversarial Emergency Meeting:** 3-round debates with simulated 2-minute speaking budgets.
+2. **The "Angle Inverter":** Flips saturated historical topics into fresh, viral underdog angles.
+3. **The "Yellow Dollar" Scanner:** Automatic advertiser-safety linting with safe narrative swaps.
+4. **Retention Cadence Mapping:** Narration WPM tracker with automatic visual cut cues every 7 seconds.
+5. **Algorithmic Priming:** Auto-generates 3 Community Tab polls 48 hours prior to launch.
+6. **Post-Mortem Self-Learning Loop:** Feeds real YouTube Studio metrics back into the system to dynamically adjust ministry voting weights.
+7. **The Human Authorization Gate:** Post-greenlight asset preparation pauses with:  
+   *`"I am ready with all shot breakdowns, scene cues, and asset specifications. If you say YES, I will proceed."`*
+
+---
+
+## 4. Repository Structure
 ```text
 echoes-unsealed-council/
-├── README.md              # Project overview, college capstone thesis, and architecture
-├── COUNCIL_PROTOCOL.md    # The 10 ministries, 3-round procedure, and 2-minute budget rules
-├── SCORECARD.md           # 100-point empirical evaluation rubric
-└── PROMPT_TEMPLATE.md     # Universal prompt template compatible with any LLM (Gemini, Claude, GPT)
+├── README.md              # Project overview, architecture, and feature index
+├── COUNCIL_PROTOCOL.md    # 11 personas, 3-round protocol, and confirmation gate
+├── SCORECARD.md           # 100-point algorithmic evaluation rubric
+└── PROMPT_TEMPLATE.md     # Universal, model-agnostic prompt for any LLM
 ```
-
----
-
-## 3. Core Operating Safeguards
-1. **The 2-Minute Speaking Budget:** Structured, timed arguments per ministry per round to eliminate bloat.
-2. **The "Two Packaging" Fallback:** Every approved video requires two pre-approved packaging variations (Option A & B).
-3. **The Creator Wildcard:** The human creator retains absolute override power to back high-conviction creative instincts.
-4. **The Raw Voice Law:** Ministries may refine hooks, pacing, and packaging, but are strictly prohibited from sanitizing the raw identity and emotional core of the channel.
