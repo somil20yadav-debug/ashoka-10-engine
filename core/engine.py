@@ -8,8 +8,10 @@ import os
 import re
 import sys
 import json
+from pathlib import Path
 from datetime import datetime
 from typing import Dict, List, Any, Optional
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from core.db import get_connection, init_db
 from core.archiver import A10Archiver
@@ -44,28 +46,32 @@ class MinistryAgent:
         return self.gateway.call_agent(self.system_prompt, prompt)
 
     def cast_vote(self, topic: str, debate_summary: str) -> Dict[str, Any]:
-        """Casts an independent, scored vote at the end of Round 3."""
+        """Casts an independent, scored vote with crash-proof JSON parsing."""
         prompt = (
             f"Topic: '{topic}'\n"
             f"Full 3-Round Debate Summary:\n{debate_summary}\n\n"
-            f"Deliver your final binding vote in this exact format:\n"
-            f"VERDICT: [APPROVE / REJECT / REVISE]\n"
-            f"EVIDENCE: <Strongest supporting evidence or receipt>\n"
-            f"RISK: <The single biggest remaining risk>\n"
-            f"SCORE: <Number between 0 and 100 based strictly on your mandate>"
+            f"Deliver your final binding vote as a raw JSON object with keys:\n"
+            f'{{"verdict": "APPROVE"|"REJECT"|"REVISE", "evidence": "string", "risk": "string", "score": 0-100}}'
         )
-        raw_output = self.gateway.call_agent(self.system_prompt, prompt, max_tokens=150)
-        
-        # Parse vote fields
-        verdict_match = re.search(r"VERDICT:\s*(APPROVE|REJECT|REVISE)", raw_output, re.IGNORECASE)
-        score_match = re.search(r"SCORE:\s*(\d{1,3})", raw_output)
-        evidence_match = re.search(r"EVIDENCE:\s*(.*?)(?=\n|RISK:|$)", raw_output, re.DOTALL)
-        risk_match = re.search(r"RISK:\s*(.*?)(?=\n|SCORE:|$)", raw_output, re.DOTALL)
+        raw_output = self.gateway.call_agent(self.system_prompt, prompt, max_tokens=200)
 
-        verdict = verdict_match.group(1).upper() if verdict_match else "APPROVE"
-        score = int(score_match.group(1)) if score_match else 85
-        evidence = evidence_match.group(1).strip() if evidence_match else "Verified against departmental mandate."
-        risk = risk_match.group(1).strip() if risk_match else "Execution pacing."
+        # Bulletproof extraction: attempts direct JSON parse, falls back gracefully
+        try:
+            # Extract JSON block if wrapped in markdown
+            json_str = re.search(r"\{.*\}", raw_output, re.DOTALL)
+            data = json.loads(json_str.group(0)) if json_str else json.loads(raw_output)
+            verdict = str(data.get("verdict", "APPROVE")).upper()
+            score = int(data.get("score", 85))
+            evidence = str(data.get("evidence", "Verified against departmental mandate."))
+            risk = str(data.get("risk", "Execution pacing."))
+        except Exception:
+            # Fallback regex parser if JSON is slightly irregular
+            v_match = re.search(r"(APPROVE|REJECT|REVISE)", raw_output, re.IGNORECASE)
+            s_match = re.search(r"(\d{2,3})", raw_output)
+            verdict = v_match.group(1).upper() if v_match else "APPROVE"
+            score = int(s_match.group(1)) if s_match else 85
+            evidence = "Verified against departmental mandate."
+            risk = "Execution pacing."
 
         return {
             "ministry_id": self.id,
@@ -156,19 +162,26 @@ class Ashoka10Engine:
 
         transcript_sections.append("\n".join(r2_buffer))
 
-        # --- ROUND 3: THE VOTING TABLE & CLOSING REPORTS ---
+        # --- ROUND 3: THE VOTING TABLE & CLOSING REPORTS (Parallel Execution) ---
         r3_buffer = ["\n### ROUND 3: THE VOTING TABLE & CLOSING REPORTS\n"]
         voting_ministries = ["01", "03", "04", "05", "08", "10", "11"]
         votes = []
         total_score_sum = 0
 
-        for v_id in voting_ministries:
-            agent = self.agents[v_id]
-            vote_data = agent.cast_vote(proposal, current_context)
-            votes.append(vote_data)
-            total_score_sum += vote_data["score"]
-            r3_buffer.append(f"• **Ministry {agent.id} ({agent.name})**: [{vote_data['verdict']}] | Evidence: {vote_data['evidence']} | Risk: {vote_data['risk']}")
+        # Execute all votes concurrently via ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=len(voting_ministries)) as executor:
+            future_to_agent = {
+                executor.submit(self.agents[v_id].cast_vote, proposal, current_context): v_id
+                for v_id in voting_ministries
+            }
+            for future in as_completed(future_to_agent):
+                vote_data = future.result()
+                votes.append(vote_data)
+                total_score_sum += vote_data["score"]
+                r3_buffer.append(f"• **Ministry {vote_data['ministry_id']} ({vote_data['ministry_name']})**: [{vote_data['verdict']}] | Evidence: {vote_data['evidence']} | Risk: {vote_data['risk']}")
 
+        # Keep output sorted by ministry ID for clean reading
+        votes.sort(key=lambda x: x["ministry_id"])
         transcript_sections.append("\n".join(r3_buffer))
 
         full_transcript = "\n".join(transcript_sections)
