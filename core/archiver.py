@@ -8,6 +8,7 @@ import re
 import json
 from datetime import datetime
 from pathlib import Path
+from typing import Optional, Dict, Any
 
 try:
     from docx import Document
@@ -17,14 +18,16 @@ try:
 except ImportError:
     HAS_DOCX = False
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
 def sanitize_folder_name(name: str) -> str:
     """Sanitize title for cross-platform filesystem safety."""
     cleaned = re.sub(r'[^\w\s-]', '', name).strip()
     return re.sub(r'[-\s]+', '_', cleaned)[:40]
 
 class A10Archiver:
-    def __init__(self, base_dir: str = "records"):
-        self.base_dir = Path(base_dir)
+    def __init__(self, base_dir: Optional[str] = None):
+        self.base_dir = Path(base_dir) if base_dir else (PROJECT_ROOT / "records")
         self.base_dir.mkdir(parents=True, exist_ok=True)
 
     def archive_session(self, title: str, full_transcript: str, scorecard: dict, verdict: dict, asset_spec: dict = None) -> Path:

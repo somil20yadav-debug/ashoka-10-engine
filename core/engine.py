@@ -21,6 +21,8 @@ from core.linters.cadence import RetentionCadenceAnalyzer
 from core.youtube_recon import YouTubeCompetitorRecon
 from core.gateway import DirectModelGateway
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
 class MinistryAgent:
     """Represents an autonomous ministry agent with distinct departmental bias and mandates."""
     def __init__(self, ministry_id: str, name: str, mandate: str, gateway: DirectModelGateway):
@@ -94,7 +96,7 @@ class Ashoka10Engine:
         self.youtube_recon = YouTubeCompetitorRecon()
 
         # Load dynamic YouTube policy configuration
-        policy_path = Path("config") / "youtube_policy.json"
+        policy_path = PROJECT_ROOT / "config" / "youtube_policy.json"
         if policy_path.exists():
             with open(policy_path, "r", encoding="utf-8") as f:
                 self.policy_config = json.load(f)

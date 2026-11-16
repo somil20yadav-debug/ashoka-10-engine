@@ -9,7 +9,8 @@ from pathlib import Path
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 
-DB_PATH = Path("records") / "ashoka10.sqlite"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DB_PATH = PROJECT_ROOT / "records" / "ashoka10.sqlite"
 
 def get_connection():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
