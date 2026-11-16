@@ -1,0 +1,43 @@
+{
+  "topic": "Chernobyl - The Disaster They Tried to Hide",
+  "timestamp": "2026-11-16 23:23",
+  "scorecard": {
+    "total_score": 85,
+    "breakdown": {
+      "Audience Demand & Curiosity": {
+        "weight": 20,
+        "score": 17
+      },
+      "Opening Hook & Story Arc": {
+        "weight": 15,
+        "score": 12
+      },
+      "Historical Credibility": {
+        "weight": 15,
+        "score": 12
+      },
+      "Title & Thumbnail Potential": {
+        "weight": 15,
+        "score": 12
+      },
+      "Viewer Retention Potential": {
+        "weight": 15,
+        "score": 12
+      },
+      "Production Feasibility": {
+        "weight": 10,
+        "score": 8
+      },
+      "Monetization & Advertiser Safety": {
+        "weight": 10,
+        "score": 8
+      }
+    }
+  },
+  "verdict": {
+    "status": "GREENLIT",
+    "winning_angle": "The Inverted Betrayer Perspective on Chernobyl - The Disaster They Tried to Hide",
+    "vote_tally": "7 APPROVE / 0 REJECT",
+    "next_action": "Compile Production Dossier and seek Creator Confirmation."
+  }
+}

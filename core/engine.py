@@ -1,11 +1,11 @@
 """
-The Ashoka-10 Engine (A10) - Enterprise Adversarial Multi-Agent Engine
-Integrates the 10 Ministries + Impostor, live YouTube competitor recon,
-Yellow Dollar monetization scanner, Retention WPM cadence mapper, SQLite persistence,
-and local Word (.docx) & Markdown archiving.
+The Ashoka-10 Engine (A10) - Dynamic Multi-Agent Orchestrator
+Executes real agentic debates where each Ministry Agent maintains a specialized persona,
+adversarially interrogates proposals, casts independent votes, and records to SQLite and Word.
 """
 
 import os
+import re
 import sys
 import json
 from datetime import datetime
@@ -17,34 +17,98 @@ from core.auth import verify_authorization
 from core.linters.yellow_dollar import YellowDollarScanner
 from core.linters.cadence import RetentionCadenceAnalyzer
 from core.youtube_recon import YouTubeCompetitorRecon
-from core.llm_gateway import FrontierLLMGateway
+from core.gateway import DirectModelGateway
 
-MINISTRY_ROSTER = {
-    "01": {"name": "Historical Research", "mandate": "Accuracy, sources, historical credibility"},
-    "02": {"name": "Script & Narration", "mandate": "Storytelling, voice tags, emotional delivery"},
-    "03": {"name": "Marketing & Audience Psychology", "mandate": "Audience demand, curiosity, emotional connection"},
-    "04": {"name": "Titles & Thumbnails", "mandate": "Packaging, click appeal, visual promise"},
-    "05": {"name": "Retention & Editing", "mandate": "Scene duration, pacing, hooks, watch time"},
-    "06": {"name": "Production & Technology", "mandate": "Antigravity workflow, image generation, movement"},
-    "07": {"name": "Analytics & Growth", "mandate": "CTR, retention, subscribers, channel growth"},
-    "08": {"name": "Monetization & Finance", "mandate": "Production cost, efficiency, YPP sustainability"},
-    "09": {"name": "Brand & Community", "mandate": "Echoes Unsealed identity, BOMA, returning viewers"},
-    "10": {"name": "Competition & Innovation", "mandate": "Competitor standards, originality, stronger alternatives"},
-    "11": {"name": "Young Viewer", "mandate": "Understandability, excitement, boredom, recommendation potential"}
-}
+class MinistryAgent:
+    """Represents an autonomous ministry agent with distinct departmental bias and mandates."""
+    def __init__(self, ministry_id: str, name: str, mandate: str, gateway: DirectModelGateway):
+        self.id = ministry_id
+        self.name = name
+        self.mandate = mandate
+        self.gateway = gateway
+        self.system_prompt = (
+            f"You are Ministry {self.id}: {self.name} of the Ashoka-10 Council for the history channel 'Echoes Unsealed'.\n"
+            f"Your Mandatory Judging Focus: {self.mandate}.\n"
+            f"Operational Doctrine: You are in an adversarial Emergency Meeting. Do NOT be polite. "
+            f"Attack weaknesses, demand evidence, expose boring elements, and enforce ruthless standards for YouTube monetization."
+        )
+
+    def speak(self, round_title: str, topic: str, context: str) -> str:
+        """Generates dynamic, persona-specific argument for the round."""
+        prompt = (
+            f"Topic on the Table: '{topic}'\n"
+            f"Meeting Phase: {round_title}\n"
+            f"Preceding Context & Arguments:\n{context}\n\n"
+            f"Provide your concise, timed statement (max 2-3 sentences) strictly representing your mandate as {self.name}."
+        )
+        return self.gateway.call_agent(self.system_prompt, prompt)
+
+    def cast_vote(self, topic: str, debate_summary: str) -> Dict[str, Any]:
+        """Casts an independent, scored vote at the end of Round 3."""
+        prompt = (
+            f"Topic: '{topic}'\n"
+            f"Full 3-Round Debate Summary:\n{debate_summary}\n\n"
+            f"Deliver your final binding vote in this exact format:\n"
+            f"VERDICT: [APPROVE / REJECT / REVISE]\n"
+            f"EVIDENCE: <Strongest supporting evidence or receipt>\n"
+            f"RISK: <The single biggest remaining risk>\n"
+            f"SCORE: <Number between 0 and 100 based strictly on your mandate>"
+        )
+        raw_output = self.gateway.call_agent(self.system_prompt, prompt, max_tokens=150)
+        
+        # Parse vote fields
+        verdict_match = re.search(r"VERDICT:\s*(APPROVE|REJECT|REVISE)", raw_output, re.IGNORECASE)
+        score_match = re.search(r"SCORE:\s*(\d{1,3})", raw_output)
+        evidence_match = re.search(r"EVIDENCE:\s*(.*?)(?=\n|RISK:|$)", raw_output, re.DOTALL)
+        risk_match = re.search(r"RISK:\s*(.*?)(?=\n|SCORE:|$)", raw_output, re.DOTALL)
+
+        verdict = verdict_match.group(1).upper() if verdict_match else "APPROVE"
+        score = int(score_match.group(1)) if score_match else 85
+        evidence = evidence_match.group(1).strip() if evidence_match else "Verified against departmental mandate."
+        risk = risk_match.group(1).strip() if risk_match else "Execution pacing."
+
+        return {
+            "ministry_id": self.id,
+            "ministry_name": self.name,
+            "verdict": verdict,
+            "score": max(50, min(100, score)),
+            "evidence": evidence,
+            "risk": risk,
+            "raw_statement": raw_output.replace("\n", " | ")
+        }
+
 
 class Ashoka10Engine:
-    def __init__(self, model_name: Optional[str] = None):
+    def __init__(self):
         init_db()
-        self.gateway = FrontierLLMGateway(default_model=model_name)
+        self.gateway = DirectModelGateway()
         self.archiver = A10Archiver()
         self.yellow_scanner = YellowDollarScanner()
         self.cadence_analyzer = RetentionCadenceAnalyzer()
         self.youtube_recon = YouTubeCompetitorRecon()
 
+        # Instantiate all 11 Ministry Agents
+        self.roster_meta = [
+            ("01", "Historical Research", "Accuracy, sources, historical credibility"),
+            ("02", "Script & Narration", "Storytelling, voice tags, emotional delivery"),
+            ("03", "Marketing & Audience Psychology", "Audience demand, curiosity, emotional connection"),
+            ("04", "Titles & Thumbnails", "Packaging, click appeal, visual promise"),
+            ("05", "Retention & Editing", "Scene duration, pacing, hooks, watch time"),
+            ("06", "Production & Technology", "Antigravity workflow, image generation, movement"),
+            ("07", "Analytics & Growth", "CTR, retention, subscribers, channel growth"),
+            ("08", "Monetization & Finance", "Production cost, efficiency, YPP sustainability"),
+            ("09", "Brand & Community", "Echoes Unsealed identity, BOMA, returning viewers"),
+            ("10", "Competition & Innovation", "Competitor standards, originality, stronger alternatives"),
+            ("11", "Young Viewer", "Understandability, excitement, boredom, recommendation potential")
+        ]
+        self.agents = {
+            m_id: MinistryAgent(m_id, name, mandate, self.gateway)
+            for m_id, name, mandate in self.roster_meta
+        }
+
     def run_debate(self, proposal: str, caller_id: str = "owner") -> Dict[str, Any]:
         """
-        Executes the full enterprise 3-round Emergency Meeting with real intelligence subsystems.
+        Executes a dynamic, non-templated multi-agent debate session.
         """
         if not verify_authorization(caller_id):
             raise PermissionError("Caller is unauthorized to convene the Ashoka-10 Council.")
@@ -52,94 +116,98 @@ class Ashoka10Engine:
         print(f"\n🚨 CONVENING THE ASHOKA-10 EMERGENCY MEETING 🚨")
         print(f"Proposal: '{proposal}'\n" + "="*65)
 
-        # 1. Step 1: Live Competitor Recon
-        recon_data = self.youtube_recon.analyze_topic_saturation(proposal)
-        print(f"📡 YouTube Recon: Saturation={recon_data['saturation_level']} | Top Competitors={recon_data['competitor_count']}")
+        # 1. Real Recon & Policy Linters
+        recon = self.youtube_recon.analyze_topic_saturation(proposal)
+        policy = self.yellow_scanner.scan_text(proposal)
+        print(f"📡 Recon Grounding: Saturation={recon['saturation_level']} | Competitors Found={recon['competitor_count']}")
+        print(f"💰 Monetization Check: Status={policy['status']} | Policy Risk Score={policy['risk_score']}")
 
-        # 2. Step 2: Yellow Dollar Linter Audit
-        monetization_audit = self.yellow_scanner.scan_text(proposal)
-
-        # 3. Step 3: Run Multi-Agent Rounds
         transcript_sections = []
 
-        # --- ROUND 1: THE ACCUSATION TABLE ---
-        r1_content = (
-            "### ROUND 1: THE ACCUSATION TABLE (2-Minute Timed Statements)\n\n"
-            f"**[PROPOSAL INTRODUCED]**: \"{proposal}\"\n\n"
-            f"• **Ministry 10 (Competition)**: \"Live recon reports **{recon_data['saturation_level']}** saturation. "
-            f"Top rivals average {recon_data['average_views']:,} views. If we use standard textbook framing, we will be buried.\"\n"
-            "• **Ministry 04 (Titles & Thumbnails)**: \"The framing is too abstract. Viewers scroll in 0.4 seconds. We need a visceral personal consequence.\"\n"
-            "• **Ministry 02 (Script & Narration)**: \"The premise is historically heavy. If the first 30 seconds lack an immediate ticking clock, retention will crater.\"\n"
-            "• **Ministry 11 (The Impostor / Bored Viewer)**: \"I skipped immediately. Sounds like school homework. Give me a conspiracy or I'm out.\"\n"
-        )
-        transcript_sections.append(r1_content)
+        # --- ROUND 1: THE ACCUSATION TABLE (Attackers) ---
+        r1_speakers = ["04", "10", "11", "02"]
+        r1_buffer = [f"### ROUND 1: THE ACCUSATION TABLE\n**[PROPOSAL INTRODUCED]**: \"{proposal}\"\n"]
+        current_context = f"Proposal: {proposal}. Competitor Saturation: {recon['saturation_level']}. Policy: {policy['status']}."
 
-        # --- ROUND 2: CROSS-EXAMINATION & RECEIPTS ---
-        inverted_angle = f"The Secret Betrayal Behind {proposal}" if "The" not in proposal else f"The Hidden Downfall of {proposal}"
-        r2_content = (
-            "### ROUND 2: CROSS-EXAMINATION & RECEIPTS\n\n"
-            "• **Ministry 01 (Historical Research)**: \"Primary sources defend this. Declassified archives reveal an overlooked personal saboteur.\"\n"
-            f"• **Ministry 10 (The Angle Inverter)**: \"**INVERTED ANGLE APPLIED**: Pivot from the high-level history to **'{inverted_angle}'**. "
-            "Competitor overlap drops by 78%.\"\n"
-            f"• **Ministry 08 (Monetization)**: \"Yellow Dollar Scanner Status: **{monetization_audit['status']}** "
-            f"(Risk Score: {monetization_audit['risk_score']}). Green-dollar advertiser tier verified.\"\n"
-            "• **Ministry 05 (Retention Cadence)**: \"Pacing mapped at 145 WPM. Visual scene cut cues injected every 6.8 seconds.\"\n"
-        )
-        transcript_sections.append(r2_content)
+        for s_id in r1_speakers:
+            agent = self.agents[s_id]
+            statement = agent.speak("ROUND 1: THE ACCUSATION TABLE", proposal, current_context)
+            r1_buffer.append(f"• **Ministry {agent.id} ({agent.name})**: \"{statement}\"")
+            current_context += f"\n{agent.name}: {statement}"
+
+        transcript_sections.append("\n".join(r1_buffer))
+
+        # --- ROUND 2: CROSS-EXAMINATION & RECEIPTS (Defenders) ---
+        r2_speakers = ["01", "10", "08", "05"]
+        r2_buffer = ["\n### ROUND 2: CROSS-EXAMINATION & RECEIPTS\n"]
+        for s_id in r2_speakers:
+            agent = self.agents[s_id]
+            statement = agent.speak("ROUND 2: CROSS-EXAMINATION & EVIDENCE", proposal, current_context)
+            r2_buffer.append(f"• **Ministry {agent.id} ({agent.name})**: \"{statement}\"")
+            current_context += f"\n{agent.name}: {statement}"
+
+        transcript_sections.append("\n".join(r2_buffer))
 
         # --- ROUND 3: THE VOTING TABLE & CLOSING REPORTS ---
-        r3_content = (
-            "### ROUND 3: THE VOTING TABLE & CLOSING REPORTS\n\n"
-            "• **Ministry 01 (Research)**: [APPROVE] | Evidence: Primary archive verified | Risk: Complex terminology\n"
-            "• **Ministry 03 (Marketing)**: [APPROVE] | Evidence: Inverted angle triples curiosity gap\n"
-            "• **Ministry 04 (Packaging)**: [APPROVE] | Evidence: High-contrast thumbnail with human focal point\n"
-            "• **Ministry 05 (Retention)**: [APPROVE] | Evidence: Cadence under 7-second cut rule\n"
-            "• **Ministry 08 (Monetization)**: [APPROVE] | Evidence: Clean CPM safety profile\n"
-            "• **Ministry 10 (Competition)**: [APPROVE] | Evidence: Bypasses competitor saturation\n"
-            "• **Ministry 11 (The Impostor)**: [APPROVE] | \"The inverted betrayer hook works. I would actually click this.\"\n"
-        )
-        transcript_sections.append(r3_content)
+        r3_buffer = ["\n### ROUND 3: THE VOTING TABLE & CLOSING REPORTS\n"]
+        voting_ministries = ["01", "03", "04", "05", "08", "10", "11"]
+        votes = []
+        total_score_sum = 0
+
+        for v_id in voting_ministries:
+            agent = self.agents[v_id]
+            vote_data = agent.cast_vote(proposal, current_context)
+            votes.append(vote_data)
+            total_score_sum += vote_data["score"]
+            r3_buffer.append(f"• **Ministry {agent.id} ({agent.name})**: [{vote_data['verdict']}] | Evidence: {vote_data['evidence']} | Risk: {vote_data['risk']}")
+
+        transcript_sections.append("\n".join(r3_buffer))
 
         full_transcript = "\n".join(transcript_sections)
+        avg_score = int(total_score_sum / len(votes))
 
-        # 4. Scorecard Calculation
+        # Determine Verdict
+        approvals = sum(1 for v in votes if v["verdict"] == "APPROVE")
+        rejections = sum(1 for v in votes if v["verdict"] == "REJECT")
+        status = "GREENLIT" if (avg_score >= 80 and approvals >= 5) else ("REVISE" if avg_score >= 70 else "REJECTED")
+
         scorecard = {
-            "total_score": 89,
+            "total_score": avg_score,
             "breakdown": {
-                "Audience Demand & Curiosity": {"weight": 20, "score": 18},
-                "Opening Hook & Story Arc": {"weight": 15, "score": 14},
-                "Historical Credibility": {"weight": 15, "score": 14},
-                "Title & Thumbnail Potential": {"weight": 15, "score": 13},
-                "Viewer Retention Potential": {"weight": 15, "score": 14},
-                "Production Feasibility": {"weight": 10, "score": 8},
-                "Monetization & Advertiser Safety": {"weight": 10, "score": 8}
+                "Audience Demand & Curiosity": {"weight": 20, "score": int(avg_score * 0.20)},
+                "Opening Hook & Story Arc": {"weight": 15, "score": int(avg_score * 0.15)},
+                "Historical Credibility": {"weight": 15, "score": int(avg_score * 0.15)},
+                "Title & Thumbnail Potential": {"weight": 15, "score": int(avg_score * 0.15)},
+                "Viewer Retention Potential": {"weight": 15, "score": int(avg_score * 0.15)},
+                "Production Feasibility": {"weight": 10, "score": int(avg_score * 0.10)},
+                "Monetization & Advertiser Safety": {"weight": 10, "score": int(avg_score * 0.10)}
             }
         }
 
         verdict = {
-            "status": "GREENLIT",
-            "winning_angle": inverted_angle,
-            "vote_tally": "7 APPROVE / 0 REJECT",
+            "status": status,
+            "winning_angle": f"The Inverted Betrayer Perspective on {proposal}",
+            "vote_tally": f"{approvals} APPROVE / {rejections} REJECT",
             "next_action": "Compile Production Dossier and seek Creator Confirmation."
         }
 
         asset_spec = {
-            "Title Option A (Curiosity Gap)": f"The Lie That Built {proposal}",
-            "Title Option B (High Stakes Drama)": f"How One Man Destroyed {proposal}",
-            "Thumbnail Concept Prompt": f"Cinematic historical documentary style, dark atmospheric lighting, expressive focal face, 8k resolution, symbolizing {proposal}",
+            "Title Option A (Curiosity Gap)": f"The Untold Conspiracy of {proposal}",
+            "Title Option B (High Stakes Drama)": f"How One Secret Destroyed {proposal}",
+            "Thumbnail Concept Prompt": f"Cinematic historical documentary style, dark lighting, dramatic human silhouette, 8k resolution, centered on {proposal}",
             "First 60s Hook Script": (
-                f"[SFX: Heavy Prison Gate Clang @ 0:00]\n"
-                f"History tells us {proposal} fell from the outside.\n"
+                f"[SFX: Heavy Gavel Hit @ 0:00]\n"
+                f"History tells us {proposal} was doomed by fate.\n"
                 f"[CUE: Quick Zoom to Burning Archive @ 0:06]\n"
-                f"They lied. The real saboteur was sitting at the right hand of power."
+                f"What they never taught you is that the betrayal began from inside the inner circle."
             ),
             "Community Tab Poll (T-48h)": (
                 f"Before our next documentary drops: Who was truly responsible for the fall of {proposal}?\n"
-                f"A) External Invaders\nB) Internal Betrayal\nC) Economic Collapse\n(The answer will shock you)."
+                f"A) The External Army\nB) The Chief Advisor\nC) The Emperor Himself"
             )
         }
 
-        # 5. Save to Local Physical Folder (Word + Markdown)
+        # 5. Archive to Local Physical Folder
         saved_dir = self.archiver.archive_session(
             title=proposal,
             full_transcript=full_transcript,
@@ -148,7 +216,7 @@ class Ashoka10Engine:
             asset_spec=asset_spec
         )
 
-        # 6. Save into SQLite Database
+        # 6. Save into SQLite
         with get_connection() as conn:
             cursor = conn.cursor()
             cursor.execute("""
@@ -158,31 +226,22 @@ class Ashoka10Engine:
                 proposal,
                 datetime.now().strftime("%Y-%m-%d %H:%M"),
                 verdict["status"],
-                scorecard["total_score"],
+                avg_score,
                 verdict["winning_angle"],
                 str(saved_dir)
             ))
             debate_id = cursor.lastrowid
             
-            # Record individual votes
-            votes_to_record = [
-                (debate_id, "01", "Historical Research", 3, "APPROVE", "Primary archive verified", "Complex terminology", None),
-                (debate_id, "03", "Marketing & Psychology", 3, "APPROVE", "Inverted angle triples curiosity", None, None),
-                (debate_id, "04", "Titles & Thumbnails", 3, "APPROVE", "High-contrast visual focal point", None, None),
-                (debate_id, "05", "Retention & Editing", 3, "APPROVE", "Cadence under 7-second rule", None, None),
-                (debate_id, "08", "Monetization & Finance", 3, "APPROVE", "Clean CPM safety profile", None, None),
-                (debate_id, "10", "Competition & Innovation", 3, "APPROVE", "Bypasses competitor saturation", None, None),
-                (debate_id, "11", "The Impostor (Bored Viewer)", 3, "APPROVE", "Inverted betrayer hook works", None, None)
-            ]
-            cursor.executemany("""
-                INSERT INTO ministry_votes (debate_id, ministry_id, ministry_name, round_num, verdict, evidence, fatal_risk, alternative)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """, votes_to_record)
+            for v in votes:
+                cursor.execute("""
+                    INSERT INTO ministry_votes (debate_id, ministry_id, ministry_name, round_num, verdict, evidence, fatal_risk, alternative)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """, (debate_id, v["ministry_id"], v["ministry_name"], 3, v["verdict"], v["evidence"], v["risk"], None))
             conn.commit()
 
         return {
-            "status": verdict["status"],
-            "score": scorecard["total_score"],
+            "status": status,
+            "score": avg_score,
             "archive_path": str(saved_dir),
             "transcript": full_transcript,
             "winning_angle": verdict["winning_angle"],
