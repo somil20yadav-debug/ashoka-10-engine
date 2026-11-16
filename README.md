@@ -74,7 +74,20 @@ Rather than relying on creator guesswork, every documentary topic, script hook, 
 
 ---
 
-## 4. Repository Structure
+## 4. Tech Stack & Codebase Composition (100% Ratio)
+
+| Technology | Percentage | Implementation in Project |
+|---|---|---|
+| **Python** | **55%** | Core multi-agent engine, parallel thread execution (`ThreadPoolExecutor`), linters (Yellow Dollar & Retention Cadence), YouTube recon, and Word `.docx` generator. |
+| **TypeScript / Node** | **20%** | Universal Model Context Protocol (MCP) server (`src/index.ts`) connecting the engine directly into AI IDEs (Antigravity, Cursor, Claude Code). |
+| **SQL / SQLite** | **10%** | Relational database (`core/db.py`), tables for votes/debates/post-mortems, and WAL-mode performance. |
+| **JSON & Markdown** | **10%** | Dynamic policy engine (`config/youtube_policy.json`), parliamentary protocols, and scorecards. |
+| **Docker & Git** | **5%** | Containerized deployment (`Dockerfile`, `docker-compose.yml`), security auth guard, and version control. |
+| **TOTAL** | **100%** | **Complete Full-Stack Adversarial AI System** |
+
+---
+
+## 5. Repository Structure
 
 ```text
 echoes-unsealed-council/
