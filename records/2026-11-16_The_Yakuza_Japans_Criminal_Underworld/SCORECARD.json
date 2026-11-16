@@ -1,0 +1,43 @@
+{
+  "topic": "The Yakuza - Japan's Criminal Underworld",
+  "timestamp": "2026-11-16 23:16",
+  "scorecard": {
+    "total_score": 89,
+    "breakdown": {
+      "Audience Demand & Curiosity": {
+        "weight": 20,
+        "score": 18
+      },
+      "Opening Hook & Story Arc": {
+        "weight": 15,
+        "score": 14
+      },
+      "Historical Credibility": {
+        "weight": 15,
+        "score": 14
+      },
+      "Title & Thumbnail Potential": {
+        "weight": 15,
+        "score": 13
+      },
+      "Viewer Retention Potential": {
+        "weight": 15,
+        "score": 14
+      },
+      "Production Feasibility": {
+        "weight": 10,
+        "score": 8
+      },
+      "Monetization & Advertiser Safety": {
+        "weight": 10,
+        "score": 8
+      }
+    }
+  },
+  "verdict": {
+    "status": "GREENLIT",
+    "winning_angle": "The Hidden Downfall of The Yakuza - Japan's Criminal Underworld",
+    "vote_tally": "7 APPROVE / 0 REJECT",
+    "next_action": "Compile Production Dossier and seek Creator Confirmation."
+  }
+}
