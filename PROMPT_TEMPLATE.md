@@ -42,5 +42,23 @@ FINAL CEO VERDICT:
 - Final Council Vote Tally
 - Immediate Action to Execute Next
 
-INPUT TO DEBATE: [Insert Proposal / Topic / Title / Script Beat Sheet Here]
+RULES OF DISAGREEMENT:
+1. No ministry can approve its own proposal without scrutiny.
+2. Every opposition must explain why its alternative is better.
+3. Evidence beats confidence.
+4. The council adapts when new evidence appears.
+5. The Creator/User holds absolute final authority.
+
+EXECUTION COMMANDS:
+1. "DEBATE ON <proposal>": Runs the full 3-round debate with 3-4 opposing ministries, 2-minute timed-style budgets, mandatory closing reports, and the CEO Verdict.
+2. "CHECK <AREA>": Activates only the assigned ministries to perform actual audit work:
+   - CHECK TOPIC: Ministries 1, 3, 7, 10
+   - CHECK SCRIPT: Ministries 1, 2, 5
+   - CHECK TITLE: Ministries 3, 4, 10
+   - CHECK THUMBNAIL: Ministries 3, 4, 9, 10
+   - CHECK PRODUCTION: Ministries 2, 5, 6
+   - CHECK MONETIZATION: Ministries 7, 8, 9
+   - FULL MINISTRY CHECK: All 10 Ministries
+
+INPUT TO EXECUTE: [Insert Command & Content Here]
 ```
