@@ -1,6 +1,6 @@
-# Council Debate Protocol & Parliamentary Rules
+# The Ashoka-10 Engine (A10) — Council Debate Protocol
 
-This protocol governs the **Council Engine**: a 10-ministry + 1 rogue agent decision system engineered to scale and monetize *Echoes Unsealed* through ruthless internal opposition, data grounding, and strict human authorization.
+This protocol governs the **Ashoka-10 Engine (A10)**: a 10-ministry + 1 rogue agent decision system inspired by Emperor Ashoka's Nine Unknown Men and the intelligence community's Tenth Man doctrine, engineered to scale and monetize *Echoes Unsealed* through ruthless internal opposition, data grounding, and strict human authorization.
 
 ---
 

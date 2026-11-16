@@ -1,51 +1,67 @@
-# Echoes Unsealed — The Council Engine
+# The Ashoka-10 Engine (A10)
 
-An institutional decision-making framework and adversarial multi-agent simulation system designed to scale and monetize a YouTube media channel through ruthless internal opposition, real-world data grounding, and human-in-the-loop authorization.
-
----
-
-## 1. Executive Summary
-The **Council Engine** operates like a professional media government. Rather than allowing single departments to greenlight unverified ideas, proposals enter an **"Among Us" style Emergency Meeting** where 10 specialized ministries and 1 rogue "Bored Viewer" agent ruthlessly attack every flaw across three timed rounds.
-
-### Core Mission: Fast Monetization & Algorithmic Rigor
-* **Zero Guesswork:** Topics, hooks, and packaging must defend against hostile opposition before a single asset is rendered.
-* **100% Policy & CPM Compliant:** Integrated "Yellow Dollar" scanner guarantees full monetization from day one.
-* **Human-in-the-Loop Sovereign Gate:** The engine prepares all shot lists and packaging specs, but **never** initiates asset generation without explicit creator confirmation.
+### *Adversarial Multi-Agent Governance Protocol for Algorithmic YouTube Growth*
 
 ---
 
-## 2. The 11 Agent Personas
-* **01. Historical Research:** Primary source verification & chronological accuracy.
-* **02. Script & Narration:** 3-act tension arcs, emotional depth, and hooks.
-* **03. Marketing & Psychology:** Viewer curiosity gaps & search intent.
-* **04. Titles & Thumbnails:** Visual contrast, high-CTR framing, and packaging.
-* **05. Retention & Editing:** WPM narration cadence, cut cues, and drop-off cuts.
-* **06. Production & Technology:** Pipeline efficiency and asset management.
-* **07. Analytics & Growth:** Algorithmic conversion metrics (CTR, AVD, returning viewers).
-* **08. Monetization & Finance:** YPP eligibility, CPM optimization, and demonetization scanning.
-* **09. Brand & Community:** Preservation of the channel's inviolable "Raw Voice" and BOMA style.
-* **10. Competition & Innovation:** Rival channel benchmarking and the "Angle Inverter."
-* **11. The Impostor (Bored Viewer):** The brutal red-team agent who flags when an idea feels like homework.
+## 1. Project Overview & Origin
+
+Inspired by Emperor Ashoka’s legendary council of the **Nine Unknown Men**—where each master guarded one dangerous, specialized domain of human knowledge—and fused with the intelligence community's **"Tenth Man Doctrine"** (mandated opposition against consensus), the **Ashoka-10 Engine (A10)** is an institutional decision-making system designed to scale and monetize *Echoes Unsealed*.
+
+Rather than relying on creator guesswork, every documentary topic, script hook, and packaging asset must survive an intense, 3-round **"Among Us" style Emergency Meeting** adjudicated by 10 specialized ministries and 1 rogue "Bored Viewer" agent.
+
+```text
+               ┌────────────────────────────────────────────────────────┐
+               │                THE ASHOKA-10 ENGINE (A10)              │
+               │         10 Specialized Ministries + 1 Impostor         │
+               └───────────────────────────┬────────────────────────────┘
+                                           │
+         ┌─────────────────────────────────┼────────────────────────────────┐
+         ▼                                 ▼                                ▼
+[Historical & Script]            [Audience & Algorithm]           [Finance & Governance]
+• 01. Historical Research        • 03. Marketing Psychology       • 08. Monetization & CPM
+• 02. Script & Narration         • 04. Titles & Thumbnails        • 09. Brand & "Raw Voice"
+• 05. Retention & Cadence        • 07. Analytics & Studio Data    • 10. Competition & Inverter
+• 06. Production & Tech                                           • 11. The Impostor (Red Team)
+```
 
 ---
 
-## 3. Advanced Engine Features
-1. **Adversarial Emergency Meeting:** 3-round debates with simulated 2-minute speaking budgets.
-2. **The "Angle Inverter":** Flips saturated historical topics into fresh, viral underdog angles.
-3. **The "Yellow Dollar" Scanner:** Automatic advertiser-safety linting with safe narrative swaps.
-4. **Retention Cadence Mapping:** Narration WPM tracker with automatic visual cut cues every 7 seconds.
-5. **Algorithmic Priming:** Auto-generates 3 Community Tab polls 48 hours prior to launch.
-6. **Post-Mortem Self-Learning Loop:** Feeds real YouTube Studio metrics back into the system to dynamically adjust ministry voting weights.
-7. **The Human Authorization Gate:** Post-greenlight asset preparation pauses with:  
-   *`"I am ready with all shot breakdowns, scene cues, and asset specifications. If you say YES, I will proceed."`*
+## 2. Core Operational Pillars
+
+1. **The 3-Round Emergency Meeting:** Timed 2-minute adversarial debates (Accusation Table $\rightarrow$ Cross-Exam & Receipts $\rightarrow$ Voting Table & Ejection).
+2. **The "Angle Inverter":** Flips saturated historical topics into fresh, high-CTR underdog perspectives.
+3. **The "Yellow Dollar" Scanner:** Scans narration for advertiser-unfriendly keywords and replaces them with monetization-safe phrasing.
+4. **Retention Cadence Mapping:** Calculates word-per-minute (WPM) narration rhythm with visual cut cues every 7 seconds.
+5. **Algorithmic Priming:** Generates 3 YouTube Community Tab polls 48 hours prior to launch.
+6. **Post-Mortem Feedback Loop (`POST-MORTEM`):** Ingests live YouTube Studio CTR and retention data to dynamically calibrate ministry voting weights.
+7. **The Human Authorization Gate (Sovereign Rule):** The engine organizes all shot breakdowns and packaging specs, but **never** initiates asset generation without explicit creator confirmation:  
+   > *"I am ready with all shot breakdowns, scene cues, and asset specifications. If you say YES, I will proceed."*
+
+---
+
+## 3. Command Suite
+
+| Command | Action |
+|---|---|
+| `DEBATE ON [Proposal]` | Calls the full 3-round Ashoka-10 Emergency Meeting. |
+| `CHECK TOPIC` | Deploys Ministries 1, 3, 7, 10 for rapid demand & competition audit. |
+| `CHECK SCRIPT` | Deploys Ministries 1, 2, 5 for accuracy, emotional hooks & retention drops. |
+| `CHECK TITLE` | Deploys Ministries 3, 4, 10 for curiosity gap, CTR, and rival contrast. |
+| `CHECK THUMBNAIL` | Deploys Ministries 3, 4, 9, 10 for visual hierarchy & brand edge. |
+| `CHECK PRODUCTION` | Deploys Ministries 2, 5, 6 for scene tempo & asset feasibility. |
+| `CHECK MONETIZATION` | Deploys Ministries 7, 8, 9 for CPM safety, YPP eligibility & community trust. |
+| `FULL MINISTRY CHECK` | Deploys all 10 Ministries for a complete channel or video dossier audit. |
+| `POST-MORTEM [Video]` | Ingests studio analytics to update internal agent memory. |
 
 ---
 
 ## 4. Repository Structure
+
 ```text
 echoes-unsealed-council/
-├── README.md              # Project overview, architecture, and feature index
-├── COUNCIL_PROTOCOL.md    # 11 personas, 3-round protocol, and confirmation gate
-├── SCORECARD.md           # 100-point algorithmic evaluation rubric
-└── PROMPT_TEMPLATE.md     # Universal, model-agnostic prompt for any LLM
+├── README.md              # The Ashoka-10 Engine (A10) architecture & thesis
+├── COUNCIL_PROTOCOL.md    # 11 personas, 3-round emergency meeting, and confirmation gate
+├── SCORECARD.md           # 100-point weighted algorithmic evaluation rubric
+└── PROMPT_TEMPLATE.md     # Universal, model-agnostic A10 prompt for any LLM
 ```
