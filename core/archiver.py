@@ -8,9 +8,14 @@ import re
 import json
 from datetime import datetime
 from pathlib import Path
-from docx import Document
-from docx.shared import Inches, Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+try:
+    from docx import Document
+    from docx.shared import Inches, Pt, RGBColor
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    HAS_DOCX = True
+except ImportError:
+    HAS_DOCX = False
 
 def sanitize_folder_name(name: str) -> str:
     """Sanitize title for cross-platform filesystem safety."""
@@ -59,7 +64,16 @@ class A10Archiver:
 
         # 3. Save Microsoft Word Document (.docx)
         docx_path = session_dir / "PRODUCTION_DOSSIER.docx"
-        self._generate_word_doc(docx_path, title, time_short, full_transcript, scorecard, verdict, asset_spec)
+        if HAS_DOCX:
+            self._generate_word_doc(docx_path, title, time_short, full_transcript, scorecard, verdict, asset_spec)
+        else:
+            # Fallback to rich structured document if docx library is not yet installed
+            fallback_path = session_dir / "PRODUCTION_DOSSIER.txt"
+            with open(fallback_path, "w", encoding="utf-8") as f:
+                f.write(f"THE ASHOKA-10 ENGINE (A10) — OFFICIAL DOSSIER\n")
+                f.write(f"Topic: {title}\nTimestamp: {time_short}\nStatus: {verdict.get('status', 'GREENLIT')}\n")
+                f.write(f"Score: {scorecard.get('total_score', 'N/A')}/100\n" + "="*60 + "\n\n")
+                f.write(full_transcript)
 
         # 4. Save Asset Specification if provided
         if asset_spec:

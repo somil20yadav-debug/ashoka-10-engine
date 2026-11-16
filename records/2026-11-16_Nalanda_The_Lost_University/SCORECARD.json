@@ -1,0 +1,43 @@
+{
+  "topic": "Nalanda - The Lost University",
+  "timestamp": "2026-11-16 23:07",
+  "scorecard": {
+    "total_score": 88,
+    "breakdown": {
+      "Audience Demand & Curiosity": {
+        "weight": 20,
+        "score": 18
+      },
+      "Opening Hook & Story Arc": {
+        "weight": 15,
+        "score": 14
+      },
+      "Historical Credibility": {
+        "weight": 15,
+        "score": 14
+      },
+      "Title & Thumbnail Potential": {
+        "weight": 15,
+        "score": 13
+      },
+      "Viewer Retention Potential": {
+        "weight": 15,
+        "score": 13
+      },
+      "Production Feasibility": {
+        "weight": 10,
+        "score": 8
+      },
+      "Monetization & Advertiser Safety": {
+        "weight": 10,
+        "score": 8
+      }
+    }
+  },
+  "verdict": {
+    "status": "GREENLIT",
+    "winning_angle": "The Inverted Betrayal Perspective for 'Nalanda - The Lost University'",
+    "vote_tally": "7 APPROVE / 0 REJECT",
+    "next_action": "Compile Production Dossier and seek Creator Confirmation."
+  }
+}
