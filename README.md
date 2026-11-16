@@ -19,11 +19,29 @@ Rather than relying on creator guesswork, every documentary topic, script hook, 
          ┌─────────────────────────────────┼────────────────────────────────┐
          ▼                                 ▼                                ▼
 [Historical & Script]            [Audience & Algorithm]           [Finance & Governance]
-• 01. Historical Research        • 03. Marketing Psychology       • 08. Monetization & CPM
-• 02. Script & Narration         • 04. Titles & Thumbnails        • 09. Brand & "Raw Voice"
-• 05. Retention & Cadence        • 07. Analytics & Studio Data    • 10. Competition & Inverter
-• 06. Production & Tech                                           • 11. The Impostor (Red Team)
+• 1. Historical Research         • 3. Marketing & Psychology      • 8. Monetization & Finance
+• 2. Script & Narration          • 4. Titles & Thumbnails         • 9. Brand & Community
+• 5. Retention & Editing         • 7. Analytics & Growth          • 10. Competition & Innovation
+• 6. Production & Technology                                      • 11. Young Viewer (Red Team)
 ```
+
+---
+
+## 2. The Full Government (11 Ministries)
+
+| Ministry | What It Must Judge |
+|---|---|
+| **1. Historical Research** | Accuracy, sources, historical credibility |
+| **2. Script & Narration** | Storytelling, voice tags, emotional delivery |
+| **3. Marketing & Audience Psychology** | Audience demand, curiosity, emotional connection |
+| **4. Titles & Thumbnails** | Packaging, click appeal, visual promise |
+| **5. Retention & Editing** | Scene duration, pacing, hooks, watch time |
+| **6. Production & Technology** | Antigravity workflow, image generation, movement |
+| **7. Analytics & Growth** | CTR, retention, subscribers, channel growth |
+| **8. Monetization & Finance** | Production cost, efficiency, YPP sustainability |
+| **9. Brand & Community** | Echoes Unsealed identity, BOMA, returning viewers |
+| **10. Competition & Innovation** | Competitor standards, originality, stronger alternatives |
+| **11. Young Viewer** | Understandability, excitement, boredom, recommendation potential |
 
 ---
 

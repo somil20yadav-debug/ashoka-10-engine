@@ -20,17 +20,17 @@ from core.youtube_recon import YouTubeCompetitorRecon
 from core.llm_gateway import FrontierLLMGateway
 
 MINISTRY_ROSTER = {
-    "01": {"name": "Historical Research", "mandate": "Primary sources, archival accuracy, chronological verification"},
-    "02": {"name": "Script & Narration", "mandate": "3-act tension curves, emotional stakes, opening hooks"},
-    "03": {"name": "Marketing & Psychology", "mandate": "Curiosity gap, search volume, viewer intent"},
-    "04": {"name": "Titles & Thumbnails", "mandate": "Visual contrast, focal hierarchy, high-CTR framing"},
-    "05": {"name": "Retention & Editing", "mandate": "WPM pacing, 7-second cut cues, drop-off elimination"},
-    "06": {"name": "Production & Technology", "mandate": "Pipeline feasibility, asset throughput, render management"},
-    "07": {"name": "Analytics & Growth", "mandate": "Studio conversion metrics, AVD curve, returning viewers"},
-    "08": {"name": "Monetization & Finance", "mandate": "YPP advertiser suitability, CPM optimization, Yellow Dollar scan"},
-    "09": {"name": "Brand & Community", "mandate": "Channel identity, BOMA style, inviolable Raw Voice protection"},
-    "10": {"name": "Competition & Innovation", "mandate": "Rival benchmarking, Angle Inverter, blue-ocean framing"},
-    "11": {"name": "The Impostor (Bored Viewer)", "mandate": "Brutal red-team impatience, homework detector"}
+    "01": {"name": "Historical Research", "mandate": "Accuracy, sources, historical credibility"},
+    "02": {"name": "Script & Narration", "mandate": "Storytelling, voice tags, emotional delivery"},
+    "03": {"name": "Marketing & Audience Psychology", "mandate": "Audience demand, curiosity, emotional connection"},
+    "04": {"name": "Titles & Thumbnails", "mandate": "Packaging, click appeal, visual promise"},
+    "05": {"name": "Retention & Editing", "mandate": "Scene duration, pacing, hooks, watch time"},
+    "06": {"name": "Production & Technology", "mandate": "Antigravity workflow, image generation, movement"},
+    "07": {"name": "Analytics & Growth", "mandate": "CTR, retention, subscribers, channel growth"},
+    "08": {"name": "Monetization & Finance", "mandate": "Production cost, efficiency, YPP sustainability"},
+    "09": {"name": "Brand & Community", "mandate": "Echoes Unsealed identity, BOMA, returning viewers"},
+    "10": {"name": "Competition & Innovation", "mandate": "Competitor standards, originality, stronger alternatives"},
+    "11": {"name": "Young Viewer", "mandate": "Understandability, excitement, boredom, recommendation potential"}
 }
 
 class Ashoka10Engine:

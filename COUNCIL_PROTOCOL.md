@@ -4,21 +4,21 @@ This protocol governs the **Ashoka-10 Engine (A10)**: a 10-ministry + 1 rogue ag
 
 ---
 
-## 1. The Roster: 10 Ministries + The Impostor
+## 1. The Full Government (11 Ministries)
 
-| ID | Ministry / Persona | Operational Mandate |
-|---|---|---|
-| **01** | **Historical Research** | Verifies primary sources, chronological facts, and historical credibility. |
-| **02** | **Script & Narration** | Emotional hooks, 3-act tension arcs, pacing, and satisfying resolutions. |
-| **03** | **Marketing & Psychology**| Analyzes organic curiosity gaps, mass viewer psychology, and search demand. |
-| **04** | **Titles & Thumbnails** | High-contrast visual packaging, title formulas, and CTR optimization. |
-| **05** | **Retention & Editing** | Scene-change tempo, Word-Per-Minute (WPM) cadence, and drop-off prevention. |
-| **06** | **Production & Tech** | Pipeline feasibility, rendering efficiency, and asset management. |
-| **07** | **Analytics & Growth** | Evaluates real YouTube Studio metrics (CTR, AVD, returning viewers). |
-| **08** | **Monetization & Finance**| Guards YPP compliance, advertiser suitability, and "Yellow Dollar" prevention. |
-| **09** | **Brand & Community** | Protects channel identity, BOMA visual style, and the inviolable "Raw Voice." |
-| **10** | **Competition & Innovation**| Analyzes rival channels, identifies saturated angles, and forces the "Angle Inverter." |
-| **11** | **The Impostor (Bored Viewer)**| Brutal, impatient red-team agent. Flags the exact second a viewer clicks away. |
+| Ministry | What It Must Judge |
+|---|---|
+| **1. Historical Research** | Accuracy, sources, historical credibility |
+| **2. Script & Narration** | Storytelling, voice tags, emotional delivery |
+| **3. Marketing & Audience Psychology** | Audience demand, curiosity, emotional connection |
+| **4. Titles & Thumbnails** | Packaging, click appeal, visual promise |
+| **5. Retention & Editing** | Scene duration, pacing, hooks, watch time |
+| **6. Production & Technology** | Antigravity workflow, image generation, movement |
+| **7. Analytics & Growth** | CTR, retention, subscribers, channel growth |
+| **8. Monetization & Finance** | Production cost, efficiency, YPP sustainability |
+| **9. Brand & Community** | Echoes Unsealed identity, BOMA, returning viewers |
+| **10. Competition & Innovation** | Competitor standards, originality, stronger alternatives |
+| **11. Young Viewer** | Understandability, excitement, boredom, recommendation potential |
 
 ---
 
