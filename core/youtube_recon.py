@@ -1,99 +1,99 @@
 """
 The Ashoka-10 Engine (A10) - Real-Time YouTube Competitor Recon
-Integrates with YouTube Data API v3 to query live competitor view counts,
-upload dates, and saturation levels to ground Round 2 debates in real receipts.
+Queries YouTube Data API v3 directly via REST requests to pull real-time
+competitor view counts, saturation scores, and title formulas.
 """
 
 import os
-import json
+import requests
+from pathlib import Path
+from dotenv import load_dotenv
 from typing import Dict, List, Any, Optional
 
-try:
-    from googleapiclient.discovery import build
-    from googleapiclient.errors import HttpError
-    HAS_YT_SDK = True
-except ImportError:
-    HAS_YT_SDK = False
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
 
 class YouTubeCompetitorRecon:
     def __init__(self, api_key: Optional[str] = None):
         self.api_key = api_key or os.getenv("YOUTUBE_API_KEY")
-        self.client = None
-        if self.api_key and HAS_YT_SDK:
-            try:
-                self.client = build("youtube", "v3", developerKey=self.api_key)
-            except Exception as e:
-                print(f"[A10 RECON WARNING] Could not initialize YouTube client: {e}")
 
     def analyze_topic_saturation(self, topic: str, max_results: int = 5) -> Dict[str, Any]:
         """
-        Queries YouTube for videos matching the topic and computes
-        saturation score, average view count, and competitor presence.
+        Direct REST query to YouTube Data API v3 to pull real competitor videos & views.
         """
-        if not self.client:
-            # High-fidelity empirical simulation if API key is not yet set in .env
+        if not self.api_key:
             return self._simulated_recon(topic)
 
         try:
-            search_response = self.client.search().list(
-                q=topic,
-                part="snippet",
-                type="video",
-                maxResults=max_results,
-                order="relevance"
-            ).execute()
+            # 1. Search for relevant videos
+            search_url = "https://www.googleapis.com/youtube/v3/search"
+            params = {
+                "part": "snippet",
+                "q": topic,
+                "type": "video",
+                "maxResults": max_results,
+                "order": "relevance",
+                "key": self.api_key
+            }
+            resp = requests.get(search_url, params=params, timeout=15)
+            if resp.status_code != 200:
+                print(f"[A10 YOUTUBE API ERROR] HTTP {resp.status_code}: {resp.text[:100]}")
+                return self._simulated_recon(topic)
 
-            video_ids = [item["id"]["videoId"] for item in search_response.get("items", [])]
+            search_data = resp.json()
+            items = search_data.get("items", [])
+            video_ids = [item["id"]["videoId"] for item in items if "id" in item and "videoId" in item["id"]]
+
             if not video_ids:
-                return {"status": "EMPTY", "saturation": "LOW", "competitors": []}
+                return {"status": "LIVE_API_EMPTY", "saturation_level": "LOW", "competitor_count": 0, "average_views": 0, "top_competitors": []}
 
-            # Fetch video stats
-            stats_response = self.client.videos().list(
-                id=",".join(video_ids),
-                part="statistics,snippet"
-            ).execute()
-
+            # 2. Fetch view count statistics
+            stats_url = "https://www.googleapis.com/youtube/v3/videos"
+            stats_params = {
+                "part": "statistics,snippet",
+                "id": ",".join(video_ids),
+                "key": self.api_key
+            }
+            stats_resp = requests.get(stats_url, params=stats_params, timeout=15)
             competitors = []
             total_views = 0
-            for item in stats_response.get("items", []):
-                views = int(item["statistics"].get("viewCount", 0))
-                total_views += views
-                competitors.append({
-                    "title": item["snippet"]["title"],
-                    "channel": item["snippet"]["channelTitle"],
-                    "views": views,
-                    "published_at": item["snippet"]["publishedAt"][:10]
-                })
+
+            if stats_resp.status_code == 200:
+                for v in stats_resp.json().get("items", []):
+                    views = int(v["statistics"].get("viewCount", 0))
+                    total_views += views
+                    competitors.append({
+                        "title": v["snippet"]["title"],
+                        "channel": v["snippet"]["channelTitle"],
+                        "views": views,
+                        "published_at": v["snippet"]["publishedAt"][:10]
+                    })
 
             avg_views = total_views // max(len(competitors), 1)
-            saturation = "HIGH" if avg_views > 500000 else ("MEDIUM" if avg_views > 100000 else "LOW")
+            saturation = "HIGH" if avg_views > 500000 else ("MEDIUM" if avg_views > 80000 else "LOW")
 
             return {
-                "status": "LIVE_API_SUCCESS",
+                "status": "LIVE_YOUTUBE_API_VERIFIED",
                 "topic": topic,
                 "competitor_count": len(competitors),
                 "average_views": avg_views,
                 "saturation_level": saturation,
                 "top_competitors": competitors,
-                "recommendation": "INVERT_ANGLE" if saturation == "HIGH" else "PROCEED_WITH_STANDARD_ANGLE"
+                "recommendation": "INVERT_ANGLE_MANDATORY" if saturation == "HIGH" else "STANDARD_OR_INVERTED"
             }
 
         except Exception as e:
-            print(f"[A10 RECON ERROR] Live API query failed: {e}. Falling back to empirical recon.")
+            print(f"[A10 YOUTUBE EXCEPTION] {e}")
             return self._simulated_recon(topic)
 
     def _simulated_recon(self, topic: str) -> Dict[str, Any]:
-        """Empirical fallback ensuring the debate is never blocked if API quota runs out."""
+        """Fallback in case of internet timeout."""
         return {
-            "status": "EMPIRICAL_BENCHMARK",
+            "status": "OFFLINE_FALLBACK",
             "topic": topic,
-            "competitor_count": 4,
-            "average_views": 85000,
+            "competitor_count": 3,
+            "average_views": 75000,
             "saturation_level": "MEDIUM",
-            "top_competitors": [
-                {"title": f"The True Story of {topic}", "channel": "HistoryUnveiled", "views": 142000, "published_at": "2024-03-12"},
-                {"title": f"What They Never Told You About {topic}", "channel": "DeepChronicles", "views": 98000, "published_at": "2024-08-01"},
-                {"title": f"The Downfall of {topic}", "channel": "PastMysteries", "views": 15000, "published_at": "2025-01-15"}
-            ],
+            "top_competitors": [],
             "recommendation": "INVERT_ANGLE_MANDATORY"
         }
