@@ -87,40 +87,12 @@ Rather than relying on creator guesswork, every documentary topic, script hook, 
 
 ---
 
-## 5. Free Voice Synthesis & Script Tag Pipeline (Zero Credit Exhaustion)
-
-To eliminate dependency on expensive third-party credit-limited APIs (e.g. ElevenLabs free tier burnout), A10 includes a modular, dual-engine voice pipeline in `core/tts_synthesizer.py`:
-
-| Engine | Mechanism | Handling of Script Tags | Best For |
-|---|---|---|---|
-| **Edge-TTS (SSML)** | Microsoft Neural Speech (Cloud, Unlimited) | **Converts tags into SSML:** parses `[whisper]`, `[serious]`, and `[pause: Xs]` into dynamic voice delivery styles and silence breaks. | Dynamic narration with emotional shifts and suspense pauses. |
-| **Kokoro-82M** | Local 82M Neural Model (`am_adam`, `bm_george`) | **Automated Tag Stripper:** regex strips `[SFX: ...]` and bracket cues, generating clean, human studio-grade voiceover. | Deep documentary tone with warm vocal textures. |
-
-### CLI Usage:
-
-```bash
-# Edge-TTS with full SSML tag emotion & dramatic pauses:
-python -m core.tts_synthesizer --engine edge --ssml --voice en-US-GuyNeural --text "[serious] History was sealed. [pause: 800ms] [whisper] But the truth escaped." --out narration.mp3
-
-# Kokoro-82M studio voice with automated tag cleaning:
-python -m core.tts_synthesizer --engine kokoro --voice am_adam --text "[SFX: Gavel] History tells a lie." --out narration.wav
-```
-
----
-
-## 6. Repository Structure
+## 5. Repository Structure
 
 ```text
 echoes-unsealed-council/
 ├── README.md              # The Ashoka-10 Engine (A10) architecture & thesis
 ├── COUNCIL_PROTOCOL.md    # 11 personas, 3-round emergency meeting, and confirmation gate
 ├── SCORECARD.md           # 100-point weighted algorithmic evaluation rubric
-├── PROMPT_TEMPLATE.md     # Universal, model-agnostic A10 prompt for any LLM
-├── core/
-│   ├── engine.py          # Parallel A10 multi-agent orchestrator
-│   ├── tts_synthesizer.py # Matchstick-straight Edge-TTS & Kokoro dual synthesizer
-│   ├── full_check.py      # Full 11-ministry verification test suite
-│   ├── archiver.py        # Automated dossier & Word (.docx) generator
-│   └── youtube_recon.py   # Live YouTube metadata grounding
-└── records/               # Production dossiers & debate transcripts
+└── PROMPT_TEMPLATE.md     # Universal, model-agnostic A10 prompt for any LLM
 ```
