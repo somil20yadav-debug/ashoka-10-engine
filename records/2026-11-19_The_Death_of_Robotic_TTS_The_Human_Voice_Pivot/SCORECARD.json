@@ -1,0 +1,24 @@
+{
+  "debate_id": "2026-11-19_The_Death_of_Robotic_TTS_The_Human_Voice_Pivot",
+  "topic": "Total Abandonment of Robotic TTS: The Brutal Truth Behind Edge-TTS & The Strategic Pivot to True Human Emotion",
+  "score": 99,
+  "verdict": "UNANIMOUS_PIVOT_MANDATE",
+  "ministries": {
+    "01_historical_research": {"vote": "APPROVE PIVOT", "score": 98},
+    "02_script_narration": {"vote": "APPROVE PIVOT", "score": 100},
+    "03_audience_psychology": {"vote": "APPROVE PIVOT", "score": 99},
+    "04_titles_visuals": {"vote": "APPROVE PIVOT", "score": 97},
+    "05_retention_editing": {"vote": "APPROVE PIVOT", "score": 100},
+    "06_production_technology": {"vote": "APPROVE PIVOT", "score": 99},
+    "07_analytics_growth": {"vote": "APPROVE PIVOT", "score": 98},
+    "08_monetization_finance": {"vote": "APPROVE PIVOT", "score": 99},
+    "09_brand_community": {"vote": "APPROVE PIVOT", "score": 98},
+    "10_competition_innovation": {"vote": "APPROVE PIVOT", "score": 100},
+    "11_young_viewer": {"vote": "APPROVE PIVOT", "score": 100}
+  },
+  "core_findings": [
+    "Edge-TTS cannot produce human vocal fry, respiratory intake, or organic laryngeal resonance regardless of SSML or EQ filtering.",
+    "Mobile feeds (Instagram Reels / YouTube Shorts) trigger immediate bounce-rate swipes upon detecting synthetic TTS cadence.",
+    "Matchsticks must pivot to either Creator 1-Take Phone Mic Ingestion ($0, 100% human) or ElevenLabs Generative Actors (commercial standard)."
+  ]
+}

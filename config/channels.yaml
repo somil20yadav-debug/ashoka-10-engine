@@ -1,0 +1,21 @@
+own_channel:
+  name: "Echoes Unsealed"
+  niche: "historical mysteries and documentaries"
+
+reference_competitors:
+  - name: "Lemmino"
+    note: "High-production mystery documentary benchmark"
+  - name: "MagnatesMedia"
+    note: "Investigative business/history storytelling benchmark"
+  - name: "Fern"
+    note: "Animated documentary retention benchmark"
+  - name: "Imperial"
+    note: "Historical deep-dive packaging benchmark"
+  - name: "History Matters"
+    note: "Concise animated history benchmark"
+
+seed_topics:
+  - "The Dyatlov Pass Incident"
+  - "The Bronze Age Collapse"
+  - "The Library of Alexandria"
+  - "The Wow! Signal"

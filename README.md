@@ -1,98 +1,119 @@
 # The Ashoka-10 Engine (A10)
 
-### *Adversarial Multi-Agent Governance Protocol for Algorithmic YouTube Growth*
+### *Evidence-Based Adversarial Planning & Evaluation Engine for YouTube Documentaries*
 
 ---
 
-## 1. Project Overview & Origin
+## 1. What A10 Actually Does
 
-Inspired by Emperor Ashoka’s legendary council of the **Nine Unknown Men**—where each master guarded one dangerous, specialized domain of human knowledge—and fused with the intelligence community's **"Tenth Man Doctrine"** (mandated opposition against consensus), the **Ashoka-10 Engine (A10)** is an institutional decision-making system designed to scale and monetize *Echoes Unsealed*.
+The **Ashoka-10 Engine (A10)** helps answer one question before video production begins: **"Should I make this video, and will it work?"**
 
-Rather than relying on creator guesswork, every documentary topic, script hook, and packaging asset must survive an intense, 3-round **"Among Us" style Emergency Meeting** adjudicated by 10 specialized ministries and 1 rogue "Bored Viewer" agent.
+* **Evidence First:** Collects competitor videos via YouTube Data API v3 into SQLite (`competitor_videos`), computes `channel_median_views` and `outlier_ratio = views / channel_median_views`, detects outliers, mines title patterns and repeated viewer questions, and checks saturation vs demand. When live data is missing, A10 reports `"insufficient data"` with `sample_size` rather than fabricating numbers.
+* **Adversarial Council (11 Ministries):** Runs a 3-round Emergency Meeting (`full`, `5_ministry`, or `single_prompt` baseline). Each ministry receives only its configured JSON evidence slice (`config/settings.yaml`), and the **Young Viewer (`11`)** red-team must cite evidence for criticisms (uncited statements are tagged `"opinion"` and weighted lower at `0.5` vs `1.0`).
+* **Single-Source Rubric (`config/rubric.yaml`):** Evaluates proposals on a 100-point rubric (`GREENLIT` >= 85 with >= 5 approvals, `REVISE` >= 70, `REJECTED` < 70), storing `rubric_version`, tokens, and estimated USD cost per run.
+* **Sovereign Confirmation Gate:** A10 **never** renders video or generates external media assets. It exports a summary-first dossier and waits for explicit creator `YES` (`a10 confirm <dossier_dir> --yes`) before writing `PRODUCTION_HANDOFF.json`.
 
-```text
-               ┌────────────────────────────────────────────────────────┐
-               │                THE ASHOKA-10 ENGINE (A10)              │
-               │         10 Specialized Ministries + 1 Impostor         │
-               └───────────────────────────┬────────────────────────────┘
-                                           │
-         ┌─────────────────────────────────┼────────────────────────────────┐
-         ▼                                 ▼                                ▼
-[Historical & Script]            [Audience & Algorithm]           [Finance & Governance]
-• 1. Historical Research         • 3. Marketing & Psychology      • 8. Monetization & Finance
-• 2. Script & Narration          • 4. Titles & Thumbnails         • 9. Brand & Community
-• 5. Retention & Editing         • 7. Analytics & Growth          • 10. Competition & Innovation
-• 6. Production & Technology                                      • 11. Young Viewer (Red Team)
+---
+
+## 2. Quickstart & Packaging
+
+```bash
+pip install -e .
+a10 setup
+a10 demo
 ```
 
+* `pip install -e .` installs the `a10` CLI (`pyproject.toml`).
+* `a10 setup` copies `.env.example` to `.env` if missing, validates `config/*.yaml`, initializes `records/ashoka10.sqlite` (WAL mode) and cache directories, and reports detected API keys.
+* `a10 demo` runs a full offline debate with **zero API keys** using the deterministic fallback gateway.
+
 ---
 
-## 2. The Full Government (11 Ministries)
+## 3. CLI Commands
 
-| Ministry | What It Must Judge |
+| Command | Description |
 |---|---|
-| **1. Historical Research** | Accuracy, sources, historical credibility |
-| **2. Script & Narration** | Storytelling, voice tags, emotional delivery |
-| **3. Marketing & Audience Psychology** | Audience demand, curiosity, emotional connection |
-| **4. Titles & Thumbnails** | Packaging, click appeal, visual promise |
-| **5. Retention & Editing** | Scene duration, pacing, hooks, watch time |
-| **6. Production & Technology** | Antigravity workflow, image generation, movement |
-| **7. Analytics & Growth** | CTR, retention, subscribers, channel growth |
-| **8. Monetization & Finance** | Production cost, efficiency, YPP sustainability |
-| **9. Brand & Community** | Echoes Unsealed identity, BOMA, returning viewers |
-| **10. Competition & Innovation** | Competitor standards, originality, stronger alternatives |
-| **11. Young Viewer** | Understandability, excitement, boredom, recommendation potential |
+| `a10 setup` | One-command workspace setup (`.env`, config validation, SQLite/dirs). |
+| `a10 demo [--proposal "..."]` | Offline end-to-end demo requiring no API keys. |
+| `a10 debate "<Proposal>" [--mode full\|5_ministry\|single_prompt] [--offline] [--script-file path]` | Runs evaluation (`--single-prompt` and `--five-ministry` shortcuts supported), archives summary-first dossiers (`.md`, `.docx`, `.json`, `ASSET_SPEC.txt`), and logs to SQLite. |
+| `a10 check <AREA> "<Content>" [--script-file path] [--offline]` | Targeted audit (`TOPIC`, `SCRIPT`, `TITLE`, `THUMBNAIL`, `PRODUCTION`, `MONETIZATION`, `FULL`) with scoped evidence and linters. |
+| `a10 discover --niche "<Niche>" [--offline] [--limit 10]` | Finds high-outlier, low-saturation topic gaps backed by `competitor_videos` evidence. |
+| `a10 confirm <dossier_dir> --yes` | Enforces the Sovereign Gate (`YES` required) and writes `PRODUCTION_HANDOFF.json`. |
+| `a10 import-csv <csv_path> [--run-id N]` | Imports YouTube Studio CSV exports into `my_videos` linked to `a10_runs`. |
+| `a10 post-mortem [--video-id ID]` | Compares predicted A10 score against real Studio outcomes. |
+| `a10 correlation [--metric outcome_score\|views\|ctr_percent\|...]` | Spearman correlation between predicted score and real outcomes (`insufficient data` under `n=30`). |
+| `a10 recalibrate [--approve-id ID --yes]` | Proposes a new rubric version from empirical data (`n >= 30`); never auto-applies without `YES`. |
+| `a10 eval [--run-missing] [--offline] [--metric ...]` | Backtest & ablation (`full` vs `5_ministry` vs `single_prompt`) against real outcomes and cost. |
 
 ---
 
-## 2. Core Operational Pillars
+## 4. Honest Heuristics & Current Limitations
 
-1. **The 3-Round Emergency Meeting:** Timed 2-minute adversarial debates (Accusation Table $\rightarrow$ Cross-Exam & Receipts $\rightarrow$ Voting Table & Ejection).
-2. **The "Angle Inverter":** Flips saturated historical topics into fresh, high-CTR underdog perspectives.
-3. **The "Yellow Dollar" Scanner:** Scans narration for advertiser-unfriendly keywords and replaces them with monetization-safe phrasing.
-4. **Retention Cadence Mapping:** Calculates word-per-minute (WPM) narration rhythm with visual cut cues every 7 seconds.
-5. **Algorithmic Priming:** Generates 3 YouTube Community Tab polls 48 hours prior to launch.
-6. **Post-Mortem Feedback Loop (`POST-MORTEM`):** Ingests live YouTube Studio CTR and retention data to dynamically calibrate ministry voting weights.
-7. **The Human Authorization Gate (Sovereign Rule):** The engine organizes all shot breakdowns and packaging specs, but **never** initiates asset generation without explicit creator confirmation:  
-   > *"I am ready with all shot breakdowns, scene cues, and asset specifications. If you say YES, I will proceed."*
+* **Rule-of-Thumb Heuristics:**
+  * Narration pacing (`145 WPM` default, `135–155` target, `7.5s` cut limit, `15s` scene limit in `core/linters/cadence.py`) is a rule of thumb, not an empirical guarantee.
+  * The Yellow Dollar scanner (`core/linters/yellow_dollar.py`) is a configurable keyword/regex pre-screen, not an official YouTube monetization decision.
+  * `outcome_score` benchmarks in `config/settings.yaml` are configurable reference targets; raw Studio metrics are always preserved and testable via `--metric`.
+* **MCP Server (`src/index.ts`):** The TypeScript MCP server exposes `a10_debate`, `a10_check`, and `a10_post_mortem` tool schemas over stdio, currently returning acknowledgement text rather than invoking the Python engine directly.
+* **Multi-User Columns (No Auth Yet):** Core tables include additive `workspace_id` (`default`) and `user_id` (`owner`) columns; full authentication/access control is not implemented yet.
 
 ---
 
-## 3. Command Suite
+## 5. Observed `a10 eval` Baseline Result
 
-| Command | Action |
-|---|---|
-| `DEBATE ON [Proposal]` | Calls the full 3-round Ashoka-10 Emergency Meeting. |
-| `CHECK TOPIC` | Deploys Ministries 1, 3, 7, 10 for rapid demand & competition audit. |
-| `CHECK SCRIPT` | Deploys Ministries 1, 2, 5 for accuracy, emotional hooks & retention drops. |
-| `CHECK TITLE` | Deploys Ministries 3, 4, 10 for curiosity gap, CTR, and rival contrast. |
-| `CHECK THUMBNAIL` | Deploys Ministries 3, 4, 9, 10 for visual hierarchy & brand edge. |
-| `CHECK PRODUCTION` | Deploys Ministries 2, 5, 6 for scene tempo & asset feasibility. |
-| `CHECK MONETIZATION` | Deploys Ministries 7, 8, 9 for CPM safety, YPP eligibility & community trust. |
-| `FULL MINISTRY CHECK` | Deploys all 10 Ministries for a complete channel or video dossier audit. |
-| `POST-MORTEM [Video]` | Ingests studio analytics to update internal agent memory. |
+Running `python -m core.cli eval` against the current local database (`records/ashoka10.sqlite`) produced:
 
----
+```json
+{
+  "metric": "outcome_score",
+  "min_required_sample_size": 30,
+  "ablation": {
+    "full": { "status": "insufficient data", "sample_size": 0 },
+    "5_ministry": { "status": "insufficient data", "sample_size": 0 },
+    "single_prompt": { "status": "insufficient data", "sample_size": 0 }
+  },
+  "recommendation": {
+    "decision": "INSUFFICIENT_DATA",
+    "recommended_mode": null,
+    "reason": "Cannot recommend from numbers yet: modes ['full', '5_ministry', 'single_prompt'] have fewer than n=30 paired outcomes (sample_sizes={'full': 0, '5_ministry': 0, 'single_prompt': 0})."
+  }
+}
+```
 
-## 4. Tech Stack & Codebase Composition (100% Ratio)
-
-| Technology | Percentage | Implementation in Project |
-|---|---|---|
-| **Python** | **55%** | Core multi-agent engine, parallel thread execution (`ThreadPoolExecutor`), linters (Yellow Dollar & Retention Cadence), YouTube recon, and Word `.docx` generator. |
-| **TypeScript / Node** | **20%** | Universal Model Context Protocol (MCP) server (`src/index.ts`) connecting the engine directly into AI IDEs (Antigravity, Cursor, Claude Code). |
-| **SQL / SQLite** | **10%** | Relational database (`core/db.py`), tables for votes/debates/post-mortems, and WAL-mode performance. |
-| **JSON & Markdown** | **10%** | Dynamic policy engine (`config/youtube_policy.json`), parliamentary protocols, and scorecards. |
-| **Docker & Git** | **5%** | Containerized deployment (`Dockerfile`, `docker-compose.yml`), security auth guard, and version control. |
-| **TOTAL** | **100%** | **Complete Full-Stack Adversarial AI System** |
+Until at least `n=30` linked videos with real YouTube Studio outcomes are imported via `a10 import-csv`, A10 explicitly reports `INSUFFICIENT_DATA` (or `NO_SIGNAL` if `n >= 30` yields no significant correlation).
 
 ---
 
-## 5. Repository Structure
+## 6. Repository Structure
 
 ```text
 echoes-unsealed-council/
-├── README.md              # The Ashoka-10 Engine (A10) architecture & thesis
-├── COUNCIL_PROTOCOL.md    # 11 personas, 3-round emergency meeting, and confirmation gate
-├── SCORECARD.md           # 100-point weighted algorithmic evaluation rubric
-└── PROMPT_TEMPLATE.md     # Universal, model-agnostic A10 prompt for any LLM
+├── config/
+│   ├── rubric.yaml        # Single source of truth for 100-pt rubric & verdicts
+│   ├── settings.yaml      # Linters, cadence, recon, gateway, council, discover & learning settings
+│   ├── channels.yaml      # Channel identity & competitor reference list
+│   └── youtube_policy.json
+├── core/
+│   ├── archiver.py        # Summary-first .md, .docx, .json, and ASSET_SPEC.txt exporter
+│   ├── auth.py            # Sovereign local mode / optional access check
+│   ├── cache.py           # Thread-safe TTL disk cache
+│   ├── cli.py             # `a10` CLI entrypoint
+│   ├── config.py          # Config & env path resolver
+│   ├── db.py              # SQLite WAL schema & additive migrations
+│   ├── discover.py        # Topic gap discovery (`a10 discover`)
+│   ├── engine.py          # 3-round council, 5-ministry mode & single-prompt baseline
+│   ├── eval.py            # Backtest & ablation evaluator (`a10 eval`)
+│   ├── evidence.py        # Outliers, title patterns, saturation vs demand, comment mining, citations
+│   ├── gateway.py         # Multi-model gateway with retries, backoff, caching & token/cost tracking
+│   ├── handoff.py         # YES-gated PRODUCTION_HANDOFF.json writer
+│   ├── learning.py        # Studio CSV importer, post-mortem, Spearman correlation & recalibration
+│   ├── youtube_recon.py   # YouTube Data API v3 collector
+│   └── linters/           # Cadence/scene pacing analyzer & Yellow Dollar scanner
+├── tests/                 # pytest suite
+├── src/index.ts           # TypeScript MCP server
+├── pyproject.toml         # pip-installable package & `a10` script
+├── Dockerfile / docker-compose.yml
+├── .env.example
+├── COUNCIL_PROTOCOL.md
+├── SCORECARD.md
+└── ARCHITECTURE_NOTES.md
 ```

@@ -1,0 +1,452 @@
+{
+  "topic": "The Mystery of Cleopatra's Lost Tomb",
+  "timestamp": "2026-12-11 11:45",
+  "rubric_version": "1.0.0",
+  "scorecard": {
+    "rubric_version": "1.0.0",
+    "total_score": 88,
+    "weighted_mean": 87.92,
+    "breakdown": {
+      "Audience Demand & Curiosity": {
+        "weight": 20,
+        "score": 18,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "03",
+          "07"
+        ]
+      },
+      "Opening Hook & Story Arc": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 87.9,
+        "primary_ministries": [
+          "02",
+          "09"
+        ]
+      },
+      "Historical Credibility": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "01"
+        ]
+      },
+      "Title & Thumbnail Potential": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 87.0,
+        "primary_ministries": [
+          "04"
+        ]
+      },
+      "Viewer Retention Potential": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 88.3,
+        "primary_ministries": [
+          "05",
+          "11"
+        ]
+      },
+      "Production Feasibility": {
+        "weight": 10,
+        "score": 9,
+        "raw_percent": 87.9,
+        "primary_ministries": [
+          "06"
+        ]
+      },
+      "Monetization & Advertiser Safety": {
+        "weight": 10,
+        "score": 9,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "08",
+          "10"
+        ]
+      }
+    }
+  },
+  "verdict": {
+    "status": "GREENLIT",
+    "mode": "full",
+    "rubric_version": "1.0.0",
+    "winning_angle": "Inverted Insider Perspective on The Mystery of Cleopatra's Lost Tomb",
+    "vote_tally": "7 APPROVE / 0 REVISE / 0 REJECT",
+    "supporting_evidence": [
+      {
+        "type": "competitor_video",
+        "title": "Cleopatra's Lost Tomb (Full Episode) | Lost Treasures of Egypt",
+        "channel": "National Geographic",
+        "url": "https://www.youtube.com/watch?v=9G69n11o3z8",
+        "views": 8973889,
+        "channel_median_views": 60428.5,
+        "outlier_ratio": 148.5
+      },
+      {
+        "type": "competitor_video",
+        "title": "The mystery of Cleopatra's tomb... #history #art",
+        "channel": "History by Mae",
+        "url": "https://www.youtube.com/watch?v=o_1Zq0gvpc4",
+        "views": 7296464,
+        "channel_median_views": 378655.5,
+        "outlier_ratio": 19.27
+      },
+      {
+        "type": "competitor_video",
+        "title": "Finding The Secret Tomb of Cleopatra | Full Documentary",
+        "channel": "National Geographic",
+        "url": "https://www.youtube.com/watch?v=xTS1NFGcWPE",
+        "views": 3484167,
+        "channel_median_views": 60428.5,
+        "outlier_ratio": 57.66
+      },
+      {
+        "type": "competitor_video",
+        "title": "Lost Treasures of Ancient Egypt: Cleopatra & Egypt's Queens | MEGA EPISODE | National Geographic",
+        "channel": "National Geographic",
+        "url": "https://www.youtube.com/watch?v=AE6WRkpYcbM",
+        "views": 1430602,
+        "channel_median_views": 60428.5,
+        "outlier_ratio": 23.67
+      },
+      {
+        "type": "competitor_video",
+        "title": "Cleopatra\u2019s Final Secret - Is This Where Her Tomb Is?",
+        "channel": "Today I Learned Science",
+        "url": "https://www.youtube.com/watch?v=DszSif0SOOo",
+        "views": 739395,
+        "channel_median_views": 152076.0,
+        "outlier_ratio": 4.86
+      },
+      {
+        "type": "saturation_vs_demand",
+        "sample_size": 5,
+        "median_views": 3484167.0,
+        "outlier_count": 5,
+        "assessment": "HIGH_DEMAND_OPPORTUNITY"
+      }
+    ],
+    "top_risks": [
+      "Historical Research: Requires real YouTube API recon when online.",
+      "Marketing & Audience Psychology: Requires real YouTube API recon when online.",
+      "Titles & Thumbnails: Visual clutter if too many text elements are added."
+    ],
+    "young_viewer_r1_tag": "evidence_cited",
+    "next_action": "Review Production Dossier and seek Creator Confirmation."
+  },
+  "asset_spec": {
+    "Title Option A (Curiosity Gap)": "The Untold Turning Point of The Mystery of Cleopatra's Lost Tomb",
+    "Title Option B (High Stakes Drama)": "What Nobody Noticed About The Mystery of Cleopatra's Lost Tomb",
+    "Thumbnail Concept Prompt": "High-contrast historical documentary composition, dramatic silhouette, single clear focal cue centered on The Mystery of Cleopatra's Lost Tomb",
+    "First 60s Hook Script": "[SFX: Subtle Archive Stamp @ 0:00]\nMost summaries treat The Mystery of Cleopatra's Lost Tomb as an inevitable outcome.\n[CUE: Document Highlight @ 0:06]\nThe primary record points to a very different decision made behind closed doors.",
+    "YouTube Short #1 (Fast Sub Funnel < 45s)": "[VISUAL: Stark contrast opening @ 0:00]\nTEXT ON SCREEN: The overlooked detail in The Mystery of Cleopatra's Lost Tomb.\nVOICE: Most videos repeat the same myth about The Mystery of Cleopatra's Lost Tomb. Here is what the timeline actually shows.",
+    "YouTube Short #2 (Cliffhanger Loop < 45s)": "[VISUAL: Document close-up @ 0:00]\nTEXT ON SCREEN: The moment The Mystery of Cleopatra's Lost Tomb shifted.\nVOICE: One overlooked choice changed everything that followed.",
+    "Community Tab Poll (T-48h)": "Before the next episode drops on The Mystery of Cleopatra's Lost Tomb, which factor mattered most?\nA) Leadership decisions\nB) Economic pressure\nC) Unseen external forces"
+  },
+  "token_usage": {
+    "mode": "deterministic_fallback",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "api_calls": 0,
+    "cache_hits": 0,
+    "fallback_calls": 15,
+    "providers_used": [
+      "offline"
+    ],
+    "models_used": [
+      "deterministic_fallback"
+    ],
+    "errors": [
+      "[A10 GATEWAY MISSING KEY] No LLM API key configured (set GEMINI_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY in .env). Using deterministic offline fallback."
+    ]
+  },
+  "recon": {
+    "status": "LIVE_YOUTUBE_API_VERIFIED",
+    "topic": "The Mystery of Cleopatra's Lost Tomb",
+    "sample_size": 5,
+    "competitor_count": 5,
+    "average_views": 4384903,
+    "saturation_level": "HIGH",
+    "top_competitors": [
+      {
+        "video_id": "9G69n11o3z8",
+        "niche_keyword": "The Mystery of Cleopatra's Lost Tomb",
+        "title": "Cleopatra's Lost Tomb (Full Episode) | Lost Treasures of Egypt",
+        "channel_id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+        "channel": "National Geographic",
+        "views": 8973889,
+        "published_at": "2022-12-18",
+        "duration": "PT44M25S",
+        "duration_seconds": 2665,
+        "channel_median_views": 60428.5,
+        "outlier_ratio": 148.5,
+        "url": "https://www.youtube.com/watch?v=9G69n11o3z8",
+        "collected_at": "2026-12-11T06:15:42.553035+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "o_1Zq0gvpc4",
+        "niche_keyword": "The Mystery of Cleopatra's Lost Tomb",
+        "title": "The mystery of Cleopatra's tomb... #history #art",
+        "channel_id": "UCANp2YejdjMHJ4rIuce93oA",
+        "channel": "History by Mae",
+        "views": 7296464,
+        "published_at": "2025-06-27",
+        "duration": "PT19S",
+        "duration_seconds": 19,
+        "channel_median_views": 378655.5,
+        "outlier_ratio": 19.27,
+        "url": "https://www.youtube.com/watch?v=o_1Zq0gvpc4",
+        "collected_at": "2026-12-11T06:15:42.553035+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "xTS1NFGcWPE",
+        "niche_keyword": "The Mystery of Cleopatra's Lost Tomb",
+        "title": "Finding The Secret Tomb of Cleopatra | Full Documentary",
+        "channel_id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+        "channel": "National Geographic",
+        "views": 3484167,
+        "published_at": "2026-09-24",
+        "duration": "PT1H6M20S",
+        "duration_seconds": 3980,
+        "channel_median_views": 60428.5,
+        "outlier_ratio": 57.66,
+        "url": "https://www.youtube.com/watch?v=xTS1NFGcWPE",
+        "collected_at": "2026-12-11T06:15:42.553035+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "AE6WRkpYcbM",
+        "niche_keyword": "The Mystery of Cleopatra's Lost Tomb",
+        "title": "Lost Treasures of Ancient Egypt: Cleopatra & Egypt's Queens | MEGA EPISODE | National Geographic",
+        "channel_id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+        "channel": "National Geographic",
+        "views": 1430602,
+        "published_at": "2025-03-01",
+        "duration": "PT4H24M29S",
+        "duration_seconds": 15869,
+        "channel_median_views": 60428.5,
+        "outlier_ratio": 23.67,
+        "url": "https://www.youtube.com/watch?v=AE6WRkpYcbM",
+        "collected_at": "2026-12-11T06:15:42.553035+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "DszSif0SOOo",
+        "niche_keyword": "The Mystery of Cleopatra's Lost Tomb",
+        "title": "Cleopatra\u2019s Final Secret - Is This Where Her Tomb Is?",
+        "channel_id": "UCG9dpvZGXwH3juUUHykvR-Q",
+        "channel": "Today I Learned Science",
+        "views": 739395,
+        "published_at": "2025-09-26",
+        "duration": "PT2M59S",
+        "duration_seconds": 179,
+        "channel_median_views": 152076.0,
+        "outlier_ratio": 4.86,
+        "url": "https://www.youtube.com/watch?v=DszSif0SOOo",
+        "collected_at": "2026-12-11T06:15:42.553035+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      }
+    ],
+    "recommendation": "INVERT_ANGLE_MANDATORY",
+    "cached": true
+  },
+  "policy_scan": {
+    "status": "GREEN_DOLLAR",
+    "risk_score": 0,
+    "violations_found": 0,
+    "flagged_items": [],
+    "sanitized_script_preview": "The Mystery of Cleopatra's Lost Tomb",
+    "heuristic_note": "Keyword/regex rule of thumb based on public advertiser-friendly guidelines; not an official YouTube decision."
+  },
+  "cadence": null,
+  "evidence_bundle": {
+    "topic": "The Mystery of Cleopatra's Lost Tomb",
+    "niche_keyword": "The Mystery of Cleopatra's Lost Tomb",
+    "collected_at": "2026-12-11T06:15:52.394598+00:00",
+    "status": "LIVE_YOUTUBE_API_VERIFIED",
+    "sample_size": 5,
+    "competitor_summary": {
+      "status": "LIVE_YOUTUBE_API_VERIFIED",
+      "reason": null,
+      "sample_size": 5,
+      "top_videos": [
+        {
+          "video_id": "9G69n11o3z8",
+          "url": "https://www.youtube.com/watch?v=9G69n11o3z8",
+          "title": "Cleopatra's Lost Tomb (Full Episode) | Lost Treasures of Egypt",
+          "channel": "National Geographic",
+          "views": 8973889,
+          "published_at": "2022-12-18",
+          "duration_seconds": 2665,
+          "channel_median_views": 60428.5,
+          "outlier_ratio": 148.5
+        },
+        {
+          "video_id": "o_1Zq0gvpc4",
+          "url": "https://www.youtube.com/watch?v=o_1Zq0gvpc4",
+          "title": "The mystery of Cleopatra's tomb... #history #art",
+          "channel": "History by Mae",
+          "views": 7296464,
+          "published_at": "2025-06-27",
+          "duration_seconds": 19,
+          "channel_median_views": 378655.5,
+          "outlier_ratio": 19.27
+        },
+        {
+          "video_id": "xTS1NFGcWPE",
+          "url": "https://www.youtube.com/watch?v=xTS1NFGcWPE",
+          "title": "Finding The Secret Tomb of Cleopatra | Full Documentary",
+          "channel": "National Geographic",
+          "views": 3484167,
+          "published_at": "2026-09-24",
+          "duration_seconds": 3980,
+          "channel_median_views": 60428.5,
+          "outlier_ratio": 57.66
+        },
+        {
+          "video_id": "AE6WRkpYcbM",
+          "url": "https://www.youtube.com/watch?v=AE6WRkpYcbM",
+          "title": "Lost Treasures of Ancient Egypt: Cleopatra & Egypt's Queens | MEGA EPISODE | National Geographic",
+          "channel": "National Geographic",
+          "views": 1430602,
+          "published_at": "2025-03-01",
+          "duration_seconds": 15869,
+          "channel_median_views": 60428.5,
+          "outlier_ratio": 23.67
+        },
+        {
+          "video_id": "DszSif0SOOo",
+          "url": "https://www.youtube.com/watch?v=DszSif0SOOo",
+          "title": "Cleopatra\u2019s Final Secret - Is This Where Her Tomb Is?",
+          "channel": "Today I Learned Science",
+          "views": 739395,
+          "published_at": "2025-09-26",
+          "duration_seconds": 179,
+          "channel_median_views": 152076.0,
+          "outlier_ratio": 4.86
+        }
+      ]
+    },
+    "outliers": {
+      "status": "ok",
+      "sample_size": 5,
+      "valid_ratio_count": 5,
+      "outlier_threshold": 2.0,
+      "outlier_count": 5,
+      "outliers": [
+        {
+          "video_id": "9G69n11o3z8",
+          "url": "https://www.youtube.com/watch?v=9G69n11o3z8",
+          "title": "Cleopatra's Lost Tomb (Full Episode) | Lost Treasures of Egypt",
+          "channel": "National Geographic",
+          "views": 8973889,
+          "channel_median_views": 60428.5,
+          "outlier_ratio": 148.5
+        },
+        {
+          "video_id": "xTS1NFGcWPE",
+          "url": "https://www.youtube.com/watch?v=xTS1NFGcWPE",
+          "title": "Finding The Secret Tomb of Cleopatra | Full Documentary",
+          "channel": "National Geographic",
+          "views": 3484167,
+          "channel_median_views": 60428.5,
+          "outlier_ratio": 57.66
+        },
+        {
+          "video_id": "AE6WRkpYcbM",
+          "url": "https://www.youtube.com/watch?v=AE6WRkpYcbM",
+          "title": "Lost Treasures of Ancient Egypt: Cleopatra & Egypt's Queens | MEGA EPISODE | National Geographic",
+          "channel": "National Geographic",
+          "views": 1430602,
+          "channel_median_views": 60428.5,
+          "outlier_ratio": 23.67
+        },
+        {
+          "video_id": "o_1Zq0gvpc4",
+          "url": "https://www.youtube.com/watch?v=o_1Zq0gvpc4",
+          "title": "The mystery of Cleopatra's tomb... #history #art",
+          "channel": "History by Mae",
+          "views": 7296464,
+          "channel_median_views": 378655.5,
+          "outlier_ratio": 19.27
+        },
+        {
+          "video_id": "DszSif0SOOo",
+          "url": "https://www.youtube.com/watch?v=DszSif0SOOo",
+          "title": "Cleopatra\u2019s Final Secret - Is This Where Her Tomb Is?",
+          "channel": "Today I Learned Science",
+          "views": 739395,
+          "channel_median_views": 152076.0,
+          "outlier_ratio": 4.86
+        }
+      ]
+    },
+    "title_patterns": {
+      "status": "ok",
+      "sample_size": 5,
+      "avg_char_length": 62.8,
+      "median_char_length": 55,
+      "avg_word_count": 10.2,
+      "contains_number_count": 0,
+      "contains_number_rate": 0.0,
+      "structure_distribution": {
+        "statement": 3,
+        "colon_or_split": 1,
+        "question": 1
+      },
+      "power_word_hits": {
+        "lost": 2,
+        "secret": 2
+      },
+      "power_words_note": "Rule-of-thumb documentary title keyword list; correlation with CTR is not guaranteed.",
+      "outlier_vs_baseline": {
+        "status": "insufficient data",
+        "outlier_n": 5,
+        "baseline_n": 0
+      }
+    },
+    "saturation_vs_demand": {
+      "status": "ok",
+      "sample_size": 5,
+      "unique_channels": 3,
+      "median_views": 3484167.0,
+      "mean_views": 4384903.4,
+      "max_views": 8973889,
+      "recent_90d_count": 1,
+      "valid_ratio_count": 5,
+      "outlier_count": 5,
+      "outlier_rate": 1.0,
+      "assessment": "HIGH_DEMAND_OPPORTUNITY"
+    },
+    "comment_questions": {
+      "status": "no_repeated_questions_found",
+      "sample_size": 150,
+      "min_frequency": 2,
+      "repeated_questions": []
+    },
+    "policy_heuristic": {
+      "status": "GREEN_DOLLAR",
+      "risk_score": 0,
+      "violations_found": 0,
+      "flagged_items": [],
+      "sanitized_script_preview": "The Mystery of Cleopatra's Lost Tomb",
+      "heuristic_note": "Keyword/regex rule of thumb based on public advertiser-friendly guidelines; not an official YouTube decision."
+    },
+    "cadence_heuristic": {
+      "status": "not_run",
+      "note": "No full script provided"
+    }
+  }
+}

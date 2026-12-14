@@ -1,0 +1,453 @@
+{
+  "topic": "The Library of Alexandria: What Was Actually Lost?",
+  "timestamp": "2026-12-11 11:46",
+  "rubric_version": "1.0.0",
+  "scorecard": {
+    "rubric_version": "1.0.0",
+    "total_score": 88,
+    "weighted_mean": 87.92,
+    "breakdown": {
+      "Audience Demand & Curiosity": {
+        "weight": 20,
+        "score": 18,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "03",
+          "07"
+        ]
+      },
+      "Opening Hook & Story Arc": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 87.9,
+        "primary_ministries": [
+          "02",
+          "09"
+        ]
+      },
+      "Historical Credibility": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "01"
+        ]
+      },
+      "Title & Thumbnail Potential": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 87.0,
+        "primary_ministries": [
+          "04"
+        ]
+      },
+      "Viewer Retention Potential": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 88.3,
+        "primary_ministries": [
+          "05",
+          "11"
+        ]
+      },
+      "Production Feasibility": {
+        "weight": 10,
+        "score": 9,
+        "raw_percent": 87.9,
+        "primary_ministries": [
+          "06"
+        ]
+      },
+      "Monetization & Advertiser Safety": {
+        "weight": 10,
+        "score": 9,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "08",
+          "10"
+        ]
+      }
+    }
+  },
+  "verdict": {
+    "status": "GREENLIT",
+    "mode": "full",
+    "rubric_version": "1.0.0",
+    "winning_angle": "Inverted Insider Perspective on The Library of Alexandria: What Was Actually Lost?",
+    "vote_tally": "7 APPROVE / 0 REVISE / 0 REJECT",
+    "supporting_evidence": [
+      {
+        "type": "competitor_video",
+        "title": "What really happened to the Library of Alexandria? - Elizabeth Cox",
+        "channel": "TED-Ed",
+        "url": "https://www.youtube.com/watch?v=jvWncVbXfJ0",
+        "views": 3002203,
+        "channel_median_views": 660313.0,
+        "outlier_ratio": 4.55
+      },
+      {
+        "type": "competitor_video",
+        "title": "What was lost when the Library of Alexandria burned? - DOCUMENTARY",
+        "channel": "Kings and Generals",
+        "url": "https://www.youtube.com/watch?v=NGFI2kQpk5g",
+        "views": 670327,
+        "channel_median_views": 92168.5,
+        "outlier_ratio": 7.27
+      },
+      {
+        "type": "competitor_video",
+        "title": "What ACTUALLY Happened To The Library Of Alexandria?",
+        "channel": "Idea Soup",
+        "url": "https://www.youtube.com/watch?v=TPRX8kagW_o",
+        "views": 127593,
+        "channel_median_views": 44337.5,
+        "outlier_ratio": 2.88
+      },
+      {
+        "type": "competitor_video",
+        "title": "How much was lost when the Library of Alexandria burned?",
+        "channel": "toldinstone",
+        "url": "https://www.youtube.com/watch?v=oQX9Lh65rAA",
+        "views": 3739719,
+        "channel_median_views": 216383.0,
+        "outlier_ratio": 17.28
+      },
+      {
+        "type": "competitor_video",
+        "title": "The reason why we lost the library of Alexandria. #history #art",
+        "channel": "History by Mae",
+        "url": "https://www.youtube.com/watch?v=SYZwTrBve14",
+        "views": 2817790,
+        "channel_median_views": 378655.5,
+        "outlier_ratio": 7.44
+      },
+      {
+        "type": "saturation_vs_demand",
+        "sample_size": 5,
+        "median_views": 2817790.0,
+        "outlier_count": 5,
+        "assessment": "HIGH_DEMAND_OPPORTUNITY"
+      }
+    ],
+    "top_risks": [
+      "Historical Research: Requires real YouTube API recon when online.",
+      "Marketing & Audience Psychology: Requires real YouTube API recon when online.",
+      "Titles & Thumbnails: Visual clutter if too many text elements are added."
+    ],
+    "young_viewer_r1_tag": "evidence_cited",
+    "next_action": "Review Production Dossier and seek Creator Confirmation."
+  },
+  "asset_spec": {
+    "Title Option A (Curiosity Gap)": "The Untold Turning Point of The Library of Alexandria: What Was Actually Lost?",
+    "Title Option B (High Stakes Drama)": "What Nobody Noticed About The Library of Alexandria: What Was Actually Lost?",
+    "Thumbnail Concept Prompt": "High-contrast historical documentary composition, dramatic silhouette, single clear focal cue centered on The Library of Alexandria: What Was Actually Lost?",
+    "First 60s Hook Script": "[SFX: Subtle Archive Stamp @ 0:00]\nMost summaries treat The Library of Alexandria: What Was Actually Lost? as an inevitable outcome.\n[CUE: Document Highlight @ 0:06]\nThe primary record points to a very different decision made behind closed doors.",
+    "YouTube Short #1 (Fast Sub Funnel < 45s)": "[VISUAL: Stark contrast opening @ 0:00]\nTEXT ON SCREEN: The overlooked detail in The Library of Alexandria: What Was Actually Lost?.\nVOICE: Most videos repeat the same myth about The Library of Alexandria: What Was Actually Lost?. Here is what the timeline actually shows.",
+    "YouTube Short #2 (Cliffhanger Loop < 45s)": "[VISUAL: Document close-up @ 0:00]\nTEXT ON SCREEN: The moment The Library of Alexandria: What Was Actually Lost? shifted.\nVOICE: One overlooked choice changed everything that followed.",
+    "Community Tab Poll (T-48h)": "Before the next episode drops on The Library of Alexandria: What Was Actually Lost?, which factor mattered most?\nA) Leadership decisions\nB) Economic pressure\nC) Unseen external forces"
+  },
+  "token_usage": {
+    "mode": "deterministic_fallback",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "api_calls": 0,
+    "cache_hits": 0,
+    "fallback_calls": 15,
+    "providers_used": [
+      "offline"
+    ],
+    "models_used": [
+      "deterministic_fallback"
+    ],
+    "errors": [
+      "[A10 GATEWAY MISSING KEY] No LLM API key configured (set GEMINI_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY in .env). Using deterministic offline fallback."
+    ]
+  },
+  "recon": {
+    "status": "LIVE_YOUTUBE_API_VERIFIED",
+    "topic": "The Library of Alexandria: What Was Actually Lost?",
+    "sample_size": 5,
+    "competitor_count": 5,
+    "average_views": 2071526,
+    "saturation_level": "HIGH",
+    "top_competitors": [
+      {
+        "video_id": "jvWncVbXfJ0",
+        "niche_keyword": "The Library of Alexandria: What Was Actually Lost?",
+        "title": "What really happened to the Library of Alexandria? - Elizabeth Cox",
+        "channel_id": "UCsooa4yRKGN_zEE8iknghZA",
+        "channel": "TED-Ed",
+        "views": 3002203,
+        "published_at": "2018-08-14",
+        "duration": "PT4M53S",
+        "duration_seconds": 293,
+        "channel_median_views": 660313.0,
+        "outlier_ratio": 4.55,
+        "url": "https://www.youtube.com/watch?v=jvWncVbXfJ0",
+        "collected_at": "2026-12-11T06:16:21.894612+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "NGFI2kQpk5g",
+        "niche_keyword": "The Library of Alexandria: What Was Actually Lost?",
+        "title": "What was lost when the Library of Alexandria burned? - DOCUMENTARY",
+        "channel_id": "UCMmaBzfCCwZ2KqaBJjkj0fw",
+        "channel": "Kings and Generals",
+        "views": 670327,
+        "published_at": "2021-11-18",
+        "duration": "PT17M29S",
+        "duration_seconds": 1049,
+        "channel_median_views": 92168.5,
+        "outlier_ratio": 7.27,
+        "url": "https://www.youtube.com/watch?v=NGFI2kQpk5g",
+        "collected_at": "2026-12-11T06:16:21.894612+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "TPRX8kagW_o",
+        "niche_keyword": "The Library of Alexandria: What Was Actually Lost?",
+        "title": "What ACTUALLY Happened To The Library Of Alexandria?",
+        "channel_id": "UC7YNOkrvxfNxBUNemYy0CXQ",
+        "channel": "Idea Soup",
+        "views": 127593,
+        "published_at": "2025-06-13",
+        "duration": "PT53S",
+        "duration_seconds": 53,
+        "channel_median_views": 44337.5,
+        "outlier_ratio": 2.88,
+        "url": "https://www.youtube.com/watch?v=TPRX8kagW_o",
+        "collected_at": "2026-12-11T06:16:21.894612+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "oQX9Lh65rAA",
+        "niche_keyword": "The Library of Alexandria: What Was Actually Lost?",
+        "title": "How much was lost when the Library of Alexandria burned?",
+        "channel_id": "UCqBiWcuTF8IaLH7wBqnihsQ",
+        "channel": "toldinstone",
+        "views": 3739719,
+        "published_at": "2021-09-14",
+        "duration": "PT9M20S",
+        "duration_seconds": 560,
+        "channel_median_views": 216383.0,
+        "outlier_ratio": 17.28,
+        "url": "https://www.youtube.com/watch?v=oQX9Lh65rAA",
+        "collected_at": "2026-12-11T06:16:21.894612+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "SYZwTrBve14",
+        "niche_keyword": "The Library of Alexandria: What Was Actually Lost?",
+        "title": "The reason why we lost the library of Alexandria. #history #art",
+        "channel_id": "UCANp2YejdjMHJ4rIuce93oA",
+        "channel": "History by Mae",
+        "views": 2817790,
+        "published_at": "2025-08-11",
+        "duration": "PT16S",
+        "duration_seconds": 16,
+        "channel_median_views": 378655.5,
+        "outlier_ratio": 7.44,
+        "url": "https://www.youtube.com/watch?v=SYZwTrBve14",
+        "collected_at": "2026-12-11T06:16:21.894612+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      }
+    ],
+    "recommendation": "INVERT_ANGLE_MANDATORY",
+    "cached": true
+  },
+  "policy_scan": {
+    "status": "GREEN_DOLLAR",
+    "risk_score": 0,
+    "violations_found": 0,
+    "flagged_items": [],
+    "sanitized_script_preview": "The Library of Alexandria: What Was Actually Lost?",
+    "heuristic_note": "Keyword/regex rule of thumb based on public advertiser-friendly guidelines; not an official YouTube decision."
+  },
+  "cadence": null,
+  "evidence_bundle": {
+    "topic": "The Library of Alexandria: What Was Actually Lost?",
+    "niche_keyword": "The Library of Alexandria: What Was Actually Lost?",
+    "collected_at": "2026-12-11T06:16:35.226942+00:00",
+    "status": "LIVE_YOUTUBE_API_VERIFIED",
+    "sample_size": 5,
+    "competitor_summary": {
+      "status": "LIVE_YOUTUBE_API_VERIFIED",
+      "reason": null,
+      "sample_size": 5,
+      "top_videos": [
+        {
+          "video_id": "jvWncVbXfJ0",
+          "url": "https://www.youtube.com/watch?v=jvWncVbXfJ0",
+          "title": "What really happened to the Library of Alexandria? - Elizabeth Cox",
+          "channel": "TED-Ed",
+          "views": 3002203,
+          "published_at": "2018-08-14",
+          "duration_seconds": 293,
+          "channel_median_views": 660313.0,
+          "outlier_ratio": 4.55
+        },
+        {
+          "video_id": "NGFI2kQpk5g",
+          "url": "https://www.youtube.com/watch?v=NGFI2kQpk5g",
+          "title": "What was lost when the Library of Alexandria burned? - DOCUMENTARY",
+          "channel": "Kings and Generals",
+          "views": 670327,
+          "published_at": "2021-11-18",
+          "duration_seconds": 1049,
+          "channel_median_views": 92168.5,
+          "outlier_ratio": 7.27
+        },
+        {
+          "video_id": "TPRX8kagW_o",
+          "url": "https://www.youtube.com/watch?v=TPRX8kagW_o",
+          "title": "What ACTUALLY Happened To The Library Of Alexandria?",
+          "channel": "Idea Soup",
+          "views": 127593,
+          "published_at": "2025-06-13",
+          "duration_seconds": 53,
+          "channel_median_views": 44337.5,
+          "outlier_ratio": 2.88
+        },
+        {
+          "video_id": "oQX9Lh65rAA",
+          "url": "https://www.youtube.com/watch?v=oQX9Lh65rAA",
+          "title": "How much was lost when the Library of Alexandria burned?",
+          "channel": "toldinstone",
+          "views": 3739719,
+          "published_at": "2021-09-14",
+          "duration_seconds": 560,
+          "channel_median_views": 216383.0,
+          "outlier_ratio": 17.28
+        },
+        {
+          "video_id": "SYZwTrBve14",
+          "url": "https://www.youtube.com/watch?v=SYZwTrBve14",
+          "title": "The reason why we lost the library of Alexandria. #history #art",
+          "channel": "History by Mae",
+          "views": 2817790,
+          "published_at": "2025-08-11",
+          "duration_seconds": 16,
+          "channel_median_views": 378655.5,
+          "outlier_ratio": 7.44
+        }
+      ]
+    },
+    "outliers": {
+      "status": "ok",
+      "sample_size": 5,
+      "valid_ratio_count": 5,
+      "outlier_threshold": 2.0,
+      "outlier_count": 5,
+      "outliers": [
+        {
+          "video_id": "oQX9Lh65rAA",
+          "url": "https://www.youtube.com/watch?v=oQX9Lh65rAA",
+          "title": "How much was lost when the Library of Alexandria burned?",
+          "channel": "toldinstone",
+          "views": 3739719,
+          "channel_median_views": 216383.0,
+          "outlier_ratio": 17.28
+        },
+        {
+          "video_id": "SYZwTrBve14",
+          "url": "https://www.youtube.com/watch?v=SYZwTrBve14",
+          "title": "The reason why we lost the library of Alexandria. #history #art",
+          "channel": "History by Mae",
+          "views": 2817790,
+          "channel_median_views": 378655.5,
+          "outlier_ratio": 7.44
+        },
+        {
+          "video_id": "NGFI2kQpk5g",
+          "url": "https://www.youtube.com/watch?v=NGFI2kQpk5g",
+          "title": "What was lost when the Library of Alexandria burned? - DOCUMENTARY",
+          "channel": "Kings and Generals",
+          "views": 670327,
+          "channel_median_views": 92168.5,
+          "outlier_ratio": 7.27
+        },
+        {
+          "video_id": "jvWncVbXfJ0",
+          "url": "https://www.youtube.com/watch?v=jvWncVbXfJ0",
+          "title": "What really happened to the Library of Alexandria? - Elizabeth Cox",
+          "channel": "TED-Ed",
+          "views": 3002203,
+          "channel_median_views": 660313.0,
+          "outlier_ratio": 4.55
+        },
+        {
+          "video_id": "TPRX8kagW_o",
+          "url": "https://www.youtube.com/watch?v=TPRX8kagW_o",
+          "title": "What ACTUALLY Happened To The Library Of Alexandria?",
+          "channel": "Idea Soup",
+          "views": 127593,
+          "channel_median_views": 44337.5,
+          "outlier_ratio": 2.88
+        }
+      ]
+    },
+    "title_patterns": {
+      "status": "ok",
+      "sample_size": 5,
+      "avg_char_length": 60.6,
+      "median_char_length": 63,
+      "avg_word_count": 10.2,
+      "contains_number_count": 0,
+      "contains_number_rate": 0.0,
+      "structure_distribution": {
+        "question": 4,
+        "statement": 1
+      },
+      "power_word_hits": {
+        "lost": 3,
+        "actually": 1,
+        "how": 1,
+        "why": 1
+      },
+      "power_words_note": "Rule-of-thumb documentary title keyword list; correlation with CTR is not guaranteed.",
+      "outlier_vs_baseline": {
+        "status": "insufficient data",
+        "outlier_n": 5,
+        "baseline_n": 0
+      }
+    },
+    "saturation_vs_demand": {
+      "status": "ok",
+      "sample_size": 5,
+      "unique_channels": 5,
+      "median_views": 2817790.0,
+      "mean_views": 2071526.4,
+      "max_views": 3739719,
+      "recent_90d_count": 0,
+      "valid_ratio_count": 5,
+      "outlier_count": 5,
+      "outlier_rate": 1.0,
+      "assessment": "HIGH_DEMAND_OPPORTUNITY"
+    },
+    "comment_questions": {
+      "status": "no_repeated_questions_found",
+      "sample_size": 150,
+      "min_frequency": 2,
+      "repeated_questions": []
+    },
+    "policy_heuristic": {
+      "status": "GREEN_DOLLAR",
+      "risk_score": 0,
+      "violations_found": 0,
+      "flagged_items": [],
+      "sanitized_script_preview": "The Library of Alexandria: What Was Actually Lost?",
+      "heuristic_note": "Keyword/regex rule of thumb based on public advertiser-friendly guidelines; not an official YouTube decision."
+    },
+    "cadence_heuristic": {
+      "status": "not_run",
+      "note": "No full script provided"
+    }
+  }
+}

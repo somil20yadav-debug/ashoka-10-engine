@@ -1,0 +1,220 @@
+paths:
+  db_path: "records/ashoka10.sqlite"
+  archive_dir: "records"
+  cache_dir: "records/.cache"
+
+cadence:
+  heuristic_note: "Rule of thumb for documentary narration pacing; not an empirical guarantee."
+  target_wpm_min: 135
+  target_wpm_max: 155
+  default_wpm: 145.0
+  max_seconds_without_cut: 7.5
+  max_scene_seconds: 15.0
+  split_target_seconds: 6.5
+  pacing_ratings:
+    excellent_max_danger_zones: 0
+    moderate_max_danger_zones: 3
+
+yellow_dollar:
+  heuristic_note: "Keyword/regex rule of thumb based on public advertiser-friendly guidelines; not an official YouTube decision."
+  severity_weights:
+    CRITICAL: 30
+    HIGH: 15
+    MEDIUM: 5
+  thresholds:
+    green_max_risk: 24
+    yellow_max_risk: 59
+  triggers:
+    extreme_violence:
+      category: "Graphic & Sensational Violence"
+      severity: "HIGH"
+      patterns:
+        - "\\b(slaughter(?:ed|ing|s)?|massacre(?:d|s)?|bloodbath|gore|mutilat\\w+|decapitat\\w+|behead(?:ed|ing|s)?|tortur(?:ed|ing|e|es)?)\\b"
+        - "\\b(executed by firing squad|brutally murdered|strangled to death)\\b"
+      substitutions:
+        slaughter: "decimate"
+        slaughtered: "decimated"
+        slaughtering: "decimating"
+        slaughters: "decimates"
+        massacre: "catastrophic downfall"
+        massacred: "decimated"
+        massacres: "catastrophic downfalls"
+        bloodbath: "catastrophic clash"
+        gore: "visceral aftermath"
+        behead: "publicly execute"
+        beheaded: "publicly executed"
+        beheading: "public execution"
+        beheads: "publicly executes"
+        mutilate: "fatally wound"
+        mutilated: "fatally wounded"
+        mutilating: "fatally wounding"
+        mutilation: "severe trauma"
+        decapitate: "execute"
+        decapitated: "executed"
+        decapitation: "execution"
+        torture: "extreme interrogation"
+        tortured: "subjected to extreme interrogation"
+        torturing: "subjecting to extreme interrogation"
+        tortures: "subjects to extreme interrogation"
+        "executed by firing squad": "formally executed"
+        "brutally murdered": "assassinated"
+        "strangled to death": "quietly eliminated"
+    sensitive_events:
+      category: "Sensitive Historical Events"
+      severity: "CRITICAL"
+      patterns:
+        - "\\b(genocide|ethnic cleansing|holocaust|suicide bomber|terrorist attack)\\b"
+      substitutions:
+        genocide: "systematic purge"
+        "ethnic cleansing": "mass displacement"
+        holocaust: "catastrophic persecution"
+        "suicide bomber": "rogue operative"
+        "terrorist attack": "coordinated strike"
+    harmful_substances:
+      category: "Regulated Substances & Poisons"
+      severity: "MEDIUM"
+      patterns:
+        - "\\b(overdose|narcotics cartel|heroin ring|lethal injection|toxic gas leak)\\b"
+      substitutions:
+        overdose: "fatal chemical exposure"
+        "narcotics cartel": "contraband syndicate"
+        "heroin ring": "illicit trade network"
+        "lethal injection": "state execution"
+        "toxic gas leak": "industrial chemical catastrophe"
+
+youtube_recon:
+  max_results: 5
+  timeout_seconds: 15
+  max_retries: 2
+  backoff_base_seconds: 1.0
+  cache_enabled: true
+  cache_ttl_seconds: 3600
+  saturation_thresholds:
+    high_avg_views: 500000
+    medium_avg_views: 80000
+  evidence:
+    outlier_ratio_threshold: 2.0
+    min_sample_size: 3
+    max_channel_videos_for_median: 10
+    min_channel_videos_for_median: 3
+    max_comments_per_video: 50
+    max_videos_for_comments: 3
+    min_question_frequency: 2
+    power_words:
+      - "secret"
+      - "untold"
+      - "truth"
+      - "hidden"
+      - "forbidden"
+      - "actually"
+      - "never"
+      - "inside"
+      - "lost"
+      - "erased"
+      - "dark"
+      - "why"
+      - "how"
+    power_words_note: "Rule-of-thumb documentary title keyword list; correlation with CTR is not guaranteed."
+
+discover:
+  min_outlier_ratio: 2.0
+  max_recent_90d_ratio: 0.6
+  max_median_views_for_low_saturation: 500000
+  max_gaps: 10
+  angle_modifiers:
+    - "untold"
+    - "mystery"
+    - "collapse"
+    - "declassified"
+
+learning:
+  min_correlation_sample_size: 30
+  min_recalibration_sample_size: 30
+  outcome_benchmarks:
+    note: "Rule-of-thumb benchmarks used only to normalize composite outcome_score; raw Studio metrics are always reported."
+    target_ctr_percent: 6.0
+    target_retention_30s_percent: 65.0
+    target_avd_seconds: 300
+    target_views: 50000
+
+gateway:
+  timeout_seconds: 25
+  max_retries: 3
+  backoff_base_seconds: 1.0
+  backoff_max_seconds: 8.0
+  cache_enabled: true
+  cache_ttl_seconds: 86400
+  models:
+    gemini: "gemini-2.0-flash"
+    anthropic: "claude-3-7-sonnet-20250219"
+    openai: "gpt-4o"
+  pricing_per_1m_tokens_usd:
+    gemini-2.0-flash:
+      input: 0.10
+      output: 0.40
+    gemini-2.0-pro-exp:
+      input: 1.25
+      output: 5.00
+    claude-3-7-sonnet-20250219:
+      input: 3.00
+      output: 15.00
+    gpt-4o:
+      input: 2.50
+      output: 10.00
+
+council:
+  round_1_speakers: ["04", "10", "11", "02"]
+  round_2_speakers: ["01", "10", "08", "05"]
+  voting_ministries: ["01", "03", "04", "05", "08", "10", "11"]
+  five_ministry_mode:
+    round_1_speakers: ["04", "11"]
+    round_2_speakers: ["01", "08", "05"]
+    voting_ministries: ["01", "04", "05", "08", "11"]
+  young_viewer_uncited_weight: 0.5
+  young_viewer_cited_weight: 1.0
+  confirmation_gate_prompt: "\"I am ready with all shot breakdowns, scene cues, and asset specifications. If you say YES, I will proceed.\""
+  ministries:
+    - id: "01"
+      name: "Historical Research"
+      mandate: "Accuracy, sources, historical credibility"
+      visible_evidence: ["topic", "comment_questions"]
+    - id: "02"
+      name: "Script & Narration"
+      mandate: "Storytelling, voice tags, emotional delivery"
+      visible_evidence: ["topic", "cadence_heuristic", "comment_questions"]
+    - id: "03"
+      name: "Marketing & Audience Psychology"
+      mandate: "Audience demand, curiosity, emotional connection"
+      visible_evidence: ["topic", "saturation_vs_demand", "comment_questions", "outliers"]
+    - id: "04"
+      name: "Titles & Thumbnails"
+      mandate: "Packaging, click appeal, visual promise"
+      visible_evidence: ["topic", "title_patterns", "outliers"]
+    - id: "05"
+      name: "Retention & Editing"
+      mandate: "Scene duration, pacing, hooks, watch time"
+      visible_evidence: ["topic", "cadence_heuristic", "competitor_summary"]
+    - id: "06"
+      name: "Production & Technology"
+      mandate: "Antigravity workflow, image generation, movement"
+      visible_evidence: ["topic", "competitor_summary"]
+    - id: "07"
+      name: "Analytics & Growth"
+      mandate: "CTR, retention, subscribers, channel growth"
+      visible_evidence: ["topic", "saturation_vs_demand", "outliers", "competitor_summary"]
+    - id: "08"
+      name: "Monetization & Finance"
+      mandate: "Production cost, efficiency, YPP sustainability"
+      visible_evidence: ["topic", "policy_heuristic"]
+    - id: "09"
+      name: "Brand & Community"
+      mandate: "Echoes Unsealed identity, BOMA, returning viewers"
+      visible_evidence: ["topic", "comment_questions", "title_patterns"]
+    - id: "10"
+      name: "Competition & Innovation"
+      mandate: "Competitor standards, originality, stronger alternatives"
+      visible_evidence: ["topic", "competitor_summary", "outliers", "saturation_vs_demand", "title_patterns"]
+    - id: "11"
+      name: "Young Viewer"
+      mandate: "Understandability, excitement, boredom, recommendation potential"
+      visible_evidence: ["topic", "outliers", "title_patterns", "comment_questions", "cadence_heuristic"]

@@ -1,0 +1,64 @@
+version: "1.0.0"
+name: "Ashoka-10 100-Point Algorithmic Rubric"
+description: "Single source of truth for scoring weights and GREENLIT / REVISE / REJECTED verdict thresholds."
+
+score_bounds:
+  min: 0
+  max: 100
+
+dimensions:
+  - name: "Audience Demand & Curiosity"
+    weight: 20
+    primary_ministries: ["03", "07"]
+    high_indicator: "Strong search/browse demand and clear emotional intrigue."
+    low_indicator: "Niche topic with weak organic discovery."
+
+  - name: "Opening Hook & Story Arc"
+    weight: 15
+    primary_ministries: ["02", "09"]
+    high_indicator: "First 30s establishes immediate tension and mystery."
+    low_indicator: "Slow expository preamble; confusing start."
+
+  - name: "Historical Credibility"
+    weight: 15
+    primary_ministries: ["01"]
+    high_indicator: "Primary sources verified; clean historical narrative."
+    low_indicator: "Dubious facts, disproven myths, or loose speculation."
+
+  - name: "Title & Thumbnail Potential"
+    weight: 15
+    primary_ministries: ["04"]
+    high_indicator: "Readable visual focal point and high-contrast curiosity gap."
+    low_indicator: "Text-heavy, cluttered, or misleading clickbait."
+
+  - name: "Viewer Retention Potential"
+    weight: 15
+    primary_ministries: ["05", "11"]
+    high_indicator: "Steady pacing with recurring curiosity payoffs."
+    low_indicator: "Predictable mid-video slump; repetitive pacing."
+
+  - name: "Production Feasibility"
+    weight: 10
+    primary_ministries: ["06"]
+    high_indicator: "Assets cleanly generable; realistic editing turnaround."
+    low_indicator: "Excessive complex assets that bottleneck production."
+
+  - name: "Monetization & Advertiser Safety"
+    weight: 10
+    primary_ministries: ["08", "10"]
+    high_indicator: "Advertiser-safe framing with low demonetization risk."
+    low_indicator: "Graphic violence/tragedy triggers inviting yellow-dollar limits."
+
+verdicts:
+  greenlit:
+    min_score: 85
+    min_approvals: 5
+    label: "GREENLIT"
+    description: "Direct Greenlight. Proceed to creator confirmation gate and production dossier."
+  revise:
+    min_score: 70
+    label: "REVISE"
+    description: "Conditional Revise. Address flagged ministry risks before production."
+  rejected:
+    label: "REJECTED"
+    description: "Rejected. Shelve or invert angle before re-submitting."

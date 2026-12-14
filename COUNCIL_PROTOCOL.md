@@ -51,8 +51,8 @@ Every contested decision follows an intense 3-round council structure with a sim
 ## 3. Post-Debate Enhancements & Analysis Engine
 
 1. **The "Angle Inverter":** Flips overdone topics into fresh underdog perspectives (e.g., Chernobyl told from the coal miners' view).
-2. **The "Yellow Dollar" Scanner:** Ministry 08 flags demonetization keywords and provides advertiser-friendly swaps.
-3. **Retention Cadence Map:** Ministry 05 calculates narration WPM and flags any stretch > 7 seconds without a visual cue.
+2. **The "Yellow Dollar" Scanner (Rule-of-Thumb Heuristic):** Ministry 08 flags common advertiser-risk keywords (`config/settings.yaml`) and suggests advertiser-friendly swaps. It is a heuristic pre-screen, not an official YouTube monetization decision.
+3. **Retention Cadence Map (Rule-of-Thumb Heuristic):** Ministry 05 calculates narration WPM (default target 145 WPM, range 135–155) and flags stretches exceeding 7.5 seconds without a visual cue (`config/settings.yaml`). This is a pacing rule of thumb, not an empirical guarantee.
 4. **Community Priming Pack:** Automatically generates 3 YouTube Community Tab polls 48 hours prior to launch.
 5. **Post-Mortem Feedback Loop (`POST-MORTEM`):** Feeds real YouTube Studio metrics back into the engine. Ministries that voted wrong lose voting weight in future sessions.
 

@@ -1,0 +1,21 @@
+{
+  "debate_id": "2026-11-19_The_Next_Long_Form_Documentary_Selection",
+  "topic": "Strategic Topic Selection for Next Long-Form Documentary (8–14 Mins)",
+  "selected_proposal": "Kowloon Walled City: The City Without Law",
+  "score": 97,
+  "verdict": "GREENLIGHT",
+  "api_recon_metrics": {
+    "kowloon_walled_city": {"avg_views": 5340600, "top_views": 13146882, "saturation": "HIGH"},
+    "dyatlov_pass": {"avg_views": 4890949, "top_views": 12097495, "saturation": "HIGH"},
+    "project_azorian": {"avg_views": 2021767, "top_views": 5623775, "saturation": "HIGH"},
+    "mary_celeste": {"avg_views": 860479, "top_views": 2443132, "saturation": "HIGH"}
+  },
+  "inverted_angle": "The 3D Anarchy Megastructure: How 50,000 Outlaws Defied Two Global Superpowers",
+  "target_duration_sec": 585,
+  "audio_spec": {
+    "engine": "kokoro",
+    "voice": "am_adam,am_fenrir",
+    "score": "Lightless_Dawn.mp3",
+    "sidechain_ducking": "-14dB"
+  }
+}

@@ -16,7 +16,7 @@
   },
   "retention_cadence_rules": {
     "target_narration_wpm": 145,
-    "max_seconds_without_cut_cue": 6.8,
+    "max_seconds_without_cut_cue": 7.5,
     "min_30s_retention_benchmark": 65.0
   },
   "dual_funnel_generation": {

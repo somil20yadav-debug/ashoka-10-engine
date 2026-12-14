@@ -1,22 +1,17 @@
 # The Ashoka-10 Engine (A10) - Python Core Dependencies
 
-# Agent Orchestration & Paid Model Gateway
-langgraph>=0.2.0
-langchain-core>=0.3.0
-litellm>=1.40.0
+# HTTP Gateway, Config & Env
+requests>=2.31.0
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
 pydantic>=2.7.0
 
 # Document Archiving & Word Generation (.docx)
 python-docx>=1.1.0
 
-# Data Grounding & YouTube API
-google-api-python-client>=2.130.0
-textstat>=0.7.3
+# Data & Statistics
+scipy>=1.11.0
 
-# Storage & Version Control
-sqlmodel>=0.0.18
-GitPython>=3.1.40
-
-# Environment & CLI
-python-dotenv>=1.0.0
+# CLI & Testing
 rich>=13.7.0
+pytest>=8.0.0

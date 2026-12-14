@@ -1,0 +1,25 @@
+{
+  "debate_id": "2026-11-19_The_Voiceover_Emotion_Crisis_Vertical_Shorts",
+  "topic": "Vertical Shorts & Instagram Reels Voiceover Crisis: Eliminating Robotic Tone & Engineering Human Emotional Delivery",
+  "score": 96,
+  "verdict": "GREENLIGHT",
+  "ministries": {
+    "01_historical_research": {"vote": "APPROVE", "score": 95},
+    "02_script_narration": {"vote": "APPROVE", "score": 98},
+    "03_audience_psychology": {"vote": "APPROVE", "score": 96},
+    "04_titles_visuals": {"vote": "APPROVE", "score": 94},
+    "05_retention_editing": {"vote": "APPROVE", "score": 99},
+    "06_production_technology": {"vote": "APPROVE", "score": 97},
+    "07_analytics_growth": {"vote": "APPROVE", "score": 95},
+    "08_monetization_finance": {"vote": "APPROVE", "score": 98},
+    "09_brand_community": {"vote": "APPROVE", "score": 94},
+    "10_competition_innovation": {"vote": "APPROVE", "score": 96},
+    "11_young_viewer": {"vote": "APPROVE", "score": 98}
+  },
+  "recommendations": [
+    "Upgrade scripts/voice_director.py SSML parser to support full dynamic emotional tags ([whisper], [urgent], [serious], [pause])",
+    "Add audio mastering chain (bass boost EQ, clarity lift, dynamic compression) in ffmpeg render pipe",
+    "Support Edge-TTS persona selection (Christopher, Guy, Brian) based on short mood",
+    "Promote phone-recorded human voice ingestion via Whisper alignment as a zero-cost 100% human alternative"
+  ]
+}

@@ -1,97 +1,75 @@
 """
 The Ashoka-10 Engine (A10) - "Yellow Dollar" Demonetization Scanner
-Audits script narration against YouTube Advertiser-Friendly Content Guidelines.
-Detects demonetization triggers and outputs green-dollar CPM-safe narrative replacements.
+Heuristic rule-of-thumb keyword scanner against YouTube Advertiser-Friendly guidelines.
+Rules, weights, and thresholds are loaded from config/settings.yaml.
 """
 
 import re
-from typing import Dict, List, Tuple
+from typing import Any, Dict, List
 
-# Comprehensive YouTube Advertiser-Friendliness Trigger Taxonomy
-TRIGGER_DATABASE = {
-    "extreme_violence": {
-        "patterns": [
-            r"\b(slaughter|massacre|bloodbath|gore|mutilat\w+|decapitat\w+|behead\w+|tortur\w+)\b",
-            r"\b(executed by firing squad|brutally murdered|strangled to death)\b"
-        ],
-        "category": "Graphic & Sensational Violence",
-        "severity": "HIGH",
-        "substitutions": {
-            "slaughtered": "decimated",
-            "massacre": "catastrophic downfall",
-            "beheaded": "publicly executed",
-            "mutilated": "fatally wounded",
-            "tortured": "subjected to extreme interrogation",
-            "brutally murdered": "assassinated"
-        }
-    },
-    "sensitive_events": {
-        "patterns": [
-            r"\b(genocide|ethnic cleansing|holocaust|suicide bomber|terrorist attack)\b"
-        ],
-        "category": "Sensitive Historical Events",
-        "severity": "CRITICAL",
-        "substitutions": {
-            "genocide": "systematic purge",
-            "ethnic cleansing": "mass displacement",
-            "terrorist attack": "coordinated strike"
-        }
-    },
-    "harmful_substances": {
-        "patterns": [
-            r"\b(overdose|narcotics cartel|heroin ring|lethal injection|toxic gas leak)\b"
-        ],
-        "category": "Regulated Substances & Poisons",
-        "severity": "MEDIUM",
-        "substitutions": {
-            "overdose": "fatal chemical exposure",
-            "toxic gas leak": "industrial chemical catastrophe"
-        }
-    }
-}
+from core.config import load_settings
+
 
 class YellowDollarScanner:
-    def __init__(self):
-        self.rules = TRIGGER_DATABASE
+    def __init__(self, settings: Dict[str, Any] = None):
+        cfg = (settings or load_settings()).get("yellow_dollar", {})
+        self.rules = cfg.get("triggers", {})
+        self.severity_weights = cfg.get("severity_weights", {"CRITICAL": 30, "HIGH": 15, "MEDIUM": 5})
+        thresholds = cfg.get("thresholds", {})
+        self.green_max_risk = int(thresholds.get("green_max_risk", 24))
+        self.yellow_max_risk = int(thresholds.get("yellow_max_risk", 59))
+        self.heuristic_note = cfg.get(
+            "heuristic_note",
+            "Keyword/regex rule of thumb based on public advertiser-friendly guidelines; not an official YouTube decision.",
+        )
 
-    def scan_text(self, text: str) -> Dict[str, any]:
-        """
-        Scans narration text and returns flagged violations with recommended swaps.
-        """
-        violations = []
-        clean_text = text
+    def scan_text(self, text: str) -> Dict[str, Any]:
+        """Scans narration text and returns flagged violations with recommended swaps."""
+        violations: List[Dict[str, Any]] = []
         total_risk_score = 0
+        replacements_by_span: List[tuple] = []
 
-        for cat_key, cat_data in self.rules.items():
-            for pattern in cat_data["patterns"]:
-                matches = re.finditer(pattern, text, re.IGNORECASE)
-                for match in matches:
+        for _, cat_data in self.rules.items():
+            severity = cat_data.get("severity", "MEDIUM")
+            risk_pts = int(self.severity_weights.get(severity, 5))
+            subs = {k.lower(): v for k, v in cat_data.get("substitutions", {}).items()}
+
+            for pattern in cat_data.get("patterns", []):
+                for match in re.finditer(pattern, text, re.IGNORECASE):
                     word = match.group(0)
-                    severity = cat_data["severity"]
-                    risk_pts = 30 if severity == "CRITICAL" else (15 if severity == "HIGH" else 5)
+                    replacement = subs.get(word.lower(), f"[REVISE: {word}]")
                     total_risk_score += risk_pts
-
-                    # Find safe replacement if available
-                    lower_word = word.lower()
-                    replacement = cat_data["substitutions"].get(lower_word, f"[REVISE: {word}]")
-
                     violations.append({
                         "flagged_phrase": word,
-                        "category": cat_data["category"],
+                        "category": cat_data.get("category", "Policy Trigger"),
                         "severity": severity,
                         "safe_alternative": replacement,
-                        "position": match.span()
+                        "position": match.span(),
                     })
+                    replacements_by_span.append((match.start(), match.end(), replacement))
 
-                    clean_text = re.sub(re.escape(word), replacement, clean_text, flags=re.IGNORECASE)
+        # Apply span replacements from right to left so offsets stay valid
+        clean_chars = list(text)
+        seen_spans = set()
+        for start, end, replacement in sorted(replacements_by_span, key=lambda x: x[0], reverse=True):
+            if (start, end) in seen_spans:
+                continue
+            seen_spans.add((start, end))
+            clean_chars[start:end] = list(replacement)
+        clean_text = "".join(clean_chars)
 
-        is_safe = total_risk_score < 25
-        monetization_tier = "GREEN_DOLLAR" if is_safe else ("YELLOW_DOLLAR_RISK" if total_risk_score < 60 else "DEMONETIZATION_ALERT")
+        if total_risk_score <= self.green_max_risk:
+            monetization_tier = "GREEN_DOLLAR"
+        elif total_risk_score <= self.yellow_max_risk:
+            monetization_tier = "YELLOW_DOLLAR_RISK"
+        else:
+            monetization_tier = "DEMONETIZATION_ALERT"
 
         return {
             "status": monetization_tier,
             "risk_score": total_risk_score,
             "violations_found": len(violations),
             "flagged_items": violations,
-            "sanitized_script_preview": clean_text
+            "sanitized_script_preview": clean_text,
+            "heuristic_note": self.heuristic_note,
         }

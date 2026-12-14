@@ -1,0 +1,65 @@
+{
+  "project_id": "nalanda_master_1440p_release",
+  "audit_date": "2026-11-18",
+  "overall_verdict": "APPROVED_FOR_UPLOAD",
+  "final_score": 92,
+  "scoring_threshold": "DIRECT_GREENLIGHT_85+",
+  "dimensions": {
+    "audience_demand_and_curiosity": {
+      "score": 19,
+      "max": 20,
+      "verdict": "HIGH",
+      "evaluator": "Ministry 03 (Marketing) & Ministry 07 (Analytics)"
+    },
+    "opening_hook_and_story_arc": {
+      "score": 14,
+      "max": 15,
+      "verdict": "EXCELLENT",
+      "evaluator": "Ministry 02 (Script) & Ministry 09 (Brand)"
+    },
+    "historical_credibility": {
+      "score": 15,
+      "max": 15,
+      "verdict": "FLAWLESS",
+      "evaluator": "Ministry 01 (Historical Research)"
+    },
+    "title_and_thumbnail_potential": {
+      "score": 13,
+      "max": 15,
+      "verdict": "STRONG",
+      "evaluator": "Ministry 04 (Titles & Thumbnails)"
+    },
+    "viewer_retention_potential": {
+      "score": 14,
+      "max": 15,
+      "verdict": "HIGH",
+      "evaluator": "Ministry 05 (Retention & Editing)"
+    },
+    "production_feasibility_and_tech": {
+      "score": 10,
+      "max": 10,
+      "verdict": "BENCHMARK_QUALITY",
+      "evaluator": "Ministry 06 (Production & Tech)"
+    },
+    "monetization_and_advertiser_safety": {
+      "score": 10,
+      "max": 10,
+      "verdict": "GREEN_DOLLAR",
+      "evaluator": "Ministry 08 (Monetization & Finance)"
+    }
+  },
+  "yellow_dollar_scan": {
+    "status": "GREEN_DOLLAR",
+    "risk_score": 0,
+    "violations_found": 0
+  },
+  "technical_audit": {
+    "resolution": "2560x1440 (1440p QHD)",
+    "duration": 528.35,
+    "total_scenes": 92,
+    "average_cut_duration": 5.74,
+    "parallax_scenes": 75,
+    "punch_ins": 37,
+    "audio_sync": "EXACT_1_TO_1"
+  }
+}

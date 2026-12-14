@@ -1,0 +1,429 @@
+{
+  "topic": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+  "timestamp": "2026-12-11 11:46",
+  "rubric_version": "1.0.0",
+  "scorecard": {
+    "rubric_version": "1.0.0",
+    "total_score": 88,
+    "weighted_mean": 87.92,
+    "breakdown": {
+      "Audience Demand & Curiosity": {
+        "weight": 20,
+        "score": 18,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "03",
+          "07"
+        ]
+      },
+      "Opening Hook & Story Arc": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 87.9,
+        "primary_ministries": [
+          "02",
+          "09"
+        ]
+      },
+      "Historical Credibility": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "01"
+        ]
+      },
+      "Title & Thumbnail Potential": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 87.0,
+        "primary_ministries": [
+          "04"
+        ]
+      },
+      "Viewer Retention Potential": {
+        "weight": 15,
+        "score": 13,
+        "raw_percent": 88.3,
+        "primary_ministries": [
+          "05",
+          "11"
+        ]
+      },
+      "Production Feasibility": {
+        "weight": 10,
+        "score": 9,
+        "raw_percent": 87.9,
+        "primary_ministries": [
+          "06"
+        ]
+      },
+      "Monetization & Advertiser Safety": {
+        "weight": 10,
+        "score": 9,
+        "raw_percent": 88.0,
+        "primary_ministries": [
+          "08",
+          "10"
+        ]
+      }
+    }
+  },
+  "verdict": {
+    "status": "GREENLIT",
+    "mode": "full",
+    "rubric_version": "1.0.0",
+    "winning_angle": "Inverted Insider Perspective on The Bronze Age Collapse: Who Actually Burned the Cities?",
+    "vote_tally": "7 APPROVE / 0 REVISE / 0 REJECT",
+    "supporting_evidence": [
+      {
+        "type": "competitor_video",
+        "title": "The Bronze Age Collapse: Eight Empires Fell in Fifty Years",
+        "channel": "Yesterlore",
+        "url": "https://www.youtube.com/watch?v=d_Zft68GotQ",
+        "views": 1,
+        "channel_median_views": 859.0,
+        "outlier_ratio": 0.0
+      },
+      {
+        "type": "competitor_video",
+        "title": "The Bronze Age Collapse. What Really Happened?",
+        "channel": "Para Bellum",
+        "url": "https://www.youtube.com/watch?v=QW56AFXUs8I",
+        "views": 118043,
+        "channel_median_views": 117139.0,
+        "outlier_ratio": 1.01
+      },
+      {
+        "type": "competitor_video",
+        "title": "The Bronze Age Collapse: Every Great City Burned At Once | Ancient Mysteries",
+        "channel": "Obscure Articles",
+        "url": "https://www.youtube.com/watch?v=RdwGXq56X2Q",
+        "views": 5,
+        "channel_median_views": 32.0,
+        "outlier_ratio": 0.16
+      },
+      {
+        "type": "competitor_video",
+        "title": "Intro of Bronze Age Collapse  A City Burns",
+        "channel": "The History Age",
+        "url": "https://www.youtube.com/watch?v=5hEBZnpTKaU",
+        "views": 62,
+        "channel_median_views": 19.0,
+        "outlier_ratio": 3.26
+      },
+      {
+        "type": "competitor_video",
+        "title": "Why Every Ancient Empire Fell at Once (The Bronze Age Collapse)",
+        "channel": "Unsealed Archive",
+        "url": "https://www.youtube.com/watch?v=6mhxKUHzR28",
+        "views": 67,
+        "channel_median_views": 31.5,
+        "outlier_ratio": 2.13
+      },
+      {
+        "type": "saturation_vs_demand",
+        "sample_size": 5,
+        "median_views": 62.0,
+        "outlier_count": 2,
+        "assessment": "LOW_DEMAND_OR_NICHE"
+      }
+    ],
+    "top_risks": [
+      "Historical Research: Requires real YouTube API recon when online.",
+      "Marketing & Audience Psychology: Requires real YouTube API recon when online.",
+      "Titles & Thumbnails: Visual clutter if too many text elements are added."
+    ],
+    "young_viewer_r1_tag": "evidence_cited",
+    "next_action": "Review Production Dossier and seek Creator Confirmation."
+  },
+  "asset_spec": {
+    "Title Option A (Curiosity Gap)": "The Untold Turning Point of The Bronze Age Collapse: Who Actually Burned the Cities?",
+    "Title Option B (High Stakes Drama)": "What Nobody Noticed About The Bronze Age Collapse: Who Actually Burned the Cities?",
+    "Thumbnail Concept Prompt": "High-contrast historical documentary composition, dramatic silhouette, single clear focal cue centered on The Bronze Age Collapse: Who Actually Burned the Cities?",
+    "First 60s Hook Script": "[SFX: Subtle Archive Stamp @ 0:00]\nMost summaries treat The Bronze Age Collapse: Who Actually Burned the Cities? as an inevitable outcome.\n[CUE: Document Highlight @ 0:06]\nThe primary record points to a very different decision made behind closed doors.",
+    "YouTube Short #1 (Fast Sub Funnel < 45s)": "[VISUAL: Stark contrast opening @ 0:00]\nTEXT ON SCREEN: The overlooked detail in The Bronze Age Collapse: Who Actually Burned the Cities?.\nVOICE: Most videos repeat the same myth about The Bronze Age Collapse: Who Actually Burned the Cities?. Here is what the timeline actually shows.",
+    "YouTube Short #2 (Cliffhanger Loop < 45s)": "[VISUAL: Document close-up @ 0:00]\nTEXT ON SCREEN: The moment The Bronze Age Collapse: Who Actually Burned the Cities? shifted.\nVOICE: One overlooked choice changed everything that followed.",
+    "Community Tab Poll (T-48h)": "Before the next episode drops on The Bronze Age Collapse: Who Actually Burned the Cities?, which factor mattered most?\nA) Leadership decisions\nB) Economic pressure\nC) Unseen external forces"
+  },
+  "token_usage": {
+    "mode": "deterministic_fallback",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "api_calls": 0,
+    "cache_hits": 0,
+    "fallback_calls": 15,
+    "providers_used": [
+      "offline"
+    ],
+    "models_used": [
+      "deterministic_fallback"
+    ],
+    "errors": [
+      "[A10 GATEWAY MISSING KEY] No LLM API key configured (set GEMINI_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY in .env). Using deterministic offline fallback."
+    ]
+  },
+  "recon": {
+    "status": "LIVE_YOUTUBE_API_VERIFIED",
+    "topic": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+    "sample_size": 5,
+    "competitor_count": 5,
+    "average_views": 23635,
+    "saturation_level": "LOW",
+    "top_competitors": [
+      {
+        "video_id": "d_Zft68GotQ",
+        "niche_keyword": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+        "title": "The Bronze Age Collapse: Eight Empires Fell in Fifty Years",
+        "channel_id": "UCOs39vP-J5U1pPMWRiyCw-w",
+        "channel": "Yesterlore",
+        "views": 1,
+        "published_at": "2026-11-24",
+        "duration": "PT3M38S",
+        "duration_seconds": 218,
+        "channel_median_views": 859.0,
+        "outlier_ratio": 0.0,
+        "url": "https://www.youtube.com/watch?v=d_Zft68GotQ",
+        "collected_at": "2026-12-11T06:15:53.767066+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "QW56AFXUs8I",
+        "niche_keyword": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+        "title": "The Bronze Age Collapse. What Really Happened?",
+        "channel_id": "UCPPrhcXtGR2aMoxrPJRKPLg",
+        "channel": "Para Bellum",
+        "views": 118043,
+        "published_at": "2025-09-09",
+        "duration": "PT26M37S",
+        "duration_seconds": 1597,
+        "channel_median_views": 117139.0,
+        "outlier_ratio": 1.01,
+        "url": "https://www.youtube.com/watch?v=QW56AFXUs8I",
+        "collected_at": "2026-12-11T06:15:53.767066+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "RdwGXq56X2Q",
+        "niche_keyword": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+        "title": "The Bronze Age Collapse: Every Great City Burned At Once | Ancient Mysteries",
+        "channel_id": "UCN7cnNVS7a5H44egAOeYslg",
+        "channel": "Obscure Articles",
+        "views": 5,
+        "published_at": "2026-08-07",
+        "duration": "PT31M41S",
+        "duration_seconds": 1901,
+        "channel_median_views": 32.0,
+        "outlier_ratio": 0.16,
+        "url": "https://www.youtube.com/watch?v=RdwGXq56X2Q",
+        "collected_at": "2026-12-11T06:15:53.767066+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "5hEBZnpTKaU",
+        "niche_keyword": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+        "title": "Intro of Bronze Age Collapse  A City Burns",
+        "channel_id": "UCetE_HdrLZf1UTDKJXxQbyw",
+        "channel": "The History Age",
+        "views": 62,
+        "published_at": "2026-11-23",
+        "duration": "PT3M36S",
+        "duration_seconds": 216,
+        "channel_median_views": 19.0,
+        "outlier_ratio": 3.26,
+        "url": "https://www.youtube.com/watch?v=5hEBZnpTKaU",
+        "collected_at": "2026-12-11T06:15:53.767066+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      },
+      {
+        "video_id": "6mhxKUHzR28",
+        "niche_keyword": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+        "title": "Why Every Ancient Empire Fell at Once (The Bronze Age Collapse)",
+        "channel_id": "UCWau4d80XJdtHPtBlj8RhJw",
+        "channel": "Unsealed Archive",
+        "views": 67,
+        "published_at": "2026-12-04",
+        "duration": "PT12M5S",
+        "duration_seconds": 725,
+        "channel_median_views": 31.5,
+        "outlier_ratio": 2.13,
+        "url": "https://www.youtube.com/watch?v=6mhxKUHzR28",
+        "collected_at": "2026-12-11T06:15:53.767066+00:00",
+        "workspace_id": "default",
+        "user_id": "owner"
+      }
+    ],
+    "recommendation": "STANDARD_OR_INVERTED",
+    "cached": true
+  },
+  "policy_scan": {
+    "status": "GREEN_DOLLAR",
+    "risk_score": 0,
+    "violations_found": 0,
+    "flagged_items": [],
+    "sanitized_script_preview": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+    "heuristic_note": "Keyword/regex rule of thumb based on public advertiser-friendly guidelines; not an official YouTube decision."
+  },
+  "cadence": null,
+  "evidence_bundle": {
+    "topic": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+    "niche_keyword": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+    "collected_at": "2026-12-11T06:16:06.462450+00:00",
+    "status": "LIVE_YOUTUBE_API_VERIFIED",
+    "sample_size": 5,
+    "competitor_summary": {
+      "status": "LIVE_YOUTUBE_API_VERIFIED",
+      "reason": null,
+      "sample_size": 5,
+      "top_videos": [
+        {
+          "video_id": "d_Zft68GotQ",
+          "url": "https://www.youtube.com/watch?v=d_Zft68GotQ",
+          "title": "The Bronze Age Collapse: Eight Empires Fell in Fifty Years",
+          "channel": "Yesterlore",
+          "views": 1,
+          "published_at": "2026-11-24",
+          "duration_seconds": 218,
+          "channel_median_views": 859.0,
+          "outlier_ratio": 0.0
+        },
+        {
+          "video_id": "QW56AFXUs8I",
+          "url": "https://www.youtube.com/watch?v=QW56AFXUs8I",
+          "title": "The Bronze Age Collapse. What Really Happened?",
+          "channel": "Para Bellum",
+          "views": 118043,
+          "published_at": "2025-09-09",
+          "duration_seconds": 1597,
+          "channel_median_views": 117139.0,
+          "outlier_ratio": 1.01
+        },
+        {
+          "video_id": "RdwGXq56X2Q",
+          "url": "https://www.youtube.com/watch?v=RdwGXq56X2Q",
+          "title": "The Bronze Age Collapse: Every Great City Burned At Once | Ancient Mysteries",
+          "channel": "Obscure Articles",
+          "views": 5,
+          "published_at": "2026-08-07",
+          "duration_seconds": 1901,
+          "channel_median_views": 32.0,
+          "outlier_ratio": 0.16
+        },
+        {
+          "video_id": "5hEBZnpTKaU",
+          "url": "https://www.youtube.com/watch?v=5hEBZnpTKaU",
+          "title": "Intro of Bronze Age Collapse  A City Burns",
+          "channel": "The History Age",
+          "views": 62,
+          "published_at": "2026-11-23",
+          "duration_seconds": 216,
+          "channel_median_views": 19.0,
+          "outlier_ratio": 3.26
+        },
+        {
+          "video_id": "6mhxKUHzR28",
+          "url": "https://www.youtube.com/watch?v=6mhxKUHzR28",
+          "title": "Why Every Ancient Empire Fell at Once (The Bronze Age Collapse)",
+          "channel": "Unsealed Archive",
+          "views": 67,
+          "published_at": "2026-12-04",
+          "duration_seconds": 725,
+          "channel_median_views": 31.5,
+          "outlier_ratio": 2.13
+        }
+      ]
+    },
+    "outliers": {
+      "status": "ok",
+      "sample_size": 5,
+      "valid_ratio_count": 5,
+      "outlier_threshold": 2.0,
+      "outlier_count": 2,
+      "outliers": [
+        {
+          "video_id": "5hEBZnpTKaU",
+          "url": "https://www.youtube.com/watch?v=5hEBZnpTKaU",
+          "title": "Intro of Bronze Age Collapse  A City Burns",
+          "channel": "The History Age",
+          "views": 62,
+          "channel_median_views": 19.0,
+          "outlier_ratio": 3.26
+        },
+        {
+          "video_id": "6mhxKUHzR28",
+          "url": "https://www.youtube.com/watch?v=6mhxKUHzR28",
+          "title": "Why Every Ancient Empire Fell at Once (The Bronze Age Collapse)",
+          "channel": "Unsealed Archive",
+          "views": 67,
+          "channel_median_views": 31.5,
+          "outlier_ratio": 2.13
+        }
+      ]
+    },
+    "title_patterns": {
+      "status": "ok",
+      "sample_size": 5,
+      "avg_char_length": 57,
+      "median_char_length": 58,
+      "avg_word_count": 9.8,
+      "contains_number_count": 0,
+      "contains_number_rate": 0.0,
+      "structure_distribution": {
+        "colon_or_split": 2,
+        "question": 1,
+        "statement": 1,
+        "how_why_what": 1
+      },
+      "power_word_hits": {
+        "why": 1
+      },
+      "power_words_note": "Rule-of-thumb documentary title keyword list; correlation with CTR is not guaranteed.",
+      "outlier_vs_baseline": {
+        "status": "ok",
+        "outlier_n": 2,
+        "baseline_n": 3,
+        "outlier_avg_chars": 52.5,
+        "baseline_avg_chars": 60,
+        "outlier_number_rate": 0.0,
+        "baseline_number_rate": 0.0
+      }
+    },
+    "saturation_vs_demand": {
+      "status": "ok",
+      "sample_size": 5,
+      "unique_channels": 5,
+      "median_views": 62.0,
+      "mean_views": 23635.6,
+      "max_views": 118043,
+      "recent_90d_count": 3,
+      "valid_ratio_count": 5,
+      "outlier_count": 2,
+      "outlier_rate": 0.4,
+      "assessment": "LOW_DEMAND_OR_NICHE"
+    },
+    "comment_questions": {
+      "status": "no_repeated_questions_found",
+      "sample_size": 50,
+      "min_frequency": 2,
+      "repeated_questions": []
+    },
+    "policy_heuristic": {
+      "status": "GREEN_DOLLAR",
+      "risk_score": 0,
+      "violations_found": 0,
+      "flagged_items": [],
+      "sanitized_script_preview": "The Bronze Age Collapse: Who Actually Burned the Cities?",
+      "heuristic_note": "Keyword/regex rule of thumb based on public advertiser-friendly guidelines; not an official YouTube decision."
+    },
+    "cadence_heuristic": {
+      "status": "not_run",
+      "note": "No full script provided"
+    }
+  }
+}

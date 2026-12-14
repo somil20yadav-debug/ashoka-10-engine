@@ -1,0 +1,20 @@
+{
+  "debate_id": "2026-11-19_Acoustic_Audit_Edge_TTS_vs_Kokoro_Diffusion_Blend",
+  "topic": "Acoustic Audit: Previous Master (Edge-TTS Christopher) vs New Master (Kokoro Diffusion Blend Adam + Fenrir)",
+  "previous_edge_tts_score": 39.2,
+  "new_kokoro_blend_score": 90.6,
+  "verdict": "KOKORO_BLEND_DECLARED_PERMANENT_STANDARD",
+  "metrics": {
+    "naturalness_and_humanity": {"previous": 38, "new": 89},
+    "dramatic_pacing_and_cadence": {"previous": 45, "new": 92},
+    "avoidance_of_ai_slop_stigma": {"previous": 22, "new": 86},
+    "alignment_with_noir_art": {"previous": 50, "new": 95},
+    "mobile_headphone_immersion": {"previous": 41, "new": 91}
+  },
+  "winning_parameters": {
+    "engine": "kokoro",
+    "voice_blend": "am_adam,am_fenrir",
+    "speed_profile": "dynamic (0.88 - 1.10)",
+    "mastering": "120Hz bass proximity EQ + dynamic compression"
+  }
+}
