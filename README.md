@@ -1,21 +1,40 @@
-# The Ashoka-10 Engine (A10)
+# Ashoka-10 Engine (A10)
 
-### *Evidence-Based Adversarial Planning & Evaluation Engine for YouTube Documentaries*
-
----
-
-## 1. What A10 Actually Does
-
-The **Ashoka-10 Engine (A10)** helps answer one question before video production begins: **"Should I make this video, and will it work?"**
-
-* **Evidence First:** Collects competitor videos via YouTube Data API v3 into SQLite (`competitor_videos`), computes `channel_median_views` and `outlier_ratio = views / channel_median_views`, detects outliers, mines title patterns and repeated viewer questions, and checks saturation vs demand. When live data is missing, A10 reports `"insufficient data"` with `sample_size` rather than fabricating numbers.
-* **Adversarial Council (11 Ministries):** Runs a 3-round Emergency Meeting (`full`, `5_ministry`, or `single_prompt` baseline). Each ministry receives only its configured JSON evidence slice (`config/settings.yaml`), and the **Young Viewer (`11`)** red-team must cite evidence for criticisms (uncited statements are tagged `"opinion"` and weighted lower at `0.5` vs `1.0`).
-* **Single-Source Rubric (`config/rubric.yaml`):** Evaluates proposals on a 100-point rubric (`GREENLIT` >= 85 with >= 5 approvals, `REVISE` >= 70, `REJECTED` < 70), storing `rubric_version`, tokens, and estimated USD cost per run.
-* **Sovereign Confirmation Gate:** A10 **never** renders video or generates external media assets. It exports a summary-first dossier and waits for explicit creator `YES` (`a10 confirm <dossier_dir> --yes`) before writing `PRODUCTION_HANDOFF.json`.
+> **Evidence-Based Adversarial Planning & Evaluation Engine for YouTube Documentaries**  
+> Answering one question before production begins: **"Should I make this video, and will it work?"**
 
 ---
 
-## 2. Quickstart & Packaging
+## Why A10 Exists
+
+Most creators guess topics and scripts on gut feel. **A10** puts **real data first** and uses an **adversarial 11-ministry council** to stress-test, score, and package documentary concepts — while enforcing a **Sovereign Confirmation Gate** (`YES` required) before any downstream production pipeline runs.
+
+```mermaid
+flowchart LR
+    A["YouTube Data API v3\n(competitor_videos)"] --> B["Evidence Engine\nOutliers · Title Patterns · Saturation · Comments"]
+    B --> C["Scoped JSON Slices\n(per Ministry)"]
+    C --> D["3-Round Council\nfull (11) | 5_ministry | single_prompt"]
+    D --> E["Single-Source Rubric\nconfig/rubric.yaml (100 pts)"]
+    E --> F{"Sovereign Gate\na10 confirm --yes"}
+    F -->|YES| G["PRODUCTION_HANDOFF.json\n+ Summary-First Dossier"]
+    G --> H["YouTube Studio CSV\na10 import-csv -> post-mortem -> eval"]
+```
+
+---
+
+## Core Capabilities
+
+* **Evidence Layer (`core/evidence.py`, `core/youtube_recon.py`):** Collects competitor videos into SQLite (`competitor_videos`), computes `channel_median_views` and `outlier_ratio = views / channel_median_views`, mines winning title patterns & repeated viewer questions, and checks saturation vs. demand. Missing data is reported honestly as `"insufficient data"` with `sample_size`.
+* **Adversarial Council (`core/engine.py`):** Runs a 3-round Emergency Meeting in `full` (11 ministries), `5_ministry`, or `single_prompt` baseline mode. Each ministry sees only its configured JSON evidence slice (`config/settings.yaml`), and **Ministry 11 (Young Viewer)** must cite evidence for criticisms (uncited claims are tagged `"opinion"` and weighted at `0.5` vs `1.0`).
+* **Single-Source Rubric (`config/rubric.yaml`):** 100-point scoring (`GREENLIT` ≥ 85 with ≥ 5 approvals, `REVISE` ≥ 70, `REJECTED` < 70), storing `rubric_version`, token usage, and estimated USD cost on every run.
+* **Resilient Multi-Model Gateway (`core/gateway.py`, `core/cache.py`):** Retries with exponential backoff, timeouts, TTL disk response caching, and a deterministic offline fallback when no API key is configured.
+* **Topic Discovery & Pacing (`core/discover.py`, `core/linters/`):** `a10 discover --niche "..."` surfaces high-outlier, low-saturation topic gaps; `cadence.py` produces per-scene pacing reports with split suggestions; `yellow_dollar.py` pre-screens demonetization risk.
+* **Summary-First Dossiers & Handoff (`core/archiver.py`, `core/handoff.py`):** Exports Markdown, `.docx`, `SCORECARD.json`, and `ASSET_SPEC.txt` leading with a 1-page verdict + top 3 evidence points + risks. A10 **never** renders video; `a10 confirm <dossier_dir> --yes` writes `PRODUCTION_HANDOFF.json`.
+* **Closed Learning Loop & Ablation (`core/learning.py`, `core/eval.py`):** Imports YouTube Studio CSVs (`my_videos` linked to `a10_runs`), generates per-video post-mortems, computes Spearman correlation (`insufficient data` under `n=30`), proposes `YES`-gated rubric recalibrations, and runs `a10 eval` ablations across `full`, `5_ministry`, and `single_prompt`.
+
+---
+
+## Quickstart
 
 ```bash
 pip install -e .
@@ -23,67 +42,65 @@ a10 setup
 a10 demo
 ```
 
-* `pip install -e .` installs the `a10` CLI (`pyproject.toml`).
-* `a10 setup` copies `.env.example` to `.env` if missing, validates `config/*.yaml`, initializes `records/ashoka10.sqlite` (WAL mode) and cache directories, and reports detected API keys.
-* `a10 demo` runs a full offline debate with **zero API keys** using the deterministic fallback gateway.
+* `pip install -e .` installs the `a10` CLI via `pyproject.toml`.
+* `a10 setup` creates `.env` from `.env.example` if missing, validates `config/*.yaml`, initializes `records/ashoka10.sqlite` (WAL mode), and reports detected API keys.
+* `a10 demo` runs a complete offline council debate with **zero API keys** using the deterministic fallback gateway.
 
 ---
 
-## 3. CLI Commands
+## CLI Reference
 
-| Command | Description |
+| Command | Purpose |
 |---|---|
-| `a10 setup` | One-command workspace setup (`.env`, config validation, SQLite/dirs). |
+| `a10 setup` | One-command workspace setup (`.env`, config validation, SQLite WAL & dirs). |
 | `a10 demo [--proposal "..."]` | Offline end-to-end demo requiring no API keys. |
-| `a10 debate "<Proposal>" [--mode full\|5_ministry\|single_prompt] [--offline] [--script-file path]` | Runs evaluation (`--single-prompt` and `--five-ministry` shortcuts supported), archives summary-first dossiers (`.md`, `.docx`, `.json`, `ASSET_SPEC.txt`), and logs to SQLite. |
-| `a10 check <AREA> "<Content>" [--script-file path] [--offline]` | Targeted audit (`TOPIC`, `SCRIPT`, `TITLE`, `THUMBNAIL`, `PRODUCTION`, `MONETIZATION`, `FULL`) with scoped evidence and linters. |
-| `a10 discover --niche "<Niche>" [--offline] [--limit 10]` | Finds high-outlier, low-saturation topic gaps backed by `competitor_videos` evidence. |
+| `a10 debate "<Proposal>" [--mode full\|5_ministry\|single_prompt] [--offline] [--script-file path]` | Runs evaluation (`--single-prompt` & `--five-ministry` shortcuts supported), exports dossiers, and logs to SQLite. |
+| `a10 check <AREA> "<Content>" [--script-file path] [--offline]` | Targeted audit (`TOPIC`, `SCRIPT`, `TITLE`, `THUMBNAIL`, `PRODUCTION`, `MONETIZATION`, `FULL`) with linters & scoped evidence. |
+| `a10 discover --niche "<Niche>" [--offline] [--limit 10]` | Finds high-outlier, low-saturation topic gaps backed by `competitor_videos`. |
 | `a10 confirm <dossier_dir> --yes` | Enforces the Sovereign Gate (`YES` required) and writes `PRODUCTION_HANDOFF.json`. |
 | `a10 import-csv <csv_path> [--run-id N]` | Imports YouTube Studio CSV exports into `my_videos` linked to `a10_runs`. |
 | `a10 post-mortem [--video-id ID]` | Compares predicted A10 score against real Studio outcomes. |
-| `a10 correlation [--metric outcome_score\|views\|ctr_percent\|...]` | Spearman correlation between predicted score and real outcomes (`insufficient data` under `n=30`). |
+| `a10 correlation [--metric outcome_score\|views\|ctr_percent\|...]` | Spearman correlation of score vs. real outcomes (`insufficient data` under `n=30`). |
 | `a10 recalibrate [--approve-id ID --yes]` | Proposes a new rubric version from empirical data (`n >= 30`); never auto-applies without `YES`. |
 | `a10 eval [--run-missing] [--offline] [--metric ...]` | Backtest & ablation (`full` vs `5_ministry` vs `single_prompt`) against real outcomes and cost. |
 
 ---
 
-## 4. Honest Heuristics & Current Limitations
+## Test Suite (`pytest`) — 42 Passing Tests
 
-* **Rule-of-Thumb Heuristics:**
-  * Narration pacing (`145 WPM` default, `135–155` target, `7.5s` cut limit, `15s` scene limit in `core/linters/cadence.py`) is a rule of thumb, not an empirical guarantee.
-  * The Yellow Dollar scanner (`core/linters/yellow_dollar.py`) is a configurable keyword/regex pre-screen, not an official YouTube monetization decision.
-  * `outcome_score` benchmarks in `config/settings.yaml` are configurable reference targets; raw Studio metrics are always preserved and testable via `--metric`.
-* **MCP Server (`src/index.ts`):** The TypeScript MCP server exposes `a10_debate`, `a10_check`, and `a10_post_mortem` tool schemas over stdio, currently returning acknowledgement text rather than invoking the Python engine directly.
-* **Multi-User Columns (No Auth Yet):** Core tables include additive `workspace_id` (`default`) and `user_id` (`owner`) columns; full authentication/access control is not implemented yet.
+Run the full verification suite:
 
----
-
-## 5. Observed `a10 eval` Baseline Result
-
-Running `python -m core.cli eval` against the current local database (`records/ashoka10.sqlite`) produced:
-
-```json
-{
-  "metric": "outcome_score",
-  "min_required_sample_size": 30,
-  "ablation": {
-    "full": { "status": "insufficient data", "sample_size": 0 },
-    "5_ministry": { "status": "insufficient data", "sample_size": 0 },
-    "single_prompt": { "status": "insufficient data", "sample_size": 0 }
-  },
-  "recommendation": {
-    "decision": "INSUFFICIENT_DATA",
-    "recommended_mode": null,
-    "reason": "Cannot recommend from numbers yet: modes ['full', '5_ministry', 'single_prompt'] have fewer than n=30 paired outcomes (sample_sizes={'full': 0, '5_ministry': 0, 'single_prompt': 0})."
-  }
-}
+```bash
+pytest -q
 ```
 
-Until at least `n=30` linked videos with real YouTube Studio outcomes are imported via `a10 import-csv`, A10 explicitly reports `INSUFFICIENT_DATA` (or `NO_SIGNAL` if `n >= 30` yields no significant correlation).
+| Test File | Coverage |
+|---|---|
+| `tests/conftest.py` | Shared fixtures & isolated temporary SQLite WAL databases |
+| `tests/test_cadence.py` | Narration WPM, scene pacing, and split-point suggestions |
+| `tests/test_yellow_dollar.py` | Yellow Dollar policy risk scanner |
+| `tests/test_scoring_and_verdicts.py` | 100-point rubric & `GREENLIT` / `REVISE` / `REJECTED` verdicts |
+| `tests/test_gateway.py` | Retries, backoff, TTL caching, token/cost tracking & offline fallback |
+| `tests/test_db.py` | SQLite WAL schema, `competitor_videos`, `my_videos`, `a10_runs` & migrations |
+| `tests/test_evidence.py` | Outlier ratios, title mining, saturation & Young Viewer citation weighting |
+| `tests/test_phase3_daily_use.py` | `a10 discover`, scene pacing, summary-first dossier & `YES` handoff |
+| `tests/test_phase4_learning.py` | Studio CSV import, post-mortem, Spearman correlation & recalibration |
+| `tests/test_phase5_eval.py` | `a10 eval` backtest & `full` vs `5_ministry` vs `single_prompt` ablation |
+| `tests/test_phase6_packaging.py` | Additive multi-user columns (`workspace_id`, `user_id`) & `a10 setup` |
+| `tests/test_cli_and_demo.py` | End-to-end CLI & zero-key `a10 demo` execution |
 
 ---
 
-## 6. Repository Structure
+## Honest Heuristics & Current Limitations
+
+* **Rule-of-Thumb Heuristics:** Narration pacing (`145 WPM` default, `135–155` target, `7.5s` cut limit, `15s` scene limit in `core/linters/cadence.py`) and the Yellow Dollar scanner (`core/linters/yellow_dollar.py`) are rules of thumb, not YouTube policy or retention guarantees.
+* **Observed `a10 eval` Baseline:** With `n=0` paired Studio outcomes in the default local DB, `a10 eval` honestly reports `INSUFFICIENT_DATA` (`min_required_sample_size: 30`) rather than fabricating a recommendation.
+* **MCP Server (`src/index.ts`):** Exposes `a10_debate`, `a10_check`, and `a10_post_mortem` tool schemas over stdio (currently returns acknowledgement text rather than invoking the Python engine directly).
+* **Multi-User Columns:** Core tables include additive `workspace_id` (`default`) and `user_id` (`owner`) columns; full authentication is not yet implemented.
+
+---
+
+## Repository Structure
 
 ```text
 echoes-unsealed-council/
@@ -108,7 +125,7 @@ echoes-unsealed-council/
 │   ├── learning.py        # Studio CSV importer, post-mortem, Spearman correlation & recalibration
 │   ├── youtube_recon.py   # YouTube Data API v3 collector
 │   └── linters/           # Cadence/scene pacing analyzer & Yellow Dollar scanner
-├── tests/                 # pytest suite (42 tests)
+├── tests/                 # 42-test pytest suite
 ├── records/               # Archived debate transcripts, scorecards, dossiers & PRODUCTION_HANDOFF.json
 ├── src/index.ts           # TypeScript MCP server
 ├── pyproject.toml         # pip-installable package & `a10` script
@@ -118,13 +135,3 @@ echoes-unsealed-council/
 ├── SCORECARD.md
 └── ARCHITECTURE_NOTES.md
 ```
-
----
-
-## 7. Testing & Verification
-
-```bash
-pytest -q
-```
-
-* Runs unit and integration coverage across linters, cadence/scene pacing, scoring/verdicts, gateway fallback & caching, SQLite WAL & migrations, evidence layer, discovery, handoff, learning loop, and ablation evaluation (`42 passed`).
