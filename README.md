@@ -108,7 +108,8 @@ echoes-unsealed-council/
 │   ├── learning.py        # Studio CSV importer, post-mortem, Spearman correlation & recalibration
 │   ├── youtube_recon.py   # YouTube Data API v3 collector
 │   └── linters/           # Cadence/scene pacing analyzer & Yellow Dollar scanner
-├── tests/                 # pytest suite
+├── tests/                 # pytest suite (42 tests)
+├── records/               # Archived debate transcripts, scorecards, dossiers & PRODUCTION_HANDOFF.json
 ├── src/index.ts           # TypeScript MCP server
 ├── pyproject.toml         # pip-installable package & `a10` script
 ├── Dockerfile / docker-compose.yml
@@ -117,3 +118,13 @@ echoes-unsealed-council/
 ├── SCORECARD.md
 └── ARCHITECTURE_NOTES.md
 ```
+
+---
+
+## 7. Testing & Verification
+
+```bash
+pytest -q
+```
+
+* Runs unit and integration coverage across linters, cadence/scene pacing, scoring/verdicts, gateway fallback & caching, SQLite WAL & migrations, evidence layer, discovery, handoff, learning loop, and ablation evaluation (`42 passed`).
