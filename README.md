@@ -3,6 +3,10 @@
 > **Evidence-Based Adversarial Planning & Evaluation Engine for YouTube Documentaries**  
 > Answering one question before production begins: **"Should I make this video, and will it work?"**
 
+**Used in production:** A10 is the topic and script engine behind the
+[ECHOES UNSEALED](https://www.youtube.com/@EchoesUnsealedOfficial) YouTube
+channel — its long-video and Shorts topics and scripts come from A10.
+
 ---
 
 ## Why A10 Exists
