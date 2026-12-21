@@ -218,6 +218,18 @@ def init_db(db_path: Optional[Path] = None) -> None:
         )
         """)
 
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS topic_queue (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            topic TEXT NOT NULL,
+            niche TEXT NOT NULL DEFAULT 'history',
+            format TEXT NOT NULL DEFAULT 'long',
+            status TEXT NOT NULL DEFAULT 'QUEUED',
+            scheduled_for TEXT,
+            created_at TEXT NOT NULL
+        )
+        """)
+
         _ensure_multi_tenant_columns(cursor)
 
         cursor.execute("SELECT COUNT(*) FROM ministry_reputation")

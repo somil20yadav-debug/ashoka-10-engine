@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0",
+  "scene_format_version": "1.0",
+  "source_engine": "ashoka-10",
+  "topic": "The Bronze Age Collapse",
+  "niche": "history",
+  "format": "long",
+  "style_lock": {
+    "reference_image": null,
+    "character_sheet": null,
+    "description": null,
+    "lock_text": "consistent character design, same art style in every scene",
+    "rule": "Same character, same place, same art style in every image; only the action changes."
+  },
+  "hook_score": {
+    "hook": "Hook: the one detail about The Bronze Age Collapse nobody talks about.",
+    "format": "long",
+    "score": 75,
+    "reasons": [
+      "short enough to land fast",
+      "curiosity word"
+    ],
+    "note": "Heuristic rule of thumb, not a measured CTR prediction."
+  },
+  "scenes": [
+    {
+      "scene": 1,
+      "caption": "Hook: the one detail about The Bronze Age Collapse nobody talks about.",
+      "camera_movement": "slow zoom in",
+      "seconds": 5.0,
+      "aspect": "16:9",
+      "image_prompt": "consistent character design, same art style in every scene. Scene: Hook: the one detail about The Bronze Age Collapse nobody talks about. Topic: The Bronze Age Collapse. No text in image.",
+      "motion": "two_image",
+      "image_prompt_before": "consistent character design, same art style in every scene. Scene: Hook: the one detail about The Bronze Age Collapse nobody talks about. Topic: The Bronze Age Collapse. No text in image. State BEFORE the action begins.",
+      "image_prompt_after": "consistent character design, same art style in every scene. Scene: Hook: the one detail about The Bronze Age Collapse nobody talks about. Topic: The Bronze Age Collapse. No text in image. State AFTER the action completes. Identical character, identical place, identical framing as the before image; only the action changed.",
+      "motion_note": "Crossfade/morph before->after over ~2s in the editor; no video clip needed."
+    },
+    {
+      "scene": 2,
+      "caption": "Setup: what everyone believes about The Bronze Age Collapse.",
+      "camera_movement": "slow zoom out",
+      "seconds": 3.8,
+      "aspect": "16:9",
+      "image_prompt": "consistent character design, same art style in every scene. Scene: Setup: what everyone believes about The Bronze Age Collapse. Topic: The Bronze Age Collapse. No text in image.",
+      "motion": "camera_only"
+    },
+    {
+      "scene": 3,
+      "caption": "Turn: the evidence that breaks that belief.",
+      "camera_movement": "pan left",
+      "seconds": 2.9,
+      "aspect": "16:9",
+      "image_prompt": "consistent character design, same art style in every scene. Scene: Turn: the evidence that breaks that belief. Topic: The Bronze Age Collapse. No text in image.",
+      "motion": "camera_only"
+    },
+    {
+      "scene": 4,
+      "caption": "Payoff: what it actually means, and what happens next.",
+      "camera_movement": "pan right",
+      "seconds": 3.8,
+      "aspect": "16:9",
+      "image_prompt": "consistent character design, same art style in every scene. Scene: Payoff: what it actually means, and what happens next. Topic: The Bronze Age Collapse. No text in image.",
+      "motion": "two_image",
+      "image_prompt_before": "consistent character design, same art style in every scene. Scene: Payoff: what it actually means, and what happens next. Topic: The Bronze Age Collapse. No text in image. State BEFORE the action begins.",
+      "image_prompt_after": "consistent character design, same art style in every scene. Scene: Payoff: what it actually means, and what happens next. Topic: The Bronze Age Collapse. No text in image. State AFTER the action completes. Identical character, identical place, identical framing as the before image; only the action changed.",
+      "motion_note": "Crossfade/morph before->after over ~2s in the editor; no video clip needed."
+    }
+  ],
+  "series": {
+    "topic": "The Bronze Age Collapse",
+    "parts": [
+      {
+        "part": 1,
+        "title": "The Bronze Age Collapse — Part 1: The Hook",
+        "hook": "Part 1 of The Bronze Age Collapse: the hook — open the biggest question, answer nothing yet.",
+        "ending": "End on the unanswered question for the next part."
+      },
+      {
+        "part": 2,
+        "title": "The Bronze Age Collapse — Part 2: The Turn",
+        "hook": "Part 2 of The Bronze Age Collapse: the turn — the evidence that changes the story.",
+        "ending": "End on the unanswered question for the next part."
+      },
+      {
+        "part": 3,
+        "title": "The Bronze Age Collapse — Part 3: The Cost",
+        "hook": "Part 3 of The Bronze Age Collapse: the cost — what was lost / what it changed.",
+        "ending": "End on the unanswered question for the next part."
+      },
+      {
+        "part": 4,
+        "title": "The Bronze Age Collapse — Part 4: The Payoff",
+        "hook": "Part 4 of The Bronze Age Collapse: the payoff — full answer plus the next series tease.",
+        "ending": "Close the loop, tease the next topic."
+      }
+    ]
+  },
+  "packaging": {
+    "titles": [
+      {
+        "title": "The Untold Turning Point of The Bronze Age Collapse",
+        "mobile_check": {
+          "words": 9,
+          "readable_on_mobile": true,
+          "note": "Keep it short and large; phone viewers decide in ~2 seconds."
+        }
+      },
+      {
+        "title": "What Nobody Noticed About The Bronze Age Collapse",
+        "mobile_check": {
+          "words": 8,
+          "readable_on_mobile": true,
+          "note": "Keep it short and large; phone viewers decide in ~2 seconds."
+        }
+      },
+      {
+        "title": "Why The Bronze Age Collapse Changed Everything",
+        "mobile_check": {
+          "words": 7,
+          "readable_on_mobile": true,
+          "note": "Keep it short and large; phone viewers decide in ~2 seconds."
+        }
+      }
+    ],
+    "thumbnails": [
+      {
+        "prompt": "consistent character design, same art style in every scene. One shocked character, huge empty space for 3 words, topic: The Bronze Age Collapse. No text in image.",
+        "overlay_words_max": 3,
+        "mobile_check": {
+          "words": 3,
+          "readable_on_mobile": true,
+          "note": "Keep it short and large; phone viewers decide in ~2 seconds."
+        }
+      },
+      {
+        "prompt": "consistent character design, same art style in every scene. Before/after split frame about The Bronze Age Collapse, high contrast. No text in image.",
+        "overlay_words_max": 3,
+        "mobile_check": {
+          "words": 3,
+          "readable_on_mobile": true,
+          "note": "Keep it short and large; phone viewers decide in ~2 seconds."
+        }
+      },
+      {
+        "prompt": "consistent character design, same art style in every scene. Single object close-up linked to The Bronze Age Collapse, dark background, one bright accent. No text in image.",
+        "overlay_words_max": 3,
+        "mobile_check": {
+          "words": 3,
+          "readable_on_mobile": true,
+          "note": "Keep it short and large; phone viewers decide in ~2 seconds."
+        }
+      }
+    ]
+  },
+  "motion_policy": "still images only; camera movement + two-image before/after; no video clips",
+  "total_seconds_estimate": 15.5
+}

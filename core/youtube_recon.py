@@ -168,6 +168,7 @@ class YouTubeCompetitorRecon:
         max_results: Optional[int] = None,
         offline_only: bool = False,
         save_to_db: bool = True,
+        force_refresh: bool = False,
     ) -> Dict[str, Any]:
         """
         Collects competitor videos from YouTube Data API v3, computes channel_median_views
@@ -194,7 +195,7 @@ class YouTubeCompetitorRecon:
             }
 
         cache_key = self.cache.make_key({"op": "collect_videos", "q": niche_keyword, "limit": limit})
-        if self.cache_enabled:
+        if self.cache_enabled and not force_refresh:
             cached = self.cache.get(cache_key)
             if isinstance(cached, dict) and cached.get("status") == "LIVE_YOUTUBE_API_VERIFIED":
                 if save_to_db and cached.get("videos"):
@@ -365,7 +366,7 @@ class YouTubeCompetitorRecon:
 
         limit = max_comments or self.max_comments_per_video
         cache_key = self.cache.make_key({"op": "comments", "video_id": video_id, "limit": limit})
-        if self.cache_enabled:
+        if self.cache_enabled and not force_refresh:
             cached = self.cache.get(cache_key)
             if isinstance(cached, dict) and cached.get("status") == "LIVE_YOUTUBE_API_VERIFIED":
                 return cached

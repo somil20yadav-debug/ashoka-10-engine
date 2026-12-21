@@ -35,7 +35,7 @@ def confirm_and_write_handoff(dossier_dir: Path, confirmation_text: str) -> Dict
     asset_spec = data.get("asset_spec", {})
 
     handoff_payload: Dict[str, Any] = {
-        "schema_version": "1.0",
+        "schema_version": "2.0",
         "source_engine": "ashoka-10",
         "approved_by_human": True,
         "confirmed_at": datetime.now(timezone.utc).isoformat(),
@@ -61,6 +61,7 @@ def confirm_and_write_handoff(dossier_dir: Path, confirmation_text: str) -> Dict
         },
         "policy_heuristic": data.get("policy_scan"),
         "cadence_heuristic": data.get("cadence"),
+        "production_pack": data.get("production_pack"),
         "boundaries": {
             "renders_video": False,
             "handoff_only": True,

@@ -39,6 +39,12 @@ from core.engine import Ashoka10Engine, _safe_print
 from core.eval import run_eval
 from core.gateway import GatewayError
 from core.handoff import confirm_and_write_handoff
+from core.mcp_bridge import mcp_call_json
+from core.niches import list_niches
+from core.production import build_production_pack, plan_series, style_lock
+from core.queue import queue_add, queue_list, queue_plan_week, record_result
+from core.youtube_recon import YouTubeCompetitorRecon
+from core.doctor import run_doctor
 from core.learning import (
     approve_rubric_proposal,
     compute_score_correlation,
@@ -99,6 +105,25 @@ def run_setup(env_path: Optional[Path] = None, env_example_path: Optional[Path] 
     }
 
 
+MENU = """ASHOKA-10 (A10) — kya karwana hai? / What do you want to do?
+
+  1. Topic chalega ya nahi?     a10 debate "<topic>" [--niche history|stickman|finance|tech] [--format long|shorts]
+  2. Sirf ek cheez check karo    a10 check TITLE|THUMBNAIL|SCRIPT|TOPIC|MONETIZATION "<content>"
+  3. Naye topic dhoondho         a10 discover --niche "<niche>"
+  4. Production pack banao       a10 pack "<topic>" [--format shorts] [--reference img.png] [--style "..."]
+  5. Series plan banao           a10 series "<topic>" [--parts 4]
+  6. Hafte ka queue              a10 queue add "<topic>" | a10 queue list | a10 queue plan
+  7. Video ka result likho       a10 record-result "<title>" --views 1234
+  8. Competitor data taaza karo  a10 refresh --niche "<niche>"
+  9. Sab theek hai? (doctor)     a10 doctor
+ 10. Bina key demo dekho         a10 demo
+ 11. Pack aage bhejo (YES gate)  a10 confirm <dossier_dir> --yes
+
+Niches: {niches}
+Config ek file mein: config/a10.yaml (channel, niche, style)
+"""
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="The Ashoka-10 Engine (A10) CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available A10 commands")
@@ -121,6 +146,11 @@ def _build_parser() -> argparse.ArgumentParser:
     debate_parser.add_argument("--five-ministry", action="store_true", help="Run 5-ministry council mode")
     debate_parser.add_argument("--workspace", type=str, default=None, help="Optional workspace_id tag")
     debate_parser.add_argument("--user", type=str, default=None, help="Optional user_id tag")
+    debate_parser.add_argument("--niche", type=str, default=None, help="Niche profile: history|stickman|finance|tech|general")
+    debate_parser.add_argument("--format", choices=["long", "shorts"], default="long", help="Video format")
+    debate_parser.add_argument("--reference", type=str, default="", help="Reference image path for style lock")
+    debate_parser.add_argument("--style", type=str, default="", help="Art style description for scene prompts")
+    debate_parser.add_argument("--character", type=str, default="", help="Character sheet repeated in every scene")
 
     # Check command
     check_parser = subparsers.add_parser("check", help="Deploy specialized ministries and linters for targeted audit")
@@ -197,6 +227,47 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     eval_parser.add_argument("--run-missing", action="store_true", help="Run missing modes on linked video topics")
     eval_parser.add_argument("--offline", action="store_true", help="Run missing ablation passes offline")
+    subparsers.add_parser("menu", help="Show what A10 can do")
+    subparsers.add_parser("doctor", help="Health check: config, keys (set/not set), offline, MCP, cost report")
+
+    pack_parser = subparsers.add_parser("pack", help="Build production pack: scenes, two-image motion, titles, series")
+    pack_parser.add_argument("topic", type=str)
+    pack_parser.add_argument("--format", choices=["long", "shorts"], default="long")
+    pack_parser.add_argument("--niche", type=str, default="history")
+    pack_parser.add_argument("--reference", type=str, default="")
+    pack_parser.add_argument("--style", type=str, default="")
+    pack_parser.add_argument("--character", type=str, default="")
+    pack_parser.add_argument("--script-file", type=str, default=None)
+    pack_parser.add_argument("--out", type=str, default=None, help="Write pack JSON to this file")
+
+    series_parser = subparsers.add_parser("series", help="Plan a 3-5 part series")
+    series_parser.add_argument("topic", type=str)
+    series_parser.add_argument("--parts", type=int, default=4)
+
+    queue_parser = subparsers.add_parser("queue", help="Weekly topic queue with duplicate guard")
+    queue_sub = queue_parser.add_subparsers(dest="queue_command")
+    qa = queue_sub.add_parser("add"); qa.add_argument("topic", type=str)
+    qa.add_argument("--niche", type=str, default="history")
+    qa.add_argument("--format", choices=["long", "shorts"], default="long")
+    qa.add_argument("--allow-duplicate", action="store_true")
+    queue_sub.add_parser("list")
+    qp = queue_sub.add_parser("plan"); qp.add_argument("--per-week", type=int, default=3)
+
+    rr = subparsers.add_parser("record-result", help="Record real views for the learning loop (no CSV needed)")
+    rr.add_argument("title", type=str); rr.add_argument("--views", type=int, required=True)
+    rr.add_argument("--run-id", type=int, default=None)
+    rr.add_argument("--ctr", type=float, default=None)
+    rr.add_argument("--avd", type=int, default=None)
+    rr.add_argument("--retention-30s", type=float, default=None)
+    rr.add_argument("--video-id", type=str, default=None)
+
+    refresh_parser = subparsers.add_parser("refresh", help="Force-refresh competitor data (bypasses cache)")
+    refresh_parser.add_argument("--niche", required=True, type=str)
+    refresh_parser.add_argument("--limit", type=int, default=10)
+
+    mcp_parser = subparsers.add_parser("mcp-call", help="MCP bridge: run a tool, print one JSON object")
+    mcp_parser.add_argument("tool", type=str)
+    mcp_parser.add_argument("payload", type=str, nargs="?", default="{}")
     return parser
 
 
@@ -225,6 +296,9 @@ def main(argv=None) -> int:
                 mode=chosen_mode,
                 workspace_id=args.workspace,
                 user_id=args.user,
+                niche=args.niche,
+                fmt=args.format,
+                style=style_lock(args.reference, args.style, args.character),
             )
             _safe_print(result["transcript"])
             _safe_print("\n" + "=" * 60)
@@ -325,6 +399,46 @@ def main(argv=None) -> int:
             res = run_eval(metric=args.metric, run_missing=args.run_missing, offline_only=args.offline)
             _safe_print(json.dumps(res, indent=2))
             return 0
+
+        if args.command in (None, "menu"):
+            _safe_print(MENU.format(niches=", ".join(n["id"] for n in list_niches())))
+            return 0
+        if args.command == "doctor":
+            _safe_print(json.dumps(run_doctor(), indent=2)); return 0
+        if args.command == "pack":
+            script_text = Path(args.script_file).read_text(encoding="utf-8") if args.script_file else None
+            pack = build_production_pack(args.topic, script_text=script_text, fmt=args.format,
+                                         niche=args.niche,
+                                         style=style_lock(args.reference, args.style, args.character))
+            if args.out:
+                Path(args.out).write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
+                _safe_print(json.dumps({"status": "PACK_WRITTEN", "path": args.out,
+                                        "scenes": len(pack["scenes"]),
+                                        "hook_score": pack["hook_score"]["score"]}, indent=2))
+            else:
+                _safe_print(json.dumps(pack, indent=2, ensure_ascii=False))
+            return 0
+        if args.command == "series":
+            _safe_print(json.dumps(plan_series(args.topic, args.parts), indent=2)); return 0
+        if args.command == "queue":
+            if args.queue_command == "add":
+                _safe_print(json.dumps(queue_add(args.topic, args.niche, args.format, args.allow_duplicate), indent=2))
+            elif args.queue_command == "plan":
+                _safe_print(json.dumps(queue_plan_week(args.per_week), indent=2))
+            else:
+                _safe_print(json.dumps(queue_list(), indent=2))
+            return 0
+        if args.command == "record-result":
+            _safe_print(json.dumps(record_result(args.title, args.views, run_id=args.run_id,
+                ctr_percent=args.ctr, avd_seconds=args.avd,
+                retention_30s_percent=args.retention_30s, video_id=args.video_id), indent=2)); return 0
+        if args.command == "refresh":
+            res = YouTubeCompetitorRecon().collect_competitor_videos(
+                args.niche, max_results=args.limit, force_refresh=True)
+            _safe_print(json.dumps({k: res.get(k) for k in
+                ("status", "reason", "niche_keyword", "sample_size", "cached")}, indent=2)); return 0
+        if args.command == "mcp-call":
+            _safe_print(mcp_call_json(args.tool, args.payload)); return 0
 
         parser.print_help()
         return 0

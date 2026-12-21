@@ -1,0 +1,13 @@
+# A10 single user config: change channel, niche, style and defaults here.
+# Engine internals stay in config/settings.yaml; scoring stays in config/rubric.yaml.
+channel:
+  name: "Echoes Unsealed"
+niche: history          # history | stickman | finance | tech | general (config/niches.yaml)
+format: long            # long | shorts
+style:
+  reference_image: ""   # path to a reference image, e.g. your stickman character sheet
+  description: ""       # e.g. "bold black stickman, cracked round head, one red eye, bright flat colours"
+  character_sheet: ""   # fixed character description repeated in every scene prompt
+competitors: []         # channel names/keywords for recon; empty = config/channels.yaml seeds
+weekly:
+  videos_per_week: 3

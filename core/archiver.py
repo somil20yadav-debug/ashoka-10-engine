@@ -69,6 +69,7 @@ class A10Archiver:
         policy_scan: Optional[Dict[str, Any]] = None,
         evidence_bundle: Optional[Dict[str, Any]] = None,
         cadence: Optional[Dict[str, Any]] = None,
+        production_pack: Optional[Dict[str, Any]] = None,
     ) -> Path:
         """
         Creates a dedicated subfolder on local disk with summary-first dossiers:
@@ -140,6 +141,7 @@ class A10Archiver:
                     "policy_scan": policy_scan,
                     "cadence": cadence,
                     "evidence_bundle": evidence_bundle,
+                    "production_pack": production_pack,
                 },
                 f,
                 indent=2,
@@ -186,6 +188,11 @@ class A10Archiver:
                 f.write("=" * 50 + "\n\n")
                 for key, val in asset_spec.items():
                     f.write(f"[{key.upper()}]\n{val}\n\n")
+
+        # 5. One-pack handoff file a downstream tool can pick up directly
+        if production_pack:
+            with open(session_dir / "PRODUCTION_PACK.json", "w", encoding="utf-8") as f:
+                json.dump(production_pack, f, indent=2, ensure_ascii=False)
 
         return session_dir
 

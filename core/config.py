@@ -65,7 +65,17 @@ def load_youtube_policy() -> Dict[str, Any]:
         return json.load(f)
 
 
+@lru_cache(maxsize=1)
+def load_user_config() -> Dict[str, Any]:
+    """Single user-facing config (config/a10.yaml): channel, niche, style, defaults."""
+    path = CONFIG_DIR / "a10.yaml"
+    if not path.exists():
+        return {}
+    return _read_yaml(path)
+
+
 def clear_config_cache() -> None:
+    load_user_config.cache_clear()
     load_rubric.cache_clear()
     load_settings.cache_clear()
     load_channels.cache_clear()

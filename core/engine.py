@@ -32,6 +32,8 @@ from core.evidence import (
 )
 from core.gateway import DirectModelGateway
 from core.linters.cadence import RetentionCadenceAnalyzer
+from core.niches import get_niche_profile, ministry_mandate
+from core.production import build_production_pack, style_lock
 from core.linters.yellow_dollar import YellowDollarScanner
 from core.youtube_recon import YouTubeCompetitorRecon
 
@@ -264,22 +266,25 @@ class Ashoka10Engine:
         self.yv_uncited_weight = float(council_cfg.get("young_viewer_uncited_weight", 0.5))
         self.yv_cited_weight = float(council_cfg.get("young_viewer_cited_weight", 1.0))
 
-        channel_name = self.channels.get("own_channel", {}).get("name", "Echoes Unsealed")
-        bounds = self.rubric.get("score_bounds", {"min": 0, "max": 100})
-
+        self.channel_name = self.channels.get("own_channel", {}).get("name", "Echoes Unsealed")
+        self.bounds = self.rubric.get("score_bounds", {"min": 0, "max": 100})
         self.roster_meta = [
             (m["id"], m["name"], m["mandate"])
             for m in council_cfg["ministries"]
         ]
-        self.agents = {
+        self.agents = self._build_agents(get_niche_profile(None))
+
+    def _build_agents(self, profile):
+        council_cfg = self.settings["council"]
+        return {
             m["id"]: MinistryAgent(
                 m["id"],
                 m["name"],
-                m["mandate"],
+                ministry_mandate(m, profile),
                 self.gateway,
                 visible_evidence=m.get("visible_evidence", ["topic"]),
-                channel_name=channel_name,
-                score_bounds=bounds,
+                channel_name=self.channel_name,
+                score_bounds=self.bounds,
             )
             for m in council_cfg["ministries"]
         }
@@ -293,6 +298,9 @@ class Ashoka10Engine:
         mode: str = "full",
         workspace_id: Optional[str] = None,
         user_id: Optional[str] = None,
+        niche: Optional[str] = None,
+        fmt: str = "long",
+        style: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Executes a debate in 'full', '5_ministry', or 'single_prompt' baseline mode."""
         eff_user = user_id or caller_id or get_default_user_id()
@@ -304,6 +312,8 @@ class Ashoka10Engine:
         if normalized_mode not in {"full", "5_ministry", "single_prompt"}:
             raise ValueError(f"Unsupported mode '{mode}'. Expected 'full', '5_ministry', or 'single_prompt'.")
 
+        profile = get_niche_profile(niche)
+        self.agents = self._build_agents(profile)
         use_offline = self.offline_only if offline is None else offline
         prev_offline = self.gateway.offline_only
         self.gateway.offline_only = use_offline
@@ -528,33 +538,20 @@ class Ashoka10Engine:
                 "next_action": "Review Production Dossier and seek Creator Confirmation.",
             }
 
+            production_pack = build_production_pack(
+                proposal, script_text=script_text, fmt=fmt,
+                niche=profile["id"], style=style or style_lock(),
+            )
+            pack_titles = [t["title"] for t in production_pack["packaging"]["titles"]]
             asset_spec = {
-                "Title Option A (Curiosity Gap)": f"The Untold Turning Point of {proposal}",
-                "Title Option B (High Stakes Drama)": f"What Nobody Noticed About {proposal}",
-                "Thumbnail Concept Prompt": (
-                    f"High-contrast historical documentary composition, dramatic silhouette, "
-                    f"single clear focal cue centered on {proposal}"
-                ),
-                "First 60s Hook Script": (
-                    f"[SFX: Subtle Archive Stamp @ 0:00]\n"
-                    f"Most summaries treat {proposal} as an inevitable outcome.\n"
-                    f"[CUE: Document Highlight @ 0:06]\n"
-                    f"The primary record points to a very different decision made behind closed doors."
-                ),
-                "YouTube Short #1 (Fast Sub Funnel < 45s)": (
-                    f"[VISUAL: Stark contrast opening @ 0:00]\n"
-                    f"TEXT ON SCREEN: The overlooked detail in {proposal}.\n"
-                    f"VOICE: Most videos repeat the same myth about {proposal}. Here is what the timeline actually shows."
-                ),
-                "YouTube Short #2 (Cliffhanger Loop < 45s)": (
-                    f"[VISUAL: Document close-up @ 0:00]\n"
-                    f"TEXT ON SCREEN: The moment {proposal} shifted.\n"
-                    f"VOICE: One overlooked choice changed everything that followed."
-                ),
-                "Community Tab Poll (T-48h)": (
-                    f"Before the next episode drops on {proposal}, which factor mattered most?\n"
-                    f"A) Leadership decisions\nB) Economic pressure\nC) Unseen external forces"
-                ),
+                "Title Option A (Curiosity Gap)": pack_titles[0],
+                "Title Option B (High Stakes Drama)": pack_titles[1],
+                "Title Option C": pack_titles[2],
+                "Thumbnail Concept Prompt": production_pack["packaging"]["thumbnails"][0]["prompt"],
+                "First 60s Hook Script": production_pack["scenes"][0]["caption"] if production_pack["scenes"] else proposal,
+                "Hook Score (heuristic)": str(production_pack["hook_score"]),
+                "Scene Format": f"v{production_pack['scene_format_version']} | {len(production_pack['scenes'])} scenes | {production_pack['motion_policy']}",
+                "Series Plan": "; ".join(p["title"] for p in production_pack["series"]["parts"]),
             }
 
             token_usage = self.gateway.get_run_usage()
@@ -570,6 +567,7 @@ class Ashoka10Engine:
                 policy_scan=policy,
                 evidence_bundle=evidence_bundle,
                 cadence=cadence,
+                production_pack=production_pack,
             )
 
             model_used = ", ".join(token_usage["models_used"]) or "deterministic_fallback"
@@ -690,13 +688,18 @@ class Ashoka10Engine:
                 "policy_scan": policy,
                 "cadence": cadence,
                 "confirmation_gate": self.confirmation_gate_prompt,
+                "niche": profile["id"],
+                "format": production_pack["format"],
+                "production_pack": production_pack,
             }
         finally:
             self.gateway.offline_only = prev_offline
 
-    def check_area(self, area: str, content: str, offline: Optional[bool] = None) -> Dict[str, Any]:
+    def check_area(self, area: str, content: str, offline: Optional[bool] = None, niche: Optional[str] = None) -> Dict[str, Any]:
         """Runs real specialist checks with scoped evidence visibility."""
         area_up = area.strip().upper()
+        profile = get_niche_profile(niche)
+        self.agents = self._build_agents(profile)
         use_offline = self.offline_only if offline is None else offline
         prev_offline = self.gateway.offline_only
         self.gateway.offline_only = use_offline

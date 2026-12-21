@@ -1,6 +1,6 @@
 {
   "name": "ashoka-10-engine",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Adversarial Multi-Agent Governance Protocol for Algorithmic YouTube Growth",
   "main": "dist/index.js",
   "bin": {

@@ -1,0 +1,50 @@
+# Niche profiles: ministry ROLES stay generic (hook, evidence, audience, money, risk);
+# only the questions/evidence lens changes per niche. History is the original profile
+# and is kept exactly as the council was built for ECHOES UNSEALED.
+default_niche: history
+profiles:
+  history:
+    label: "History / Documentary"
+    audience: "documentary viewers who stay for the full story"
+    evidence_standard: "primary sources, dates, named records; flag myths and unsourced claims"
+    hook_style: "curiosity gap about a real event or buried decision"
+    risks: ["historical inaccuracy", "sensitive-event demonetization", "slow pacing"]
+    ministry_focus:
+      "01": "Accuracy, sources, historical credibility"
+      "09": "Channel identity, returning documentary viewers"
+  stickman:
+    label: "Stickman / Animated Entertainment"
+    audience: "mobile scrollers deciding in the first 2 seconds"
+    evidence_standard: "what is funny/relatable in one frame; no factual claims needed unless news-based"
+    hook_style: "instant visual gag or relatable life situation in frame one"
+    risks: ["joke lands late", "character looks different every scene", "text too small on phone"]
+    ministry_focus:
+      "01": "Relatability and joke clarity, not research depth"
+      "02": "Punchline timing, Hinglish voice delivery"
+      "06": "Character consistency across generated images, code-only motion"
+      "09": "Mascot identity and series recall"
+  finance:
+    label: "Finance / Money"
+    audience: "viewers who want a clear number and what to do next"
+    evidence_standard: "dated figures with source and year; never promise returns"
+    hook_style: "a concrete rupee/dollar number or a costly mistake"
+    risks: ["financial-advice claims", "stale figures", "yellow-dollar on get-rich language"]
+    ministry_focus:
+      "01": "Figure accuracy, source and date of every number"
+      "08": "Advertiser safety and advice-claim risk"
+  tech:
+    label: "Tech / AI"
+    audience: "builders who skip hype and look for a working demo"
+    evidence_standard: "shown working on screen, version and date stated"
+    hook_style: "the finished result first, then how it was built"
+    risks: ["hype without demo", "tool version changes", "saturated tutorial angle"]
+    ministry_focus:
+      "01": "Does it actually work as claimed, on which version"
+      "06": "Demo reproducibility and setup friction"
+  general:
+    label: "General Creator"
+    audience: "a first-time viewer with no context"
+    evidence_standard: "claims a viewer can verify or clearly labelled opinion"
+    hook_style: "one clear promise in the first line"
+    risks: ["unclear promise", "weak packaging", "no reason to watch the next video"]
+    ministry_focus: {}

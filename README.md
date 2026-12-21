@@ -135,3 +135,19 @@ echoes-unsealed-council/
 ├── SCORECARD.md
 └── ARCHITECTURE_NOTES.md
 ```
+
+---
+
+## Monster Batch (v1.1.0) — Menu, Niches, Production Pack
+
+Run `a10 menu` (or just `a10`) to see everything A10 can do. New in v1.1.0:
+
+* **Niche profiles (`config/niches.yaml`):** ministry roles stay generic (hook, evidence, audience, money, risk); the niche changes their questions. Profiles: `history` (original, unchanged), `stickman`, `finance`, `tech`, `general`. Use `a10 debate "<topic>" --niche stickman --format shorts`.
+* **Production pack (`a10 pack "<topic>"`):** versioned scene format (camera movement, caption, seconds), **style lock** from a reference image / character sheet repeated in every scene prompt, **two-image motion** (before/after stills — no video clips, motion from camera + image change), Shorts/long hook scoring (heuristic, labelled), 3–5 part series planner, and a 3-title / 3-thumbnail pack with mobile-readability checks. Every debate also writes `PRODUCTION_PACK.json`, and `PRODUCTION_HANDOFF.json` is now schema `2.0` carrying the pack for downstream tools such as Matchsticks.
+* **Weekly queue (`a10 queue add|list|plan`):** duplicate topics (already queued, debated, or published) are blocked with a reason.
+* **Easy result loop (`a10 record-result "<title>" --views N`):** record real views without a CSV; at 30 paired outcomes `a10 recalibrate` can propose a rubric update (still YES-gated, never auto-applied).
+* **Data refresh (`a10 refresh --niche "..."`):** force-refresh competitor data, bypassing the TTL cache that normally saves API quota.
+* **Doctor + one config (`a10 doctor`, `config/a10.yaml`):** plain-language health check for the paid-API, paid-IDE (MCP) and offline paths, plus a recorded cost report. Channel/niche/style defaults live in `config/a10.yaml`.
+* **MCP runs the real engine:** `src/index.ts` shells out to `a10 mcp-call <tool> <json>` (`a10_debate`, `a10_check`, `a10_pack`, `a10_post_mortem`) and returns the engine's JSON — no more acknowledgement-only replies. Set `A10_PYTHON` / `A10_REPO` if needed.
+* **Demo pack:** `examples/demo_production_pack.json` is a real generated pack you can inspect without running anything.
+* **Tests:** 50 offline tests (`python -m pytest tests -q`), including `tests/test_monster_pack.py`. CI workflow is in `.github/workflows/ci.yml`.
