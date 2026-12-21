@@ -68,7 +68,7 @@ def discover_topic_gaps(
     recon_client = recon or YouTubeCompetitorRecon()
     all_videos_by_id: Dict[str, Dict[str, Any]] = {}
 
-    if not offline_only and recon_client.api_key:
+    if not offline_only and getattr(recon_client, 'has_credentials', recon_client.api_key):
         for q in queries[: 1 + len(modifiers)]:
             res = recon_client.collect_competitor_videos(q, offline_only=False, save_to_db=True)
             for v in res.get("videos", []):

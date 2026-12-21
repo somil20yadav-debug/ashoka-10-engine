@@ -20,6 +20,9 @@ def isolated_paths(tmp_path, monkeypatch):
     monkeypatch.setenv("A10_DB_PATH", str(db_path))
     monkeypatch.setenv("A10_ARCHIVE_DIR", str(archive_dir))
     monkeypatch.setenv("A10_CACHE_DIR", str(cache_dir))
+    # Tests are offline by contract: never reach the live YouTube helper
+    # bridge that may exist on the developer's machine.
+    monkeypatch.setenv("A10_YOUTUBE_HELPER_CMD", "off")
     clear_config_cache()
     yield {
         "db_path": db_path,

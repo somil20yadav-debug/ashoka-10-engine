@@ -44,9 +44,13 @@ def run_doctor() -> Dict[str, Any]:
     check("paid_api_path", any(llm_keys.values()),
           f"LLM keys set: {[k for k, v in llm_keys.items() if v] or 'none'}",
           "Optional: put one LLM key in .env, or use offline mode")
-    check("youtube_key", _is_set("YOUTUBE_API_KEY"),
-          "YouTube Data API key " + ("set" if _is_set("YOUTUBE_API_KEY") else "not set"),
-          "Optional: add YOUTUBE_API_KEY to .env for live competitor data; cached/offline works without it")
+    from core.youtube_recon import youtube_helper_cmd
+    yt_helper = youtube_helper_cmd() is not None
+    check("youtube_key", _is_set("YOUTUBE_API_KEY") or yt_helper,
+          "YouTube Data API via " + (".env key" if _is_set("YOUTUBE_API_KEY")
+                                     else "secure helper bridge" if yt_helper else "nothing"),
+          "Optional: add YOUTUBE_API_KEY to .env, or set A10_YOUTUBE_HELPER_CMD to a "
+          "helper that holds the key; cached/offline works without either")
     check("offline_path", True, "deterministic fallback always available: `a10 demo` / `--offline`")
     check("mcp_bridge", (PROJECT_ROOT / "src" / "index.ts").exists() and shutil.which("node") is not None,
           "MCP server (src/index.ts) calls the Python engine via `a10 mcp-call`",

@@ -99,7 +99,7 @@ pytest -q
 
 * **Rule-of-Thumb Heuristics:** Narration pacing (`145 WPM` default, `135–155` target, `7.5s` cut limit, `15s` scene limit in `core/linters/cadence.py`) and the Yellow Dollar scanner (`core/linters/yellow_dollar.py`) are rules of thumb, not YouTube policy or retention guarantees.
 * **Observed `a10 eval` Baseline:** With `n=0` paired Studio outcomes in the default local DB, `a10 eval` honestly reports `INSUFFICIENT_DATA` (`min_required_sample_size: 30`) rather than fabricating a recommendation.
-* **MCP Server (`src/index.ts`):** Exposes `a10_debate`, `a10_check`, and `a10_post_mortem` tool schemas over stdio (currently returns acknowledgement text rather than invoking the Python engine directly).
+* **MCP Server (`src/index.ts`):** Exposes `a10_debate`, `a10_check`, `a10_pack`, and `a10_post_mortem` over stdio and invokes the Python engine via `a10 mcp-call`. The TypeScript side is not compile-tested in CI.
 * **Multi-User Columns:** Core tables include additive `workspace_id` (`default`) and `user_id` (`owner`) columns; full authentication is not yet implemented.
 
 ---
@@ -154,4 +154,42 @@ Run `a10 menu` (or just `a10`) to see everything A10 can do. New in v1.1.0:
 * **Doctor + one config (`a10 doctor`, `config/a10.yaml`):** plain-language health check for the paid-API, paid-IDE (MCP) and offline paths, plus a recorded cost report. Channel/niche/style defaults live in `config/a10.yaml`.
 * **MCP runs the real engine:** `src/index.ts` shells out to `a10 mcp-call <tool> <json>` (`a10_debate`, `a10_check`, `a10_pack`, `a10_post_mortem`) and returns the engine's JSON — no more acknowledgement-only replies. Set `A10_PYTHON` / `A10_REPO` if needed.
 * **Demo pack:** `examples/demo_production_pack.json` is a real generated pack you can inspect without running anything.
-* **Tests:** 50 offline tests (`python -m pytest tests -q`), including `tests/test_monster_pack.py`. CI workflow is in `.github/workflows/ci.yml`.
+* **Tests:** 56 offline tests (`python -m pytest tests -q`), including `tests/test_monster_pack.py`. CI workflow is in `.github/workflows/ci.yml`.
+
+---
+
+## Production Fixes (v1.2.0) — Pack, Prompts, Titles, YouTube Bridge
+
+Learned from the first full production video, where the A10 pack needed a
+hand-written adapter before Matchsticks would import it:
+
+* **The pack imports directly into Matchsticks.** `a10 pack` now emits a
+  valid `matchsticks-pack` v1 at the top level (`format`, `version`,
+  `title`, `tags`, `thumbnail_ideas`, `thumbnail_spec`, `style`, and scenes
+  with `text` / `duration` / `camera` / `mood`), while the A10 schema 2.0
+  fields (`schema_version`, `video_format`, `caption`, `seconds`,
+  `packaging`, `series`) ride along for backward compatibility. Matchsticks
+  also still accepts legacy schema-2.0 packs. No adapter step.
+* **Image prompts are visual, not caption copies.** Each scene prompt is
+  built as setting + character action + emotion + camera shot + style lock.
+  The narration line itself is deliberately not pasted into the prompt.
+* **POV-story titles and honest hook scoring.** A topic like
+  `POV: Your Boss Mocks Your Old Car — You Own the Building` produces
+  POV-pattern title candidates (the creator's title stays first), and the
+  hook scorer credits second person, concrete stakes and a promised
+  reversal, penalises meta intros, and caps at 95 — it is a labelled
+  heuristic, not a CTR prediction.
+* **YouTube data without a raw key in `.env`.** Besides `YOUTUBE_API_KEY`,
+  A10 can fetch through an external helper command that holds the key in
+  secure storage: set `A10_YOUTUBE_HELPER_CMD` to a command that takes
+  `<endpoint> --param KEY=VALUE` and prints YouTube API JSON. The key never
+  enters A10, the repo, or logs. Set it to `off` to disable the bridge
+  (offline tests do this). With neither key nor helper, A10 still reports
+  `INSUFFICIENT_DATA` honestly and never fabricates metrics.
+* **Thumbnail rule:** every pack carries a `thumbnail_spec` — the thumbnail
+  is generated separately (`exports/thumbnail.jpg`, 1280x720), never cut
+  from a video frame.
+* **Tests:** 56 offline tests, including `tests/test_production_pack_v12.py`
+  (pack contract, visual prompts, POV titles, bridge with a fake helper).
+  The bridge was also live-verified against the real YouTube API on
+  2026-12-21 (`LIVE_YOUTUBE_API_VERIFIED`, real views/outlier ratios).

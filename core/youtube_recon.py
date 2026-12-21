@@ -5,8 +5,13 @@ Collects competitor videos, durations, channel median views, outlier ratios, and
 into SQLite (`competitor_videos`). Never fabricates metrics when unavailable.
 """
 
+import json
 import os
+import pathlib
 import random
+import shlex
+import subprocess
+import sys
 import re
 import statistics
 import time
@@ -21,6 +26,29 @@ from core.config import PROJECT_ROOT, get_default_user_id, get_default_workspace
 from core.db import get_connection, init_db
 
 load_dotenv(PROJECT_ROOT / ".env")
+
+# Optional secure-helper bridge: when no YOUTUBE_API_KEY is in .env, A10 can
+# fetch through an external helper command that holds the key elsewhere
+# (for example Muse secure storage). The helper contract is:
+#   <cmd> <endpoint> --param KEY=VALUE ...   ->  YouTube API JSON on stdout
+# Configure with A10_YOUTUBE_HELPER_CMD; the default below is used only when
+# that file actually exists, so a standalone clone behaves exactly as before.
+DEFAULT_YOUTUBE_HELPER = (
+    pathlib.Path.home() / "workspace" / "custom-connectors"
+    / "custom.youtube-data-api" / "bin" / "youtube.py"
+)
+
+
+def youtube_helper_cmd():
+    """Helper command as an argv list, or None when no bridge is available."""
+    configured = (os.getenv("A10_YOUTUBE_HELPER_CMD") or "").strip()
+    if configured.lower() in ("none", "off", "disabled"):
+        return None  # explicit opt-out, e.g. offline tests
+    if configured:
+        return shlex.split(configured)
+    if DEFAULT_YOUTUBE_HELPER.exists():
+        return [sys.executable, str(DEFAULT_YOUTUBE_HELPER)]
+    return None
 
 
 def parse_iso8601_duration(duration_iso: str) -> Optional[int]:
@@ -67,7 +95,46 @@ class YouTubeCompetitorRecon:
         self.max_comments_per_video = int(ev_cfg.get("max_comments_per_video", 50))
         self._sleep = sleep_fn or time.sleep
 
+    @property
+    def has_credentials(self) -> bool:
+        """True when live data is reachable: env key OR secure helper bridge."""
+        return bool(self.api_key) or youtube_helper_cmd() is not None
+
+    @property
+    def credential_source(self) -> str:
+        if self.api_key:
+            return "env:YOUTUBE_API_KEY"
+        if youtube_helper_cmd() is not None:
+            return "helper:A10_YOUTUBE_HELPER_CMD"
+        return "none"
+
+    def _get_json_via_helper(self, url: str, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Fetch through the external helper; the key never enters A10."""
+        cmd = youtube_helper_cmd()
+        if cmd is None:
+            raise RuntimeError("missing_youtube_api_key")
+        endpoint = url.rstrip("/").rsplit("/", 1)[-1]
+        argv = list(cmd) + [endpoint]
+        for key, value in params.items():
+            if key == "key":
+                continue  # the helper adds its own credential securely
+            argv += ["--param", f"{key}={value}"]
+        try:
+            proc = subprocess.run(argv, capture_output=True, text=True,
+                                  timeout=max(150.0, self.timeout_seconds))  # helper may wait on an approval tap
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("helper_timeout: YouTube helper did not answer in time")
+        if proc.returncode != 0:
+            detail = (proc.stdout or proc.stderr or "").strip()[:200]
+            raise RuntimeError(f"helper_error: exit {proc.returncode}: {detail}")
+        try:
+            return json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            raise RuntimeError("helper_error: helper did not return JSON")
+
     def _get_json_with_retry(self, url: str, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not self.api_key:
+            return self._get_json_via_helper(url, params)
         last_err: Optional[Exception] = None
         for attempt in range(self.max_retries + 1):
             try:
@@ -103,7 +170,7 @@ class YouTubeCompetitorRecon:
         Fetches recent uploads for a channel via YouTube Data API and returns median view count.
         Returns None if offline, missing key, or fewer than min_channel_videos_for_median are found.
         """
-        if offline_only or not self.api_key or not channel_id:
+        if offline_only or not self.has_credentials or not channel_id:
             return None
 
         cache_key = self.cache.make_key({"op": "channel_median", "channel_id": channel_id})
@@ -176,7 +243,7 @@ class YouTubeCompetitorRecon:
         Falls back to existing DB rows for the same niche_keyword if offline; never fabricates data.
         """
         limit = max_results or self.default_max_results
-        if offline_only or not self.api_key:
+        if offline_only or not self.has_credentials:
             db_rows = self.get_cached_db_videos(niche_keyword, limit=limit)
             if db_rows:
                 return {
@@ -353,9 +420,10 @@ class YouTubeCompetitorRecon:
         video_id: str,
         max_comments: Optional[int] = None,
         offline_only: bool = False,
+        force_refresh: bool = False,
     ) -> Dict[str, Any]:
         """Fetches top-level comments for a video to mine repeated audience questions."""
-        if offline_only or not self.api_key or not video_id:
+        if offline_only or not self.has_credentials or not video_id:
             return {
                 "status": "INSUFFICIENT_DATA",
                 "reason": "offline_or_missing_key",
