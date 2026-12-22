@@ -60,7 +60,7 @@ a10 demo
 | `a10 demo [--proposal "..."]` | Offline end-to-end demo requiring no API keys. |
 | `a10 debate "<Proposal>" [--mode full\|5_ministry\|single_prompt] [--offline] [--script-file path]` | Runs evaluation (`--single-prompt` & `--five-ministry` shortcuts supported), exports dossiers, and logs to SQLite. |
 | `a10 check <AREA> "<Content>" [--script-file path] [--offline]` | Targeted audit (`TOPIC`, `SCRIPT`, `TITLE`, `THUMBNAIL`, `PRODUCTION`, `MONETIZATION`, `FULL`) with linters & scoped evidence. |
-| `a10 discover --niche "<Niche>" [--offline] [--limit 10]` | Finds high-outlier, low-saturation topic gaps backed by `competitor_videos`. |
+| `a10 discover --niche "<Niche>" [--offline] [--limit 10] [--include-modifiers]` | Finds high-outlier, low-saturation topic gaps backed by `competitor_videos`; searches the clean niche, filters Shorts and off-topic titles. |
 | `a10 confirm <dossier_dir> --yes` | Enforces the Sovereign Gate (`YES` required) and writes `PRODUCTION_HANDOFF.json`. |
 | `a10 import-csv <csv_path> [--run-id N]` | Imports YouTube Studio CSV exports into `my_videos` linked to `a10_runs`. |
 | `a10 post-mortem [--video-id ID]` | Compares predicted A10 score against real Studio outcomes. |
@@ -70,7 +70,7 @@ a10 demo
 
 ---
 
-## Test Suite (`pytest`) — 42 Passing Tests
+## Test Suite (`pytest`) — 73 Passing Tests
 
 Run the full verification suite:
 
@@ -193,3 +193,56 @@ hand-written adapter before Matchsticks would import it:
   (pack contract, visual prompts, POV titles, bridge with a fake helper).
   The bridge was also live-verified against the real YouTube API on
   2026-12-21 (`LIVE_YOUTUBE_API_VERIFIED`, real views/outlier ratios).
+
+---
+
+## Production Fixes (v1.3.0) — Discover, Scene Grouping, Hook, Packaging
+
+Learned from real production runs, where discover came back empty, a pack
+had ~199 sentence-scenes, a strong POV hook scored in the 40s, and tags /
+thumbnail prompts were generic filler:
+
+* **Discover searches the clean niche.** Angle modifiers
+  (`untold` / `mystery` / `collapse` / `declassified`) are no longer glued
+  onto the search query — that polluted results with irrelevant Shorts.
+  They are returned separately as `angle_suggestions` and only join the
+  query with `a10 discover --include-modifiers` (or
+  `discover.use_angle_modifiers_in_queries: true`). Collected videos are
+  filtered before gap maths: Shorts / sub-minute durations
+  (`discover.min_duration_seconds`, default 61) and titles that fail a
+  relevance check against the niche topic are dropped, with the drop
+  counts reported as `filtered_out` next to `raw_sample_size`. Legacy rows
+  collected under modifier-polluted keywords cluster under the clean topic.
+* **Sentences group into main scenes.** A script sentence is not a scene:
+  consecutive sentences are grouped into word-balanced main scenes
+  (~40 words each for long form), so a 199-sentence script packs into
+  roughly 47 scenes instead of 199. Override with `a10 pack --scenes N`
+  or `target_scenes=` in `build_production_pack` / `build_scenes`. Every
+  sentence survives exactly once, in order (`sentences` / `sentence_count`
+  per scene; `scene_count` / `sentence_count` on the pack), scene duration
+  is the honest narration time with no artificial cap, and the pack still
+  imports directly into Matchsticks with no adapter — verified by a
+  cross-repo test that runs Matchsticks' own `import_pack` (read-only;
+  skipped if the Matchsticks repo is not beside A10, or set
+  `MATCHSTICKS_PATH`).
+* **Hook scoring sees the POV pattern.** The heuristic now credits the POV
+  pattern, second person, concrete stakes, conflict/humiliation, a
+  curiosity gap ("nobody knew", "already yours", setup—reversal structure),
+  and specific numbers/names, and penalises vague or meta openings. Strong
+  POV hooks score in the 80s, weak openings under 30, and the cap stays at
+  95 — it is still a labelled rule of thumb, not a CTR prediction.
+* **Topic-specific tags and thumbnail prompts.** Tags come from the topic's
+  own setup/reversal clauses, stake nouns and key phrases (plus one
+  qualified format tag); bare `documentary` / `mystery` filler is never
+  emitted. The thumbnail prompt names the character, emotion, setting and
+  contrast, and the exact big 2–3 overlay words taken from the reversal
+  (e.g. `YOU OWN IT`), exposed as `thumbnail_spec.overlay_text` — no
+  template with the topic pasted in.
+* **Tests:** 73 offline tests, including `tests/test_discover_v13.py`
+  (clean queries, Shorts/relevance filtering on mock data),
+  `tests/test_scene_grouping_v13.py` (199 sentences → ~47 scenes,
+  configurable target, Matchsticks cross-repo import) and
+  `tests/test_hook_packaging_v13.py` (strong hook high, weak hook low,
+  specific tags/thumbnail). Discover filtering and hook calibration are
+  verified on mock/unit data only; no live YouTube call was made for this
+  release.

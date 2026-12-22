@@ -48,10 +48,12 @@ def test_pov_titles_and_honest_hook_scores():
     assert titles[0] == BOSS  # creator's POV title stays first
     assert any(t.startswith("Nobody Knew") for t in titles)
     assert not any("Untold Turning Point" in t for t in titles)
-    # The old score for this hook was 60 with one weak reason; the calibrated
-    # scorer sees second person + stake + setup, but never inflates to 100.
+    # v1.3.0 calibration: the opening sentence is a decent setup (second
+    # person + stake + conflict) but has no POV pattern or curiosity gap
+    # yet, so it scores mid-range — the strong POV title scores far higher
+    # (see test_hook_packaging_v13.py). Never inflated to 100.
     hook = pack["hook_score"]
-    assert 65 <= hook["score"] <= 85
+    assert 50 <= hook["score"] <= 75
     assert len(hook["reasons"]) >= 3
     weak = score_hook("This is a very long and slow introduction to the topic "
                       "we will discuss today in detail", "shorts")

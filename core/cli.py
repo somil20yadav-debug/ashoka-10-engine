@@ -168,6 +168,8 @@ def _build_parser() -> argparse.ArgumentParser:
     discover_parser.add_argument("--niche", required=True, type=str, help="Niche or keyword cluster to explore")
     discover_parser.add_argument("--offline", action="store_true", help="Use cached DB rows only (no API calls)")
     discover_parser.add_argument("--limit", type=int, default=10, help="Maximum topic gaps to return")
+    discover_parser.add_argument("--include-modifiers", action="store_true",
+                                 help="Opt in: also search '<niche> <angle modifier>' queries (default: clean niche only, modifiers returned as suggestions)")
 
     # Confirm / Handoff command
     confirm_parser = subparsers.add_parser(
@@ -238,6 +240,8 @@ def _build_parser() -> argparse.ArgumentParser:
     pack_parser.add_argument("--style", type=str, default="")
     pack_parser.add_argument("--character", type=str, default="")
     pack_parser.add_argument("--script-file", type=str, default=None)
+    pack_parser.add_argument("--scenes", type=int, default=None,
+                             help="Target main-scene count (default: from script length, ~47 for a 199-sentence long script)")
     pack_parser.add_argument("--out", type=str, default=None, help="Write pack JSON to this file")
 
     series_parser = subparsers.add_parser("series", help="Plan a 3-5 part series")
@@ -332,7 +336,8 @@ def main(argv=None) -> int:
             return 0
 
         if args.command == "discover":
-            res = discover_topic_gaps(niche=args.niche, offline_only=args.offline, max_gaps=args.limit)
+            res = discover_topic_gaps(niche=args.niche, offline_only=args.offline, max_gaps=args.limit,
+                                      include_angle_modifiers=True if args.include_modifiers else None)
             _safe_print(json.dumps(res, indent=2))
             return 0
 
@@ -408,7 +413,7 @@ def main(argv=None) -> int:
         if args.command == "pack":
             script_text = Path(args.script_file).read_text(encoding="utf-8") if args.script_file else None
             pack = build_production_pack(args.topic, script_text=script_text, fmt=args.format,
-                                         niche=args.niche,
+                                         niche=args.niche, target_scenes=args.scenes,
                                          style=style_lock(args.reference, args.style, args.character))
             if args.out:
                 Path(args.out).write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -29,9 +29,9 @@ def test_discover_finds_high_outlier_low_saturation_gaps_with_evidence(isolated_
                 published_at, duration, duration_seconds, channel_median_views,
                 outlier_ratio, url, collected_at
             ) VALUES
-            ('gap_v1', 'ancient shipwrecks mystery', 'The Antikythera Wreck Nobody Explains', 'c1', 'DeepHistory', 450000, '2025-01-10', 'PT12M', 720, 100000, 4.5, 'https://www.youtube.com/watch?v=gap_v1', '2026-12-01'),
-            ('gap_v2', 'ancient shipwrecks mystery', 'Roman Cargo Found Intact', 'c2', 'SeaArchive', 90000, '2025-02-01', 'PT9M', 540, 80000, 1.12, 'https://www.youtube.com/watch?v=gap_v2', '2026-12-01'),
-            ('sat_v1', 'ancient shipwrecks recent', 'Titanic Again', 'c3', 'BigDoc', 1200000, '2026-11-25', 'PT20M', 1200, 400000, 3.0, 'https://www.youtube.com/watch?v=sat_v1', '2026-12-01')
+            ('gap_v1', 'ancient shipwrecks mystery', 'The Antikythera Shipwreck Nobody Explains', 'c1', 'DeepHistory', 450000, '2025-01-10', 'PT12M', 720, 100000, 4.5, 'https://www.youtube.com/watch?v=gap_v1', '2026-12-01'),
+            ('gap_v2', 'ancient shipwrecks mystery', 'Ancient Roman Shipwreck Cargo Found Intact', 'c2', 'SeaArchive', 90000, '2025-02-01', 'PT9M', 540, 80000, 1.12, 'https://www.youtube.com/watch?v=gap_v2', '2026-12-01'),
+            ('sat_v1', 'ancient shipwrecks recent', 'Titanic Shipwreck Again', 'c3', 'BigDoc', 1200000, '2026-11-25', 'PT20M', 1200, 400000, 3.0, 'https://www.youtube.com/watch?v=sat_v1', '2026-12-01')
             """
         )
         conn.commit()
@@ -42,7 +42,8 @@ def test_discover_finds_high_outlier_low_saturation_gaps_with_evidence(isolated_
     assert out["status"] == "ok"
     assert len(out["topic_gaps"]) == 1
     gap = out["topic_gaps"][0]
-    assert gap["topic_cluster"] == "ancient shipwrecks mystery"
+    # v1.3.0: legacy modifier-polluted keywords cluster under the clean topic.
+    assert gap["topic_cluster"] == "ancient shipwrecks"
     assert gap["max_outlier_ratio"] == 4.5
     assert gap["evidence"][0]["url"] == "https://www.youtube.com/watch?v=gap_v1"
 

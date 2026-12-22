@@ -121,11 +121,21 @@ discover:
   max_recent_90d_ratio: 0.6
   max_median_views_for_low_saturation: 500000
   max_gaps: 10
+  # Angle modifiers are suggestions for the creator's angle, NOT search
+  # terms: gluing them onto the query polluted results with irrelevant
+  # Shorts. They only join the query if this is explicitly turned on.
+  use_angle_modifiers_in_queries: false
   angle_modifiers:
     - "untold"
     - "mystery"
     - "collapse"
     - "declassified"
+  # Drop Shorts / sub-minute videos and off-topic titles before gap maths.
+  min_duration_seconds: 61
+  # null = at least one significant niche token must appear in the title.
+  min_relevance_score: null
+  # Fetch wider per query so filtering cannot empty the sample.
+  fetch_per_query: 15
 
 learning:
   min_correlation_sample_size: 30
