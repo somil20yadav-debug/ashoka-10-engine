@@ -291,3 +291,50 @@ before writing and checked after:
   `tests/test_storytelling_v14.py` (catalog coverage, plant/payoff
   pairing, skip reasons, Shorts light mode, strong vs flat script audit,
   five-minute writer output, pack integration).
+
+---
+
+## Topic-Driven Writer + Interactive Menu (v1.5.0)
+
+The v1.4.0 writer carried one hardcoded arc (boss / cardboard box) and
+poured every topic into it: a 37-second tech Short about DJ came back as
+254 words of the boss story, with no DJ and no dialogue. v1.5.0 fixes
+that at the root:
+
+* **Interactive menu (`a10 wizard`).** One question at a time, in
+  English: write a script for my topic / find a topic (stickman,
+  history, finance, tech) / check a title, thumbnail or script; then
+  Long or Short; then how many **minutes** (long) or **seconds**
+  (Short) the script should be — the user decides, there is no fixed
+  length; then characters yes/no and their names; dialogue, narration
+  or both; and language (English / Hindi / Hinglish). `a10 menu` now
+  lists the wizard and the story writer too. When discover has no gap
+  to offer, the wizard says so and uses a labelled seed topic instead
+  of pretending it discovered one.
+* **The story comes from the topic.** The writer extracts the setup and
+  reversal clauses, the topic's own key terms and a concrete detail to
+  plant and pay off. A tech topic gets a tech story; the boss arc only
+  appears when the topic is about a boss. Named characters are the
+  people the script is about, and dialogue mode gives them spoken
+  lines (`DJ: "..."`), narration mode none, both mode both.
+* **The length is honoured.** Word count lands within ~15% of the asked
+  duration at 140 words per minute: a 37-second Short is ~86 words,
+  and a 13-minute long script actually reaches ~13 minutes (middle
+  beats grow with fresh angles, terms and stage markers; no exact line
+  repeats). If a fit ever misses, `writer_note` says so.
+* **Flags for direct use.** `a10 story "<topic>" --write` and
+  `a10 pack "<topic>" --write-script` accept `--seconds`,
+  `--characters "DJ, Aoi"`, `--mode narration|dialogue|both` and
+  `--language english|hindi|hinglish`. The Matchsticks pack contract
+  is unchanged.
+* **Honest limits.** Still a deterministic offline writer, not an LLM:
+  structure, topic elements, characters, mode and length are
+  guaranteed; voice and pain in a line still benefit from a human/LLM
+  pass. Hindi/Hinglish lines use offline templates (Devanagari / Roman
+  Hindi) with the topic's own nouns kept as given, labelled in
+  `writer_note`.
+* **Tests:** 92 offline tests, including
+  `tests/test_writer_menu_v15.py` (37-second fit with character and
+  dialogue, different topic = different story, 13-minute reach with no
+  repeated lines, dialogue/narration modes, Hindi/Hinglish, wizard
+  flow, pack contract).

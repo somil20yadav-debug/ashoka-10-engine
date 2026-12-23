@@ -16,7 +16,7 @@ so older A10 consumers keep working and no adapter step is needed.
 """
 
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from core.storytelling import (annotate_scenes, generate_script,
                                storytelling_for_pack)
@@ -614,6 +614,10 @@ def build_production_pack(
     target_scenes: Optional[int] = None,
     write_script: bool = False,
     minutes: float = 5.0,
+    seconds: Optional[float] = None,
+    characters: Optional[Sequence[str]] = None,
+    mode: str = "narration",
+    language: str = "english",
 ) -> Dict[str, Any]:
     """The one pack a downstream tool (Matchsticks) picks up directly.
 
@@ -626,8 +630,10 @@ def build_production_pack(
     video_format = "shorts" if str(fmt).lower().startswith("short") else "long"
     written = None
     if write_script and not script_text:
-        # A10 writes the narration itself, on the device map (v1.4.0).
-        written = generate_script(topic, minutes=minutes, fmt=fmt)
+        # A10 writes the script itself, from the topic, on the device map.
+        written = generate_script(topic, minutes=minutes, fmt=fmt,
+                                  seconds=seconds, characters=characters,
+                                  mode=mode, language=language)
         script_text = written["script_text"]
     scenes = build_scenes(topic, script_text, fmt, style,
                           target_scenes=target_scenes)
@@ -643,7 +649,9 @@ def build_production_pack(
     if written:
         storytelling["written_script"] = {
             k: written[k] for k in ("word_count", "estimated_minutes",
-                                    "scene_count", "writer_note")}
+                                    "estimated_seconds", "scene_count",
+                                    "characters", "mode", "language",
+                                    "writer_note")}
     annotate_scenes(scenes, storytelling["plan"])
     return {
         # Matchsticks pack contract (imported as-is by Matchsticks).

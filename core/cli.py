@@ -43,6 +43,7 @@ from core.mcp_bridge import mcp_call_json
 from core.niches import list_niches
 from core.production import build_production_pack, plan_series, style_lock
 from core.storytelling import audit_script, generate_script, plan_storytelling
+from core.wizard import run_wizard
 from core.queue import queue_add, queue_list, queue_plan_week, record_result
 from core.youtube_recon import YouTubeCompetitorRecon
 from core.doctor import run_doctor
@@ -108,21 +109,42 @@ def run_setup(env_path: Optional[Path] = None, env_example_path: Optional[Path] 
 
 MENU = """ASHOKA-10 (A10) — kya karwana hai? / What do you want to do?
 
-  1. Topic chalega ya nahi?     a10 debate "<topic>" [--niche history|stickman|finance|tech] [--format long|shorts]
-  2. Sirf ek cheez check karo    a10 check TITLE|THUMBNAIL|SCRIPT|TOPIC|MONETIZATION "<content>"
-  3. Naye topic dhoondho         a10 discover --niche "<niche>"
-  4. Production pack banao       a10 pack "<topic>" [--format shorts] [--reference img.png] [--style "..."]
-  5. Series plan banao           a10 series "<topic>" [--parts 4]
-  6. Hafte ka queue              a10 queue add "<topic>" | a10 queue list | a10 queue plan
-  7. Video ka result likho       a10 record-result "<title>" --views 1234
-  8. Competitor data taaza karo  a10 refresh --niche "<niche>"
-  9. Sab theek hai? (doctor)     a10 doctor
- 10. Bina key demo dekho         a10 demo
- 11. Pack aage bhejo (YES gate)  a10 confirm <dossier_dir> --yes
+  1. Script banao (menu)         a10 wizard
+  2. Script likho (seedha)       a10 story "<topic>" --write [--minutes 5 | --seconds 37] [--characters "DJ"] [--mode narration|dialogue|both] [--language english|hindi|hinglish]
+  3. Topic chalega ya nahi?     a10 debate "<topic>" [--niche history|stickman|finance|tech] [--format long|shorts]
+  4. Sirf ek cheez check karo    a10 check TITLE|THUMBNAIL|SCRIPT|TOPIC|MONETIZATION "<content>"
+  5. Naye topic dhoondho         a10 discover --niche "<niche>"
+  6. Production pack banao       a10 pack "<topic>" [--format shorts] [--reference img.png] [--style "..."]
+  7. Series plan banao           a10 series "<topic>" [--parts 4]
+  8. Hafte ka queue              a10 queue add "<topic>" | a10 queue list | a10 queue plan
+  9. Video ka result likho       a10 record-result "<title>" --views 1234
+ 10. Competitor data taaza karo  a10 refresh --niche "<niche>"
+ 11. Sab theek hai? (doctor)     a10 doctor
+ 12. Bina key demo dekho         a10 demo
+ 13. Pack aage bhejo (YES gate)  a10 confirm <dossier_dir> --yes
 
 Niches: {niches}
 Config ek file mein: config/a10.yaml (channel, niche, style)
 """
+
+
+def _add_script_flags(parser) -> None:
+    """Writer choices shared by `story --write` and `pack --write-script`."""
+    parser.add_argument("--seconds", type=float, default=None,
+                        help="Target script length in seconds (Shorts); "
+                             "overrides --minutes")
+    parser.add_argument("--characters", type=str, default="",
+                        help="Character names, comma-separated, e.g. \"DJ, Aoi\"")
+    parser.add_argument("--mode", choices=["narration", "dialogue", "both"],
+                        default="narration",
+                        help="Spoken lines: narration only, dialogue only, or both")
+    parser.add_argument("--language",
+                        choices=["english", "hindi", "hinglish"],
+                        default="english", help="Script language")
+
+
+def _characters_arg(value: str):
+    return [c.strip() for c in (value or "").split(",") if c.strip()]
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -231,6 +253,10 @@ def _build_parser() -> argparse.ArgumentParser:
     eval_parser.add_argument("--run-missing", action="store_true", help="Run missing modes on linked video topics")
     eval_parser.add_argument("--offline", action="store_true", help="Run missing ablation passes offline")
     subparsers.add_parser("menu", help="Show what A10 can do")
+    subparsers.add_parser(
+        "wizard",
+        help="Interactive menu: one question at a time (topic, long/short, "
+             "minutes or seconds, characters, dialogue/narration, language)")
     subparsers.add_parser("doctor", help="Health check: config, keys (set/not set), offline, MCP, cost report")
 
     pack_parser = subparsers.add_parser("pack", help="Build production pack: scenes, two-image motion, titles, series")
@@ -248,6 +274,7 @@ def _build_parser() -> argparse.ArgumentParser:
                              help="A10 writes the narration on the device map")
     pack_parser.add_argument("--minutes", type=float, default=5.0,
                              help="Target script length in minutes (with --write-script)")
+    _add_script_flags(pack_parser)
 
     story_parser = subparsers.add_parser(
         "story", help="Storytelling layer: device map before writing, audit after")
@@ -261,6 +288,7 @@ def _build_parser() -> argparse.ArgumentParser:
                               help="Write a full narration script on the device map")
     story_parser.add_argument("--minutes", type=float, default=5.0,
                               help="Target script length in minutes (with --write)")
+    _add_script_flags(story_parser)
 
     series_parser = subparsers.add_parser("series", help="Plan a 3-5 part series")
     series_parser.add_argument("topic", type=str)
@@ -426,6 +454,14 @@ def main(argv=None) -> int:
         if args.command in (None, "menu"):
             _safe_print(MENU.format(niches=", ".join(n["id"] for n in list_niches())))
             return 0
+        if args.command == "wizard":
+            run_wizard(
+                discover_fn=lambda niche: discover_topic_gaps(
+                    niche=niche, offline_only=True, max_gaps=5),
+                check_fn=lambda area, content: Ashoka10Engine(
+                    offline_only=True).check_area(area, content,
+                                                  offline=True))
+            return 0
         if args.command == "doctor":
             _safe_print(json.dumps(run_doctor(), indent=2)); return 0
         if args.command == "pack":
@@ -434,6 +470,9 @@ def main(argv=None) -> int:
                                          niche=args.niche, target_scenes=args.scenes,
                                          write_script=args.write_script,
                                          minutes=args.minutes,
+                                         seconds=args.seconds,
+                                         characters=_characters_arg(args.characters),
+                                         mode=args.mode, language=args.language,
                                          style=style_lock(args.reference, args.style, args.character))
             if args.out:
                 Path(args.out).write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -447,7 +486,9 @@ def main(argv=None) -> int:
             if args.write:
                 _safe_print(json.dumps(
                     generate_script(args.topic, minutes=args.minutes,
-                                    fmt=args.format),
+                                    fmt=args.format, seconds=args.seconds,
+                                    characters=_characters_arg(args.characters),
+                                    mode=args.mode, language=args.language),
                     indent=2, ensure_ascii=False))
                 return 0
             script_text = Path(args.script_file).read_text(encoding="utf-8") if args.script_file else None
