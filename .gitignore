@@ -8,3 +8,6 @@ records/.cache/
 .env
 .DS_Store
 *.sqlite
+
+# Local install (install.sh / install.ps1)
+.venv/

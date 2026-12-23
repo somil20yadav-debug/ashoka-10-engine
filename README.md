@@ -1,11 +1,55 @@
 # Ashoka-10 Engine (A10)
 
-> **Evidence-Based Adversarial Planning & Evaluation Engine for YouTube Documentaries**  
-> Answering one question before production begins: **"Should I make this video, and will it work?"**
+**Evidence-based adversarial planning & evaluation for YouTube videos** —
+it answers one question before production begins:
+*"Should I make this video, and will it work?"*
+
+![Version](https://img.shields.io/badge/version-1.5.0-blue)
+![Tests](https://img.shields.io/badge/tests-92%20passing-brightgreen)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Licence](https://img.shields.io/badge/licence-proprietary-lightgrey)
+
+## Install in one line
+
+**Linux / macOS:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/somil20yadav-debug/ashoka-10-engine/main/install.sh | bash
+```
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/somil20yadav-debug/ashoka-10-engine/main/install.ps1 | iex
+```
+
+That clones the repo, creates a local `.venv`, installs A10 into it, and
+runs `a10 doctor`. Nothing is installed globally. Needs Git and
+Python 3.10+. **To update later, run the same line again** — it pulls the
+latest code and reinstalls. Prefer not to pipe a script? Clone the repo
+and run `./install.sh` (or `install.bat` on Windows) instead;
+`install.sh --dry-run` shows every step first.
+
+![A10 demo: menu and a 37-second script written from the topic](assets/demo.png)
+
+*Real output: `a10 menu`, then a 37-second Short script written from the
+topic — 88 words, ~38s, 4 scenes, character and dialogue included.*
+
+## Quick start
+
+```bash
+cd ashoka-10-engine
+.venv/bin/a10 demo      # offline demo, no API key needed
+.venv/bin/a10 wizard    # write a script, one question at a time
+```
+
+On Windows use `.venv\Scripts\a10.exe` instead of `.venv/bin/a10`.
 
 **Used in production:** A10 is the topic and script engine behind the
 [ECHOES UNSEALED](https://www.youtube.com/@EchoesUnsealedOfficial) YouTube
 channel — its long-video and Shorts topics and scripts come from A10.
+Its companion [Matchsticks](https://github.com/somil20yadav-debug/matchsticks)
+turns A10 packs into rendered videos.
 
 ---
 
@@ -38,9 +82,11 @@ flowchart LR
 
 ---
 
-## Quickstart
+## Manual install (without the one-liner)
 
 ```bash
+git clone https://github.com/somil20yadav-debug/ashoka-10-engine.git
+cd ashoka-10-engine
 pip install -e .
 a10 setup
 a10 demo
@@ -56,6 +102,11 @@ a10 demo
 
 | Command | Purpose |
 |---|---|
+| `a10 menu` | Everything A10 can do, on one screen. |
+| `a10 wizard` | Interactive script writer — one question at a time (format, length, characters, dialogue/narration, language). |
+| `a10 story "<topic>" --write [--minutes 5 \| --seconds 37]` | Write a script from the topic at the exact length asked; without `--write`, plan/audit storytelling devices. |
+| `a10 pack "<topic>"` | Production pack for Matchsticks (scenes, titles, thumbnail spec, style lock). |
+| `a10 doctor` | Plain-language health check: config, keys (set/not set), offline path, cost report. |
 | `a10 setup` | One-command workspace setup (`.env`, config validation, SQLite WAL & dirs). |
 | `a10 demo [--proposal "..."]` | Offline end-to-end demo requiring no API keys. |
 | `a10 debate "<Proposal>" [--mode full\|5_ministry\|single_prompt] [--offline] [--script-file path]` | Runs evaluation (`--single-prompt` & `--five-ministry` shortcuts supported), exports dossiers, and logs to SQLite. |
@@ -70,7 +121,7 @@ a10 demo
 
 ---
 
-## Test Suite (`pytest`) — 73 Passing Tests
+## Test Suite (`pytest`) — 92 Passing Tests
 
 Run the full verification suite:
 
@@ -92,6 +143,11 @@ pytest -q
 | `tests/test_phase5_eval.py` | `a10 eval` backtest & `full` vs `5_ministry` vs `single_prompt` ablation |
 | `tests/test_phase6_packaging.py` | Additive multi-user columns (`workspace_id`, `user_id`) & `a10 setup` |
 | `tests/test_cli_and_demo.py` | End-to-end CLI & zero-key `a10 demo` execution |
+| `tests/test_monster_pack.py` | Menu, niche profiles, production pack, queue, doctor (v1.1.0) |
+| `tests/test_production_pack_v12.py` | Matchsticks pack contract, visual prompts, POV titles, YouTube bridge (v1.2.0) |
+| `tests/test_discover_v13.py` / `test_scene_grouping_v13.py` / `test_hook_packaging_v13.py` | Clean discover queries, sentence→scene grouping, hook scoring, tags/thumbnail (v1.3.0) |
+| `tests/test_storytelling_v14.py` | BORE+4S format, 19-device map, script writer, audit (v1.4.0) |
+| `tests/test_writer_menu_v15.py` | Topic-driven writer, exact length fit, modes/languages, wizard flow (v1.5.0) |
 
 ---
 
@@ -129,7 +185,9 @@ echoes-unsealed-council/
 │   ├── learning.py        # Studio CSV importer, post-mortem, Spearman correlation & recalibration
 │   ├── youtube_recon.py   # YouTube Data API v3 collector
 │   └── linters/           # Cadence/scene pacing analyzer & Yellow Dollar scanner
-├── tests/                 # 42-test pytest suite
+├── tests/                 # 92-test pytest suite
+├── assets/demo.png        # Real terminal output, shown at the top of this README
+├── install.sh / install.ps1 / install.bat   # One-line installers (Linux/macOS, Windows)
 ├── records/               # Archived debate transcripts, scorecards, dossiers & PRODUCTION_HANDOFF.json
 ├── src/index.ts           # TypeScript MCP server
 ├── pyproject.toml         # pip-installable package & `a10` script
