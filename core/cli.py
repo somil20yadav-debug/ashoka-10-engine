@@ -107,24 +107,24 @@ def run_setup(env_path: Optional[Path] = None, env_example_path: Optional[Path] 
     }
 
 
-MENU = """ASHOKA-10 (A10) — kya karwana hai? / What do you want to do?
+MENU = """ASHOKA-10 (A10) — What do you want to do?
 
-  1. Script banao (menu)         a10 wizard
-  2. Script likho (seedha)       a10 story "<topic>" --write [--minutes 5 | --seconds 37] [--characters "DJ"] [--mode narration|dialogue|both] [--language english|hindi|hinglish]
-  3. Topic chalega ya nahi?     a10 debate "<topic>" [--niche history|stickman|finance|tech] [--format long|shorts]
-  4. Sirf ek cheez check karo    a10 check TITLE|THUMBNAIL|SCRIPT|TOPIC|MONETIZATION "<content>"
-  5. Naye topic dhoondho         a10 discover --niche "<niche>"
-  6. Production pack banao       a10 pack "<topic>" [--format shorts] [--reference img.png] [--style "..."]
-  7. Series plan banao           a10 series "<topic>" [--parts 4]
-  8. Hafte ka queue              a10 queue add "<topic>" | a10 queue list | a10 queue plan
-  9. Video ka result likho       a10 record-result "<title>" --views 1234
- 10. Competitor data taaza karo  a10 refresh --niche "<niche>"
- 11. Sab theek hai? (doctor)     a10 doctor
- 12. Bina key demo dekho         a10 demo
- 13. Pack aage bhejo (YES gate)  a10 confirm <dossier_dir> --yes
+  1. Write a script (menu)       a10 wizard
+  2. Write a script (direct)     a10 story "<topic>" --write [--minutes 5 | --seconds 37] [--characters "DJ"] [--mode narration|dialogue|both] [--language english|hindi|hinglish]
+  3. Will this topic work?       a10 debate "<topic>" [--niche history|stickman|finance|tech] [--format long|shorts]
+  4. Check one thing             a10 check TITLE|THUMBNAIL|SCRIPT|TOPIC|MONETIZATION "<content>"
+  5. Find new topics             a10 discover --niche "<niche>"
+  6. Build a production pack     a10 pack "<topic>" [--format shorts] [--reference img.png] [--style "..."]
+  7. Plan a series               a10 series "<topic>" [--parts 4]
+  8. Weekly queue                a10 queue add "<topic>" | a10 queue list | a10 queue plan
+  9. Record a video result       a10 record-result "<title>" --views 1234
+ 10. Refresh competitor data     a10 refresh --niche "<niche>"
+ 11. Health check (doctor)       a10 doctor
+ 12. Demo, no key needed         a10 demo
+ 13. Send the pack (YES gate)    a10 confirm <dossier_dir> --yes
 
 Niches: {niches}
-Config ek file mein: config/a10.yaml (channel, niche, style)
+Config in one file: config/a10.yaml (channel, niche, style)
 """
 
 
