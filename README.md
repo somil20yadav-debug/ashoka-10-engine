@@ -30,7 +30,7 @@ latest code and reinstalls. Prefer not to pipe a script? Clone the repo
 and run `./install.sh` (or `install.bat` on Windows) instead;
 `install.sh --dry-run` shows every step first.
 
-![A10 demo: menu and a 37-second script written from the topic](assets/demo.png)
+![A10 demo: menu and a 37-second script written from the topic](assets/demo.jpg)
 
 *Real output: `a10 menu`, then a 37-second Short script written from the
 topic — 88 words, ~38s, 4 scenes, character and dialogue included.*
@@ -186,7 +186,7 @@ echoes-unsealed-council/
 │   ├── youtube_recon.py   # YouTube Data API v3 collector
 │   └── linters/           # Cadence/scene pacing analyzer & Yellow Dollar scanner
 ├── tests/                 # 92-test pytest suite
-├── assets/demo.png        # Real terminal output, shown at the top of this README
+├── assets/demo.jpg        # Real terminal output, shown at the top of this README
 ├── install.sh / install.ps1 / install.bat   # One-line installers (Linux/macOS, Windows)
 ├── records/               # Archived debate transcripts, scorecards, dossiers & PRODUCTION_HANDOFF.json
 ├── src/index.ts           # TypeScript MCP server
