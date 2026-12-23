@@ -18,6 +18,9 @@ so older A10 consumers keep working and no adapter step is needed.
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from core.storytelling import (annotate_scenes, generate_script,
+                               storytelling_for_pack)
+
 SCENE_FORMAT_VERSION = "1.0"
 PACK_SCHEMA_VERSION = "2.0"
 MATCHSTICKS_PACK_FORMAT = "matchsticks-pack"
@@ -609,6 +612,8 @@ def build_production_pack(
     style: Optional[Dict[str, Any]] = None,
     series_parts: int = 4,
     target_scenes: Optional[int] = None,
+    write_script: bool = False,
+    minutes: float = 5.0,
 ) -> Dict[str, Any]:
     """The one pack a downstream tool (Matchsticks) picks up directly.
 
@@ -619,6 +624,11 @@ def build_production_pack(
     """
     style = style or style_lock()
     video_format = "shorts" if str(fmt).lower().startswith("short") else "long"
+    written = None
+    if write_script and not script_text:
+        # A10 writes the narration itself, on the device map (v1.4.0).
+        written = generate_script(topic, minutes=minutes, fmt=fmt)
+        script_text = written["script_text"]
     scenes = build_scenes(topic, script_text, fmt, style,
                           target_scenes=target_scenes)
     # The hook is the opening sentence, not the whole first main scene.
@@ -626,6 +636,15 @@ def build_production_pack(
                  else scenes[0]["caption"] if scenes else topic)
     packaging = title_thumbnail_pack(topic, style, niche=niche)
     best_title = packaging["titles"][0]["title"] if packaging["titles"] else topic
+    # Storytelling layer (v1.4.0): format skeleton + device map before
+    # writing, heuristic audit after. Scenes are tagged with the planned
+    # devices landing in them; Matchsticks ignores the extra fields.
+    storytelling = storytelling_for_pack(topic, scenes, fmt, script_text)
+    if written:
+        storytelling["written_script"] = {
+            k: written[k] for k in ("word_count", "estimated_minutes",
+                                    "scene_count", "writer_note")}
+    annotate_scenes(scenes, storytelling["plan"])
     return {
         # Matchsticks pack contract (imported as-is by Matchsticks).
         "format": MATCHSTICKS_PACK_FORMAT,
@@ -649,6 +668,7 @@ def build_production_pack(
         "sentence_count": sum(s.get("sentence_count", 1) for s in scenes),
         "target_scenes": target_scenes,
         "scenes": scenes,
+        "storytelling": storytelling,
         "series": plan_series(topic, series_parts),
         "packaging": packaging,
         "motion_policy": "still images only; camera movement + two-image before/after; no video clips",

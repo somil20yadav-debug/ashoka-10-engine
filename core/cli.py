@@ -42,6 +42,7 @@ from core.handoff import confirm_and_write_handoff
 from core.mcp_bridge import mcp_call_json
 from core.niches import list_niches
 from core.production import build_production_pack, plan_series, style_lock
+from core.storytelling import audit_script, generate_script, plan_storytelling
 from core.queue import queue_add, queue_list, queue_plan_week, record_result
 from core.youtube_recon import YouTubeCompetitorRecon
 from core.doctor import run_doctor
@@ -243,6 +244,23 @@ def _build_parser() -> argparse.ArgumentParser:
     pack_parser.add_argument("--scenes", type=int, default=None,
                              help="Target main-scene count (default: from script length, ~47 for a 199-sentence long script)")
     pack_parser.add_argument("--out", type=str, default=None, help="Write pack JSON to this file")
+    pack_parser.add_argument("--write-script", action="store_true",
+                             help="A10 writes the narration on the device map")
+    pack_parser.add_argument("--minutes", type=float, default=5.0,
+                             help="Target script length in minutes (with --write-script)")
+
+    story_parser = subparsers.add_parser(
+        "story", help="Storytelling layer: device map before writing, audit after")
+    story_parser.add_argument("topic", type=str)
+    story_parser.add_argument("--format", choices=["long", "shorts"], default="long")
+    story_parser.add_argument("--scenes", type=int, default=47,
+                              help="Planned main-scene count for the device map")
+    story_parser.add_argument("--script-file", type=str, default=None,
+                              help="Written script to audit against the device catalog")
+    story_parser.add_argument("--write", action="store_true",
+                              help="Write a full narration script on the device map")
+    story_parser.add_argument("--minutes", type=float, default=5.0,
+                              help="Target script length in minutes (with --write)")
 
     series_parser = subparsers.add_parser("series", help="Plan a 3-5 part series")
     series_parser.add_argument("topic", type=str)
@@ -414,6 +432,8 @@ def main(argv=None) -> int:
             script_text = Path(args.script_file).read_text(encoding="utf-8") if args.script_file else None
             pack = build_production_pack(args.topic, script_text=script_text, fmt=args.format,
                                          niche=args.niche, target_scenes=args.scenes,
+                                         write_script=args.write_script,
+                                         minutes=args.minutes,
                                          style=style_lock(args.reference, args.style, args.character))
             if args.out:
                 Path(args.out).write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -422,6 +442,21 @@ def main(argv=None) -> int:
                                         "hook_score": pack["hook_score"]["score"]}, indent=2))
             else:
                 _safe_print(json.dumps(pack, indent=2, ensure_ascii=False))
+            return 0
+        if args.command == "story":
+            if args.write:
+                _safe_print(json.dumps(
+                    generate_script(args.topic, minutes=args.minutes,
+                                    fmt=args.format),
+                    indent=2, ensure_ascii=False))
+                return 0
+            script_text = Path(args.script_file).read_text(encoding="utf-8") if args.script_file else None
+            result = {"plan": plan_storytelling(args.topic, args.scenes,
+                                                args.format, script_text)}
+            if script_text:
+                result["audit"] = audit_script(script_text, args.format,
+                                               topic=args.topic)
+            _safe_print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0
         if args.command == "series":
             _safe_print(json.dumps(plan_series(args.topic, args.parts), indent=2)); return 0

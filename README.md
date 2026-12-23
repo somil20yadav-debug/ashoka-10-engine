@@ -246,3 +246,48 @@ thumbnail prompts were generic filler:
   specific tags/thumbnail). Discover filtering and hook calibration are
   verified on mock/unit data only; no live YouTube call was made for this
   release.
+
+---
+
+## Storytelling Layer (v1.4.0) — Format, Devices, Script Writer, Audit
+
+A script written in two hours on gut feel gets its hook by luck. v1.4.0
+adds a storytelling layer (`core/storytelling.py`) so structure is planned
+before writing and checked after:
+
+* **Format first.** BORE (Build curiosity, Open loop, Reveal slowly, End
+  strong) + 4S first line (Subject clear, Stakes big, Simple, Superclear)
+  + Open-Close Loop segments across the scene range, so no stretch runs
+  without an open question.
+* **Device map before writing.** Every script is checked against a
+  19-device catalog (Cold Open, Plant-Payoff, Red Thread, Status Shift,
+  Easter Egg, Running Gag, Red Herring, Visual Metaphor, False Lead,
+  Fourth Wall, Parallel Storytelling, MacGuffin, Foreshadowing, Callback,
+  Dramatic Irony, Ticking Clock, Cliffhanger, Want vs Need, Midpoint
+  Reversal) — but none is forced in. The four core devices are expected
+  in almost every long script; the rest are planned only where the story
+  fits, and anything skipped is reported with a reason (a running gag in
+  a revenge story breaks the tone). Plant scenes are paired with their
+  payoff scenes, and pack scenes are tagged with the devices landing in
+  them. Shorts get a light mode (hook devices only).
+* **Script writer.** `a10 story "<topic>" --write --minutes 5` (or
+  `a10 pack "<topic>" --write-script`) writes a full narration script on
+  the device map — real scene lines, not the topic stuffed into template
+  sentences. It is a deterministic offline beat writer: structure is
+  guaranteed, voice still benefits from a human/LLM pass, and the beat
+  bank currently covers roughly seven minutes before middle beats need
+  extending for longer videos.
+* **Audit after writing.** `a10 story "<topic>" --script-file script.txt`
+  reports which devices are present (with scene evidence), which core
+  devices are missing (a defect: fix before production), where a loop
+  breaks, and the 4S first-line check. The audit is a labelled heuristic
+  over text cues and structure — it detects device-shaped beats, it does
+  not judge whether a line carries pain or feeling.
+* **Pack integration.** Every production pack now carries a
+  `storytelling` section (plan, plus audit when a script exists) and
+  per-scene `storytelling_devices` tags. The Matchsticks pack contract is
+  unchanged and still imports with no adapter.
+* **Tests:** 82 offline tests, including
+  `tests/test_storytelling_v14.py` (catalog coverage, plant/payoff
+  pairing, skip reasons, Shorts light mode, strong vs flat script audit,
+  five-minute writer output, pack integration).
