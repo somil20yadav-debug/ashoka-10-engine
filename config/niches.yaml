@@ -48,3 +48,30 @@ profiles:
     hook_style: "one clear promise in the first line"
     risks: ["unclear promise", "weak packaging", "no reason to watch the next video"]
     ministry_focus: {}
+  lifestyle:
+    label: "Lifestyle / Daily Life"
+    audience: "viewers who save routines they can copy tomorrow"
+    evidence_standard: "shown, not claimed; real days, real costs, no fake transformation"
+    hook_style: "a relatable daily problem solved on screen"
+    risks: ["generic routine nobody copies", "fake before/after", "slow opening"]
+    ministry_focus:
+      "02": "Relatable first line, copyable steps"
+      "09": "Returning viewers who follow the routine"
+  charisma:
+    label: "Charisma / Confidence"
+    audience: "viewers who want to speak and carry themselves better"
+    evidence_standard: "demonstrated behaviour, no manipulation tricks sold as science"
+    hook_style: "one social mistake shown, then the fix in one line"
+    risks: ["pickup-artist tone", "empty motivation", "claims without demonstration"]
+    ministry_focus:
+      "02": "Delivery, pause, eye-line in the example"
+      "04": "Title promises one fix, not a personality transplant"
+  story:
+    label: "Story / Fiction"
+    audience: "viewers who stay for the ending payoff"
+    evidence_standard: "internal consistency: character knows only what they could know"
+    hook_style: "cold open in the middle of the worst moment"
+    risks: ["payoff weaker than the hook", "character drift", "loop opened and never closed"]
+    ministry_focus:
+      "02": "Loops opened and closed, plant paired with payoff"
+      "09": "Series recall, next-part hook"

@@ -44,6 +44,8 @@ from core.niches import list_niches
 from core.production import build_production_pack, plan_series, style_lock
 from core.storytelling import audit_script, generate_script, plan_storytelling
 from core.wizard import run_wizard
+from core.backup import run_backup
+from core.outcomes import competitor_lessons, import_outcomes_json, lessons
 from core.queue import queue_add, queue_list, queue_plan_week, record_result
 from core.youtube_recon import YouTubeCompetitorRecon
 from core.doctor import run_doctor
@@ -117,11 +119,13 @@ MENU = """ASHOKA-10 (A10) — What do you want to do?
   6. Build a production pack     a10 pack "<topic>" [--format shorts] [--reference img.png] [--style "..."]
   7. Plan a series               a10 series "<topic>" [--parts 4]
   8. Weekly queue                a10 queue add "<topic>" | a10 queue list | a10 queue plan
-  9. Record a video result       a10 record-result "<title>" --views 1234
+  9. Record a video result       a10 record-result "<title>" --views 1234 --format shorts --duration 45
  10. Refresh competitor data     a10 refresh --niche "<niche>"
  11. Health check (doctor)       a10 doctor
  12. Demo, no key needed         a10 demo
- 13. Send the pack (YES gate)    a10 confirm <dossier_dir> --yes
+ 13. What won, what died         a10 lessons [--format shorts] [--competitors]
+ 14. Back up data + config       a10 backup
+ 15. Send the pack (YES gate)    a10 confirm <dossier_dir> --yes
 
 Niches: {niches}
 Config in one file: config/a10.yaml (channel, niche, style)
@@ -286,6 +290,8 @@ def _build_parser() -> argparse.ArgumentParser:
                               help="Written script to audit against the device catalog")
     story_parser.add_argument("--write", action="store_true",
                               help="Write a full narration script on the device map")
+    story_parser.add_argument("--no-lessons", action="store_true",
+                              help="Write without applying recorded-outcome lessons")
     story_parser.add_argument("--minutes", type=float, default=5.0,
                               help="Target script length in minutes (with --write)")
     _add_script_flags(story_parser)
@@ -310,6 +316,24 @@ def _build_parser() -> argparse.ArgumentParser:
     rr.add_argument("--avd", type=int, default=None)
     rr.add_argument("--retention-30s", type=float, default=None)
     rr.add_argument("--video-id", type=str, default=None)
+    rr.add_argument("--format", choices=["long", "shorts"], default=None,
+                    help="Long and Shorts outcomes are learned separately")
+    rr.add_argument("--duration", type=int, default=None,
+                    help="Video length in seconds; format is derived if omitted")
+
+    io_parser = subparsers.add_parser(
+        "import-outcomes",
+        help="Import channel video JSON (title/views/secs) into the learning loop")
+    io_parser.add_argument("files", nargs="+", type=str)
+    les_parser = subparsers.add_parser(
+        "lessons", help="What won and what died, per format, from recorded outcomes")
+    les_parser.add_argument("--format", choices=["long", "shorts"], default="long")
+    bk_parser = subparsers.add_parser(
+        "backup", help="Back up the database and config (never keys)")
+    bk_parser.add_argument("--to", type=str, default=None,
+                           help="Destination folder (default: backups/<time>)")
+    les_parser.add_argument("--competitors", action="store_true",
+                            help="Lessons from collected competitor videos instead")
 
     refresh_parser = subparsers.add_parser("refresh", help="Force-refresh competitor data (bypasses cache)")
     refresh_parser.add_argument("--niche", required=True, type=str)
@@ -488,7 +512,9 @@ def main(argv=None) -> int:
                     generate_script(args.topic, minutes=args.minutes,
                                     fmt=args.format, seconds=args.seconds,
                                     characters=_characters_arg(args.characters),
-                                    mode=args.mode, language=args.language),
+                                    mode=args.mode, language=args.language,
+                                    lessons=None if args.no_lessons
+                                    else lessons(args.format)),
                     indent=2, ensure_ascii=False))
                 return 0
             script_text = Path(args.script_file).read_text(encoding="utf-8") if args.script_file else None
@@ -512,7 +538,16 @@ def main(argv=None) -> int:
         if args.command == "record-result":
             _safe_print(json.dumps(record_result(args.title, args.views, run_id=args.run_id,
                 ctr_percent=args.ctr, avd_seconds=args.avd,
-                retention_30s_percent=args.retention_30s, video_id=args.video_id), indent=2)); return 0
+                retention_30s_percent=args.retention_30s, video_id=args.video_id,
+                fmt=args.format, duration_seconds=args.duration), indent=2)); return 0
+        if args.command == "import-outcomes":
+            _safe_print(json.dumps(import_outcomes_json(args.files), indent=2)); return 0
+        if args.command == "backup":
+            _safe_print(json.dumps(run_backup(args.to), indent=2)); return 0
+        if args.command == "lessons":
+            _safe_print(json.dumps(
+                competitor_lessons() if args.competitors else lessons(args.format),
+                indent=2, ensure_ascii=False)); return 0
         if args.command == "refresh":
             res = YouTubeCompetitorRecon().collect_competitor_videos(
                 args.niche, max_results=args.limit, force_refresh=True)

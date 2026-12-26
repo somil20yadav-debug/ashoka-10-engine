@@ -11,3 +11,4 @@ records/.cache/
 
 # Local install (install.sh / install.ps1)
 .venv/
+backups/

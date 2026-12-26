@@ -163,6 +163,8 @@ def init_db(db_path: Optional[Path] = None) -> None:
             ctr_percent REAL,
             avg_view_duration_seconds INTEGER,
             retention_30s_percent REAL,
+            video_format TEXT,
+            duration_seconds INTEGER,
             source_csv TEXT,
             imported_at TEXT NOT NULL,
             FOREIGN KEY (a10_run_id) REFERENCES a10_runs (id)
@@ -230,6 +232,8 @@ def init_db(db_path: Optional[Path] = None) -> None:
         )
         """)
 
+        _ensure_table_columns(cursor, "my_videos", {
+            "video_format": "TEXT", "duration_seconds": "INTEGER"})
         _ensure_multi_tenant_columns(cursor)
 
         cursor.execute("SELECT COUNT(*) FROM ministry_reputation")

@@ -5,7 +5,7 @@ it answers one question before production begins:
 *"Should I make this video, and will it work?"*
 
 ![Version](https://img.shields.io/badge/version-1.5.0-blue)
-![Tests](https://img.shields.io/badge/tests-92%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-95%20passing-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Licence](https://img.shields.io/badge/licence-proprietary-lightgrey)
 
@@ -78,6 +78,7 @@ flowchart LR
 * **Resilient Multi-Model Gateway (`core/gateway.py`, `core/cache.py`):** Retries with exponential backoff, timeouts, TTL disk response caching, and a deterministic offline fallback when no API key is configured.
 * **Topic Discovery & Pacing (`core/discover.py`, `core/linters/`):** `a10 discover --niche "..."` surfaces high-outlier, low-saturation topic gaps; `cadence.py` produces per-scene pacing reports with split suggestions; `yellow_dollar.py` pre-screens demonetization risk.
 * **Summary-First Dossiers & Handoff (`core/archiver.py`, `core/handoff.py`):** Exports Markdown, `.docx`, `SCORECARD.json`, and `ASSET_SPEC.txt` leading with a 1-page verdict + top 3 evidence points + risks. A10 **never** renders video; `a10 confirm <dossier_dir> --yes` writes `PRODUCTION_HANDOFF.json`.
+* **Outcome Learning (`core/outcomes.py`):** Real results are recorded per format — Long and Shorts never mix. `a10 lessons` compares the top and bottom third by views and names the title/hook shapes that separate them; the writer then opens with a winning shape and flags a topic too close to a dead video instead of repeating the mistake. Competitor lessons cover stickman, lifestyle, finance, charisma, story and history niches. Views are public data; retention/CTR are Studio-only and are never claimed from the public API.
 * **Closed Learning Loop & Ablation (`core/learning.py`, `core/eval.py`):** Imports YouTube Studio CSVs (`my_videos` linked to `a10_runs`), generates per-video post-mortems, computes Spearman correlation (`insufficient data` under `n=30`), proposes `YES`-gated rubric recalibrations, and runs `a10 eval` ablations across `full`, `5_ministry`, and `single_prompt`.
 
 ---
@@ -118,10 +119,14 @@ a10 demo
 | `a10 correlation [--metric outcome_score\|views\|ctr_percent\|...]` | Spearman correlation of score vs. real outcomes (`insufficient data` under `n=30`). |
 | `a10 recalibrate [--approve-id ID --yes]` | Proposes a new rubric version from empirical data (`n >= 30`); never auto-applies without `YES`. |
 | `a10 eval [--run-missing] [--offline] [--metric ...]` | Backtest & ablation (`full` vs `5_ministry` vs `single_prompt`) against real outcomes and cost. |
+| `a10 record-result "<title>" --views N [--format shorts] [--duration 45]` | Record a real result; Long and Shorts are learned separately. |
+| `a10 import-outcomes <file.json> [...]` | Import channel video JSON (title/views/secs) into the learning loop; re-import updates views. |
+| `a10 lessons [--format shorts] [--competitors]` | What won and what died, from your outcomes or collected competitor videos. |
+| `a10 backup [--to folder]` | Back up database + config (never keys). |
 
 ---
 
-## Test Suite (`pytest`) — 92 Passing Tests
+## Test Suite (`pytest`) — 95 Passing Tests
 
 Run the full verification suite:
 
@@ -160,6 +165,12 @@ pytest -q
 
 ---
 
+## Architecture
+
+One file, one job. [ARCHITECTURE.md](ARCHITECTURE.md) is the map: where
+things live, where a new niche/device/command goes, and which file to open
+when something breaks.
+
 ## Repository Structure
 
 ```text
@@ -185,7 +196,7 @@ echoes-unsealed-council/
 │   ├── learning.py        # Studio CSV importer, post-mortem, Spearman correlation & recalibration
 │   ├── youtube_recon.py   # YouTube Data API v3 collector
 │   └── linters/           # Cadence/scene pacing analyzer & Yellow Dollar scanner
-├── tests/                 # 92-test pytest suite
+├── tests/                 # 95-test pytest suite
 ├── assets/demo.svg        # Real terminal output, shown at the top of this README
 ├── install.sh / install.ps1 / install.bat   # One-line installers (Linux/macOS, Windows)
 ├── records/               # Archived debate transcripts, scorecards, dossiers & PRODUCTION_HANDOFF.json

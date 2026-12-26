@@ -79,7 +79,9 @@ def queue_plan_week(videos_per_week: int = 3, start: Optional[datetime] = None) 
 def record_result(title: str, views: int, run_id: Optional[int] = None,
                   ctr_percent: Optional[float] = None, avd_seconds: Optional[int] = None,
                   retention_30s_percent: Optional[float] = None,
-                  video_id: Optional[str] = None) -> Dict[str, Any]:
+                  video_id: Optional[str] = None,
+                  fmt: Optional[str] = None,
+                  duration_seconds: Optional[int] = None) -> Dict[str, Any]:
     """One-command result entry for the learning loop (no CSV needed)."""
     init_db()
     with get_connection() as conn:
@@ -90,11 +92,17 @@ def record_result(title: str, views: int, run_id: Optional[int] = None,
             run_id = row[0] if row else None
         cur = conn.execute(
             "INSERT INTO my_videos (a10_run_id, video_id, title, published_at, views, impressions, "
-            "ctr_percent, avg_view_duration_seconds, retention_30s_percent, source_csv, imported_at) "
-            "VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, 'manual:a10 record-result', ?) "
-            "ON CONFLICT(video_id) DO UPDATE SET views=excluded.views, ctr_percent=excluded.ctr_percent",
+            "ctr_percent, avg_view_duration_seconds, retention_30s_percent, video_format, "
+            "duration_seconds, source_csv, imported_at) "
+            "VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, 'manual:a10 record-result', ?) "
+            "ON CONFLICT(video_id) DO UPDATE SET views=excluded.views, ctr_percent=excluded.ctr_percent, "
+            "video_format=COALESCE(excluded.video_format, my_videos.video_format), "
+            "duration_seconds=COALESCE(excluded.duration_seconds, my_videos.duration_seconds)",
             (run_id, video_id, title, datetime.now(timezone.utc).date().isoformat(), int(views),
-             ctr_percent, avd_seconds, retention_30s_percent, datetime.now(timezone.utc).isoformat()),
+             ctr_percent, avd_seconds, retention_30s_percent,
+             fmt or ('shorts' if duration_seconds and duration_seconds <= 180
+                     else 'long' if duration_seconds else None),
+             duration_seconds, datetime.now(timezone.utc).isoformat()),
         )
         conn.commit()
         paired = conn.execute(
